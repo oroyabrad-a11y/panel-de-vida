@@ -3,6 +3,8 @@ import { getSessionUser } from "@/lib/supabase/server";
 import { signOut } from "@/app/actions";
 import { config } from "@/lib/config";
 import { cargarAgenda, cargarIntegraciones, seccion } from "@/lib/dashboard";
+import { cargarCorreos } from "@/lib/correos";
+import { Correos } from "@/components/panel/correos";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { EstadoError, SeccionCard } from "@/components/panel/seccion";
@@ -18,8 +20,9 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ g
   const tz = config().APP_TIMEZONE;
   const { google } = await searchParams;
 
-  const [agenda, integraciones] = await Promise.all([
+  const [agenda, correos, integraciones] = await Promise.all([
     seccion(() => cargarAgenda(db, user.id)),
+    seccion(() => cargarCorreos(db, user.id)),
     seccion(() => cargarIntegraciones(db, user.id)),
   ]);
 
@@ -43,6 +46,10 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ g
 
       <SeccionCard titulo="Agenda">
         {agenda.ok ? <Agenda dias={agenda.data} tz={tz} /> : <EstadoError s={agenda} />}
+      </SeccionCard>
+
+      <SeccionCard titulo="Correos">
+        {correos.ok ? <Correos data={correos.data} tz={tz} /> : <EstadoError s={correos} />}
       </SeccionCard>
 
       <SeccionCard titulo="Conexiones">
