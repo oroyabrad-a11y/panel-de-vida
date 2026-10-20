@@ -19,6 +19,9 @@ const schema = z.object({
   CRON_SECRET: z.string().min(16),
   APP_TIMEZONE: z.string().default("America/Lima"),
   PRIORITY_SENDERS: z.string().default(""),
+  // Jornada usada para calcular el tiempo libre (hora local)
+  DIA_INICIO: z.string().regex(/^\d{2}:\d{2}$/).default("06:00"),
+  DIA_FIN: z.string().regex(/^\d{2}:\d{2}$/).default("22:00"),
 });
 
 export type Config = z.infer<typeof schema>;
