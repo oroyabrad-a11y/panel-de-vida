@@ -2,35 +2,33 @@ import { redirect } from "next/navigation";
 import { getSessionUser } from "@/lib/supabase/server";
 import { signOut } from "@/app/actions";
 import { config } from "@/lib/config";
-import { cargarAgenda, cargarIntegraciones, seccion } from "@/lib/dashboard";
-import { cargarCorreos } from "@/lib/correos";
-import { Correos } from "@/components/panel/correos";
+import { cargarTodo } from "@/lib/dashboard";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { EstadoError, SeccionCard } from "@/components/panel/seccion";
 import { Agenda } from "@/components/panel/agenda";
+import { Correos } from "@/components/panel/correos";
+import { Tareas } from "@/components/panel/tareas";
+import { Alertas } from "@/components/panel/alertas";
 import { Conexiones } from "@/components/panel/conexiones";
+import { EnviarResumen } from "@/components/panel/enviar-resumen";
 
 export const dynamic = "force-dynamic";
+export const maxDuration = 60;
 
 export default async function Home({ searchParams }: { searchParams: Promise<{ google?: string }> }) {
   const session = await getSessionUser();
   if (!session) redirect("/login");
-  const { supabase: db, user } = session;
   const tz = config().APP_TIMEZONE;
   const { google } = await searchParams;
-
-  const [agenda, correos, integraciones] = await Promise.all([
-    seccion(() => cargarAgenda(db, user.id)),
-    seccion(() => cargarCorreos(db, user.id)),
-    seccion(() => cargarIntegraciones(db, user.id)),
-  ]);
+  const { agenda, correos, tareas, integraciones, alertas, linea } = await cargarTodo(session.supabase, session.user.id);
 
   return (
     <main className="mx-auto max-w-3xl space-y-4 px-4 py-6">
-      <header className="flex items-center justify-between">
+      <header className="flex items-center justify-between gap-2">
         <h1 className="text-xl font-semibold tracking-tight">Panel de Vida</h1>
         <div className="flex items-center gap-1">
+          <EnviarResumen />
           <ThemeToggle />
           <form action={signOut}>
             <Button variant="ghost" size="sm">Salir</Button>
@@ -44,12 +42,23 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ g
         </p>
       )}
 
+      {/* hoy_en_una_linea */}
+      <p className="text-base leading-relaxed">{linea}</p>
+
       <SeccionCard titulo="Agenda">
         {agenda.ok ? <Agenda dias={agenda.data} tz={tz} /> : <EstadoError s={agenda} />}
       </SeccionCard>
 
       <SeccionCard titulo="Correos">
         {correos.ok ? <Correos data={correos.data} tz={tz} /> : <EstadoError s={correos} />}
+      </SeccionCard>
+
+      <SeccionCard titulo="Tareas">
+        {tareas.ok ? <Tareas grupos={tareas.data} tz={tz} /> : <EstadoError s={tareas} />}
+      </SeccionCard>
+
+      <SeccionCard titulo="Alertas cruzadas">
+        <Alertas alertas={alertas} />
       </SeccionCard>
 
       <SeccionCard titulo="Conexiones">

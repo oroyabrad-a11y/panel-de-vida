@@ -32,3 +32,22 @@ export async function pedirJson<S extends z.ZodType>(opts: {
   if (res.parsed_output == null) throw new Error("Claude devolvió un JSON inválido");
   return res.parsed_output as z.infer<S>;
 }
+
+// Texto libre (markdown). Se usa para el resumen matutino.
+export async function pedirTexto(opts: { system: string; user: string; maxTokens?: number; effort?: Effort }) {
+  const res = await anthropic().messages.create({
+    model: config().ANTHROPIC_MODEL,
+    max_tokens: opts.maxTokens ?? 8000,
+    system: opts.system,
+    messages: [{ role: "user", content: opts.user }],
+    output_config: { effort: opts.effort ?? "medium" },
+  });
+  if (res.stop_reason === "refusal") throw new Error("Claude no pudo redactar el resumen");
+  const texto = res.content
+    .filter((b): b is Anthropic.TextBlock => b.type === "text")
+    .map((b) => b.text)
+    .join("\n")
+    .trim();
+  if (!texto) throw new Error("Claude devolvió un resumen vacío");
+  return texto;
+}

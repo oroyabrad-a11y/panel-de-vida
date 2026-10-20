@@ -101,3 +101,14 @@ export function analizarDia(
     minutosLibres,
   };
 }
+
+// "Reunión" = evento con otras personas o con videollamada (no bloques personales como gym o estudio).
+export function esReunion(e: CalEvent): boolean {
+  return e.asistentes >= 2 || !!e.enlaceVideo;
+}
+
+export function minutosReuniones(dia: DiaAgenda): number {
+  return dia.eventos
+    .filter(esReunion)
+    .reduce((acc, e) => acc + Math.round((+new Date(e.fin) - +new Date(e.inicio)) / 60000), 0);
+}
