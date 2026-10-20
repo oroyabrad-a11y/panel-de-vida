@@ -25,7 +25,7 @@ export function markdownAHtml(md: string): string {
     } else if ((m = linea.match(/^(#{1,3})\s+(.*)$/))) {
       cerrar();
       const n = m[1].length + 1;
-      out.push(`<h${n} style="margin:20px 0 8px;font-size:${n === 2 ? 18 : 15}px">${enLinea(m[2])}</h${n}>`);
+      out.push(`<h${n} style="margin:20px 0 8px;font-size:${n <= 3 ? 17 : 15}px">${enLinea(m[2])}</h${n}>`);
     } else if ((m = linea.match(/^\s*[-*]\s+(.*)$/))) {
       if (lista !== "ul") {
         cerrar();
