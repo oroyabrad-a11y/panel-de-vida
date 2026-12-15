@@ -267,7 +267,7 @@ function rDiario() {
         <div class="menu"><button class="icon ghost" data-act="mmenu" data-m="${id}" aria-label="Opciones de ${name}"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
         ${openMenu === id ? `<div class="pop"><button data-act="copyY" data-m="${id}">Copiar de ayer</button><button data-act="saveCombo" data-m="${id}">Guardar como comida frecuente</button><button data-act="clearMeal" data-m="${id}" class="danger">Vaciar</button></div>` : ""}</div></div></div>
         <ul class="items">${li.map(x => { const nn = nOf(x); return `<li><button class="ghost nm" style="border:0;text-align:start;padding:0;min-height:44px;font-weight:500" data-act="editItem" data-id="${esc(x.id)}">${esc(x.name)}<small>${esc(fmtQty(x))} · ${nf(nn[0])} kcal · P ${r0(nn[1])} · C ${r0(nn[2])} · G ${r0(nn[3])}</small></button><button class="icon ghost" data-act="delItem" data-id="${esc(x.id)}" aria-label="Quitar ${esc(x.name)}">×</button></li>`; }).join("")}</ul>
-        <button class="add" data-act="add" data-m="${id}">+ Añadir</button></div>`;
+        <div class="addrow"><button class="add" data-act="add" data-m="${id}">+ Añadir</button><button class="add cam" data-act="addFoto" data-m="${id}" aria-label="Foto con IA para ${name}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Foto IA</button></div></div>`;
     }).join("")}</div>
     <div class="sec stack">
       <div class="card"><div class="row" style="justify-content:space-between"><h3>Agua</h3><span class="note">${dd.water || 0} de ${g.w} vasos · ${r1((dd.water || 0) * 0.25)} L</span></div>
@@ -442,7 +442,7 @@ const head = (t, closable = true) => `<div class="sheet-h"><h2>${esc(t)}</h2>${c
 let addMeal = "des", addTab = "buscar", addQ = "", offRes = null, offBusy = false;
 function openAdd(meal) { addMeal = meal; addTab = "buscar"; addQ = ""; offRes = null; drawAdd(true); }
 function drawAdd(first) {
-  const tabs = [["buscar","Buscar"],["recientes","Recientes"],["favoritos","Favoritos"],["comidas","Frecuentes"],["escanear","Escanear"]];
+  const tabs = [["buscar","Buscar"],["foto","Foto IA"],["recientes","Recientes"],["favoritos","Favoritos"],["comidas","Frecuentes"],["escanear","Escanear"]];
   let body = "";
   if (addTab === "buscar") {
     body = `<input id="addQ" type="search" placeholder="Buscar: pollo, arroz, ceviche, yogur…" value="${esc(addQ)}" autocomplete="off" aria-label="Buscar alimento">
@@ -456,6 +456,8 @@ function drawAdd(first) {
   } else if (addTab === "comidas") {
     const cs = docs("combo");
     body = `<div class="flist">${cs.length ? cs.map(c => { const n = sumN(c.items); return `<button data-act="addCombo" data-k="${esc(c.key)}"><span>${esc(c.name)}<br><span class="note">${c.items.map(i => esc(i.name)).join(", ")}</span></span><small>${nf(n[0])} kcal<br>+ añadir</small></button>`; }).join("") : `<p class="note" style="padding:12px">Desde el menú ⋯ de cada comida puedes guardarla como frecuente. Por ejemplo, tu desayuno de siempre.</p>`}</div>`;
+  } else if (addTab === "foto") {
+    body = fotoHTML();
   } else {
     body = `<video id="scanV" playsinline muted></video><p class="note" id="scanMsg">Apunta al código de barras del producto.</p>
       <form class="row" data-form="code"><input name="code" inputmode="numeric" placeholder="O escribe el código" aria-label="Código de barras" pattern="[0-9]{6,14}"><button class="primary">Buscar</button></form>`;
@@ -463,6 +465,58 @@ function drawAdd(first) {
   openSheet(S1, head("Añadir a " + mealName(addMeal).toLowerCase()) + `<div class="seg" role="tablist">${tabs.map(([v, l]) => `<button data-act="addTab" data-v="${v}" aria-pressed="${addTab === v}">${l}</button>`).join("")}</div>` + body);
   if (addTab === "buscar") { const i = $("#addQ"); i.addEventListener("input", debounce(() => { addQ = i.value; offRes = null; $("#addList").innerHTML = addListHTML(); $("#addExtra").innerHTML = addExtraHTML(); }, 150)); if (first) setTimeout(() => i.focus(), 50); }
   if (addTab === "escanear") startScan();
+}
+
+/* Foto con IA */
+const CODE_K = "plan-comidas-codigo-ia";
+let foto = null; // {img, note, busy, err, res:{dish, notes, items:[{...,on,g0}]}, needCode}
+function fotoReset() { foto = { img: "", note: "", busy: false, err: "", res: null, needCode: false }; }
+fotoReset();
+const fotoN = it => { const f = (Number(it.g) || 0) / (it.g0 || 1); return [it.kcal, it.protein, it.carbs, it.fat, it.fiber, it.sugar, it.sodium_mg].map(v => (v || 0) * f); };
+function fotoTotHTML() {
+  const t = foto.res.items.filter(i => i.on).reduce((a, i) => fotoN(i).map((v, k) => a[k] + v), [0,0,0,0,0,0,0]);
+  return `<b>${nf(t[0])} kcal</b> · P ${r0(t[1])} g · C ${r0(t[2])} g · G ${r0(t[3])} g`;
+}
+function fotoHTML() {
+  if (foto.needCode) return `<p style="margin:0">Escribe el código de acceso de la IA. Solo se pide una vez en este celular.</p>
+    <form class="row" data-form="aicode"><input name="c" autocomplete="off" placeholder="Código" aria-label="Código de acceso" required><button class="primary">Guardar</button></form>`;
+  const pic = foto.img ? `<img class="fprev" src="${foto.img}" alt="Foto de tu comida">` : "";
+  if (foto.busy) return `${pic}<p class="note" role="status" style="text-align:center">Analizando tu plato… puede tardar unos segundos.</p>`;
+  if (foto.res) {
+    const r = foto.res;
+    if (!r.items.length) return `${pic}<p>No encontré comida en esta foto. Prueba con otra donde se vea el plato completo.</p><button data-act="fotoOtra">Otra foto</button>`;
+    return `${pic}<h3 style="margin:4px 0 0">${esc(r.dish || "Tu plato")}</h3>${r.notes ? `<p class="note" style="margin:0">${esc(r.notes)}</p>` : ""}
+      <ul class="fitems">${r.items.map((i, k) => { const n = fotoN(i); return `<li><label class="chk"><input type="checkbox" data-fi="${k}" ${i.on ? "checked" : ""}><span>${esc(i.name)}${i.confidence === "baja" ? ` <span class="tag">revisar</span>` : ""}<br><small id="fn${k}">${nf(n[0])} kcal · P ${r0(n[1])} · C ${r0(n[2])} · G ${r0(n[3])}</small></span></label>
+        <label class="gin"><input type="number" inputmode="numeric" min="1" max="2000" step="1" value="${r0(i.g)}" data-fg="${k}" aria-label="Gramos de ${esc(i.name)}"> g</label></li>`; }).join("")}</ul>
+      <p style="margin:0" id="ftot">${fotoTotHTML()}</p>
+      <p class="note" style="margin:0">Es una estimación. Ajusta los gramos si sabes cuánto comiste.</p>
+      <button class="primary" data-act="fotoAdd">Añadir a ${esc(mealName(addMeal).toLowerCase())}</button><button data-act="fotoOtra">Otra foto</button>`;
+  }
+  return `${pic}<p style="margin:0">Toma una foto de tu plato y la IA calcula las calorías, la proteína y los demás macros.</p>
+    <div class="row"><label class="btn primary fpick">Tomar foto<input type="file" accept="image/*" capture="environment" data-ch="foto" hidden></label>
+    <label class="btn fpick">Subir de galería<input type="file" accept="image/*" data-ch="foto" hidden></label></div>
+    <label>Nota opcional<input id="fnote" maxlength="200" placeholder="Ej.: sin aceite, 2 cucharones de arroz" value="${esc(foto.note)}"></label>
+    ${foto.err ? `<p class="err" role="alert">${esc(foto.err)}</p>` : ""}
+    <p class="note" style="margin:0">Consejo: toma la foto desde arriba y con todo el plato a la vista. Saldrá más exacta.</p>`;
+}
+function shrink(file, max = 1024) {
+  return new Promise((ok, no) => {
+    const u = URL.createObjectURL(file), im = new Image();
+    im.onload = () => { const s = Math.min(1, max / Math.max(im.width, im.height)); const c = document.createElement("canvas"); c.width = Math.round(im.width * s); c.height = Math.round(im.height * s); c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); ok(c.toDataURL("image/jpeg", 0.82)); };
+    im.onerror = () => { URL.revokeObjectURL(u); no(new Error("img")); };
+    im.src = u;
+  });
+}
+async function fotoSend() {
+  foto.busy = true; foto.err = ""; foto.res = null; if (S1.open && addTab === "foto") drawAdd();
+  try {
+    const r = await fetch("/api/foto", { method: "POST", headers: { "content-type": "application/json", "x-app-code": localStorage.getItem(CODE_K) || "" }, body: JSON.stringify({ image: foto.img.split(",")[1], type: "image/jpeg", note: foto.note }) });
+    const j = await r.json().catch(() => ({}));
+    if (r.status === 401) { localStorage.removeItem(CODE_K); foto.needCode = true; }
+    else if (!r.ok) foto.err = j.error || (r.status === 404 ? "La IA solo funciona en la app publicada (no en este archivo local)." : "No se pudo analizar la foto.");
+    else foto.res = { dish: j.dish, notes: j.notes, items: (j.items || []).map(i => ({ ...i, g: Math.round(i.grams), g0: i.grams, on: true })) };
+  } catch (e) { foto.err = navigator.onLine ? "No se pudo conectar con la IA. Inténtalo otra vez." : "Necesitas internet para analizar la foto."; }
+  foto.busy = false; if (S1.open && addTab === "foto") drawAdd();
 }
 function searchFoods(q) {
   q = norm(q.trim()); if (!q) return [];
@@ -675,6 +729,13 @@ const ACT = {
   close: () => { closeSheet(S2.open ? S2 : S1); },
   day: b => { day = b.dataset.d; openMenu = null; render(); },
   add: b => openAdd(b.dataset.m),
+  addFoto: b => { openAdd(b.dataset.m); fotoReset(); addTab = "foto"; drawAdd(); },
+  fotoOtra: () => { fotoReset(); drawAdd(); },
+  fotoAdd: () => {
+    const sel = foto.res.items.filter(i => i.on && Number(i.g) > 0); if (!sel.length) return toast("Marca al menos un alimento");
+    saveDay(day, x => sel.forEach(i => { const g = Number(i.g); x.items.push({ id: uid(), meal: addMeal, name: i.name.slice(0, 60), a: g, u: "gramos", g, b: [i.kcal, i.protein, i.carbs, i.fat, i.fiber, i.sugar, i.sodium_mg].map(v => r1((v || 0) * 100 / (i.g0 || 1))) }); }));
+    closeSheet(S1); toast(sel.length === 1 ? "Añadido: " + sel[0].name : `Añadidos ${sel.length} alimentos`); fotoReset();
+  },
   mmenu: b => { openMenu = openMenu === b.dataset.m ? null : b.dataset.m; render(); },
   copyY: b => { const m = b.dataset.m, prev = dayItems(addDays(day, -1)).filter(x => x.meal === m); openMenu = null; if (!prev.length) { render(); return toast("Ayer no registraste " + mealName(m).toLowerCase()); } saveDay(day, x => prev.forEach(it => x.items.push({ ...it, id: uid() }))); toast("Copiado de ayer"); },
   saveCombo: b => { const m = b.dataset.m, li = dayItems(day).filter(x => x.meal === m); openMenu = null; if (!li.length) { render(); return toast("Primero registra algo en esta comida"); } put("c-" + uid(), { kind: "combo", name: mealName(m) + " · " + li.map(x => x.name).slice(0, 2).join(" + "), items: li.map(x => ({ ...x, id: undefined })) }); toast("Guardada en comidas frecuentes"); },
@@ -690,7 +751,7 @@ const ACT = {
   newProf: () => openProfile(true),
   pickProf: b => { P.cur = b.dataset.id; saveP(); load(); closeSheet(S1); toast("Perfil de " + cur().name); },
   delProf: b => { const id = b.dataset.id; if (delArm !== id) { delArm = id; return openProfiles(); } P.list = P.list.filter(x => x.id !== id); try { localStorage.removeItem(DK(id)); } catch (e) {} if (P.cur === id) P.cur = P.list[0].id; saveP(); delArm = null; load(); openProfiles(); toast("Perfil eliminado"); },
-  addTab: b => { if (scanStop) { scanStop(); scanStop = null; } addTab = b.dataset.v; drawAdd(); },
+  addTab: b => { if (scanStop) { scanStop(); scanStop = null; } if (b.dataset.v === "foto" && addTab !== "foto" && !foto.busy) fotoReset(); addTab = b.dataset.v; drawAdd(); },
   pick: b => { const f = allFoods().find(x => x.id === b.dataset.id); if (f) openDetail(f, addMeal); },
   offSearch: () => offSearch(),
   offPick: b => { const f = offCache[Number(b.dataset.i)]; if (f) openDetail(f, addMeal); },
@@ -748,6 +809,12 @@ document.addEventListener("change", async e => {
   if (k === "steps") saveDay(day, x => x.steps = t.value === "" ? null : clamp(Number(t.value) || 0, 0, 100000));
   else if (k === "fastTarget") put("fast", { ...(D.fast || { kind: "fast", log: [] }), target: Number(t.value) }, true);
   else if (k === "shopT") { const x = D[t.dataset.k]; if (x) put(x.key, { ...x, done: t.checked }); }
+  else if (k === "foto") {
+    const f = t.files[0]; t.value = ""; if (!f) return;
+    const n = $("#fnote"); foto.note = n ? n.value.trim() : "";
+    try { foto.img = await shrink(f); } catch (err) { foto.err = "No se pudo abrir esa imagen."; drawAdd(); return; }
+    fotoSend();
+  }
   else if (k === "photo") { if (t.files[0]) await addPhoto(t.files[0]); t.value = ""; }
   else if (k === "import") {
     const f = t.files[0]; if (!f) return;
@@ -758,6 +825,14 @@ document.addEventListener("change", async e => {
     t.value = "";
   }
 });
+document.addEventListener("input", e => {
+  const t = e.target; if (!foto.res || !t.dataset) return;
+  const k = t.dataset.fg ?? t.dataset.fi; if (k == null) return;
+  const it = foto.res.items[+k]; if (!it) return;
+  if (t.dataset.fg != null) { it.g = Math.max(0, Number(t.value) || 0); const n = fotoN(it); const el = $("#fn" + k); if (el) el.textContent = `${nf(n[0])} kcal · P ${r0(n[1])} · C ${r0(n[2])} · G ${r0(n[3])}`; }
+  else it.on = t.checked;
+  const tt = $("#ftot"); if (tt) tt.innerHTML = fotoTotHTML();
+});
 document.addEventListener("submit", e => {
   const f = e.target, k = f.dataset.form; if (!k) return;
   e.preventDefault();
@@ -765,6 +840,7 @@ document.addEventListener("submit", e => {
   if (k === "weight") { const kg = parseFloat(fd.kg); if (!fd.d || !(kg > 0)) return; put("w-" + fd.d, { kind: "weight", date: fd.d, kg: r1(kg) }); const p = cur(); if (fd.d >= (p.wDate || "")) { p.w = r1(kg); p.wDate = fd.d; saveP(); } toast("Peso guardado"); }
   else if (k === "measure") { const m = { kind: "measure", date: fd.d }; let any = false; for (const x of ["cintura","cadera","pecho","brazo","muslo"]) if (fd[x]) { m[x] = r1(parseFloat(fd[x])); any = true; } if (!any) return toast("Escribe al menos una medida"); put("m-" + fd.d, { ...(D["m-" + fd.d] || {}), ...m }); toast("Medidas guardadas"); }
   else if (k === "shop") { const n = fd.n.trim(); if (!n) return; put("s-" + uid(), { kind: "shop", name: n.slice(0, 60), cat: fd.c, done: false }); }
+  else if (k === "aicode") { const c = (fd.c || "").trim(); if (!c) return; localStorage.setItem(CODE_K, c); foto.needCode = false; if (foto.img) fotoSend(); else drawAdd(); }
   else if (k === "code") { const c = (fd.code || "").replace(/\D/g, ""); if (c.length < 6) return toast("Código no válido"); lookupCode(c); }
   else if (k === "food") {
     const g = Math.max(1, Number(fd.g) || 100), per = v => r1((Number(v) || 0) * 100 / g);

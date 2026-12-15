@@ -167,3 +167,18 @@ td.n,th.n{text-align:end;font-variant-numeric:tabular-nums}
 .banner{background:var(--card2);border-radius:12px;padding:12px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 @media(max-width:520px){.herogrid{grid-template-columns:minmax(0,1fr)}.mbar{grid-template-columns:5em minmax(0,1fr) auto}.kpi b{font-size:22px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* Foto IA */
+.addrow{display:flex;gap:8px}.addrow .add{flex:1 1 0;width:auto;min-width:0}.addrow .cam{flex:0 0 auto;width:auto;display:inline-flex;align-items:center;gap:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;border-radius:12px;min-height:48px;padding:0 16px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:16px;flex:1}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:focus-within{outline:3px solid var(--red);outline-offset:2px}
+.fprev{width:100%;max-height:240px;object-fit:cover;border-radius:14px;display:block}
+.fitems{list-style:none;margin:0;padding:0}
+.fitems li{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:8px 0}
+.fitems .chk{display:flex;align-items:center;gap:10px;flex:1;min-width:0;font-weight:500;font-size:15px}
+.fitems .chk small{color:var(--mut);font-weight:400;font-size:13px}
+.fitems input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:var(--ok)}
+.fitems .gin{display:flex;align-items:center;gap:4px;font-weight:500;flex:none}
+.fitems .gin input{width:72px;min-height:40px;text-align:end}
+.tag{font-size:11px;font-weight:700;background:var(--aji);color:var(--ajiInk);border-radius:6px;padding:1px 6px;vertical-align:middle}
+.err{color:var(--red);margin:0;font-weight:600}
