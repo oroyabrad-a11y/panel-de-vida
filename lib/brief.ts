@@ -6,6 +6,7 @@ import { cargarTodo } from "@/lib/dashboard";
 import { pedirTexto } from "@/lib/anthropic";
 import { plantillaResumen } from "@/lib/email/brief-template";
 import { formatDia, formatHora, ymdInTz } from "@/lib/time";
+import { MACROS, perfil, saludDeHoy } from "@/lib/salud";
 
 const SYSTEM = `Eres el asistente personal de una persona y le escribes su resumen matutino en español, tono directo y cercano.
 Usa solo los datos que recibes; no inventes eventos, correos ni tareas. Si una sección no tiene datos, dilo en una línea.
@@ -19,6 +20,8 @@ Lista corta con hora y título; menciona choques y el bloque libre más largo.
 Máximo 5, cada uno con remitente y qué piden.
 ## Alertas
 Las alertas recibidas, una por línea.
+## Salud de hoy
+Una o dos líneas con el gimnasio o la caminata, el almuerzo y la cena del plan, y el meal prep si toca.
 ## Sugerencia
 Solo si el día está sobrecargado (poco tiempo libre, choques o muchas tareas para hoy): una propuesta concreta para reorganizarlo. Si no, una línea diciendo que el día se ve manejable.`;
 
@@ -56,6 +59,16 @@ export async function generarResumen(db: Db, userId: string, ahora = new Date())
         }
       : "no disponible",
     alertas: todo.alertas.map((a) => a.texto),
+    salud_hoy: (() => {
+      const s = saludDeHoy(ymdInTz(ahora, tz));
+      return {
+        actividad: s.gimnasio ? `Gimnasio ${s.gimnasio.dia} (${s.gimnasio.foco}): ${s.gimnasio.ejercicios.join(", ")}` : s.actividad,
+        almuerzo: s.almuerzo,
+        cena: s.cena,
+        meal_prep: s.mealPrep,
+        metas: `${perfil.kcal} kcal · P ${MACROS.proteina} g · C ${MACROS.carbos} g · G ${MACROS.grasa} g · agua ${perfil.agua}`,
+      };
+    })(),
   };
 
   const markdown = await pedirTexto({ system: SYSTEM, user: JSON.stringify(datos), effort: "medium", maxTokens: 6000 });

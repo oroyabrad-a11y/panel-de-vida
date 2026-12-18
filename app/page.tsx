@@ -12,6 +12,9 @@ import { Tareas } from "@/components/panel/tareas";
 import { Alertas } from "@/components/panel/alertas";
 import { Conexiones } from "@/components/panel/conexiones";
 import { EnviarResumen } from "@/components/panel/enviar-resumen";
+import { Salud } from "@/components/panel/salud";
+import { saludDeHoy } from "@/lib/salud";
+import { ymdInTz } from "@/lib/time";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -59,6 +62,10 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ g
 
       <SeccionCard titulo="Alertas cruzadas">
         <Alertas alertas={alertas} />
+      </SeccionCard>
+
+      <SeccionCard titulo="Salud y comidas">
+        <Salud hoy={saludDeHoy(ymdInTz(new Date(), tz))} />
       </SeccionCard>
 
       <SeccionCard titulo="Conexiones">
