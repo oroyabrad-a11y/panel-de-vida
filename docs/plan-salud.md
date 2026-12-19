@@ -76,6 +76,9 @@ Va en el paso de movilidad de cada sesión, y en casa los días sin gym.
 | Psoas | Marcha sentado con liga en los pies (sube en 1 s, baja en 3 s) | 3×10 por lado |
 | Psoas | Elevación de rodilla de pie con liga, apoyado en la pared, 2 s arriba | 3×10 por lado |
 | Psoas | Dead bug | 3×8 por lado |
+| Pie y tobillo | Pie corto: sin doblar los dedos, sube el arco 5 s | 3×10 por pie |
+| Pie y tobillo | Elevación de talones lenta (sube 1 s, baja 3 s) | 3×12 |
+| Pie y tobillo | Elevación de puntas apoyado en la pared | 3×15 |
 | Equilibrio | Parado en un pie (luego ojos cerrados, luego sobre un cojín) | 3×30 s por lado |
 
 El equilibrio es clave con el LCA roto: entrena a la rodilla a estabilizarse sola.
@@ -88,12 +91,12 @@ Del 21 dic al 18 ene. La idea: si la cadera mejora fortaleciendo estos músculos
 - **Psoas:** marcha sentado y elevación de rodilla de pie con liga, más dead bug. Si al levantar la rodilla contra la liga te duele (no solo suena), baja la resistencia o sáltalo y coméntalo.
 
 **Cada domingo, al pesarte, anota en la libreta:**
-| Semana | Inestabilidad (0–10) | ¿Sonó? (pocas / varias / muchas) | ¿Dolió? ¿En qué? |
-|---|---|---|---|
-| 27 dic | | | |
-| 3 ene | | | |
-| 10 ene | | | |
-| 17 ene | | | |
+| Semana | Inestabilidad (0–10) | ¿Sonó? (pocas / varias / muchas) | ¿Dolió? ¿En qué? | Tobillo (0–10, ¿hinchado?) |
+|---|---|---|---|---|
+| 27 dic | | | | |
+| 3 ene | | | | |
+| 10 ene | | | | |
+| 17 ene | | | | |
 
 Antes de empezar, anota cómo estás hoy para comparar.
 
@@ -107,11 +110,24 @@ Almeja 1×15 por lado · puente de glúteo 1×15 · extensión terminal con liga
 - Semanas 3–4: liga más dura y más tiempo en los isométricos.
 - Semana 5 en adelante: puente a una pierna, escalón más alto y equilibrio sobre un cojín.
 
+## Pie y tobillo izquierdo
+
+- Cuando caminas o estás mucho tiempo de pie, sientes que el peso se va hacia el **talón izquierdo**, y hace poco te empezó a **doler el tobillo**.
+- Puede ser una compensación por la rodilla: el cuerpo descarga distinto esa pierna y el tobillo recibe más trabajo. No es un diagnóstico.
+- **De pie:** reparte el peso en tres puntos de cada pie (talón, base del dedo gordo y base del meñique) y en los dos pies por igual.
+- **En el mercado:** cambia de postura seguido y no te quedes apoyado en una sola pierna.
+- **Calzado:** zapatillas con buena suela y soporte para estar de pie; evita sandalias planas.
+- **Cardio:** si el tobillo duele en la caminadora inclinada, baja la inclinación o cámbiala por bicicleta.
+- Ejercicios de pie y tobillo en la rutina de casa (pie corto, elevación de talones y de puntas) y el equilibrio en un pie.
+- **Ve al traumatólogo** si el dolor sigue más de 1–2 semanas, si se hincha, si empeora o si no puedes apoyar bien.
+
 ## Calambres ("conejos")
+
+Te dan en la cadera y en la rodilla, o sea en los músculos del muslo y la cadera.
 
 - Agua 2,5–3 L. Con mucho sudor no quites la sal del todo: una pizca en las comidas, o agua con limón y una pizca de sal.
 - Potasio y magnesio: plátano, papa, camote, espinaca, avena, maní y yogur (ya están en tu menú).
-- Estira pantorrillas e isquios al final de cada sesión.
+- Estira al final de cada sesión, 30 s cada uno: cuádriceps, isquios, aductores y flexor de cadera.
 - Cuando te dé: estira suave el músculo y masajéalo.
 - Si te dan seguido, de noche o con hinchazón: consúltalo con el médico (te puede pedir un análisis de electrolitos).
 
@@ -221,6 +237,7 @@ Seguridad: el pollo cocido dura 3–4 días; congela el táper del día 4.
 ## Pendientes
 - En el próximo control: confirmar qué ejercicios de pierna te convienen y contar lo de la cadera (suena y algo se mueve al levantar la rodilla).
 - Comprar una mini liga elástica para la rutina de rodilla y cadera.
+- Contar al traumatólogo lo del tobillo izquierdo y que el peso se va al talón (antes si duele más de 1–2 semanas o se hincha).
 - Armar un menú de 4 días distinto para el próximo meal prep.
 - Hoja imprimible con la lista de compras.
 - Seguir revisando pesos y repeticiones para saber cuándo subir.

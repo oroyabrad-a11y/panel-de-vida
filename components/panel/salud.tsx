@@ -7,6 +7,7 @@ import {
   CALAMBRES,
   MOVILIDAD,
   PREHAB,
+  PIE,
   PREHAB_REGLAS,
   PRUEBA_CADERA,
   COMIDAS,
@@ -149,6 +150,15 @@ export function Salud({ hoy }: { hoy: SaludHoy }) {
           ))}
         </ul>
         {hoy.mealPrep && <p className="font-medium">{hoy.mealPrep}</p>}
+      </div>
+
+      <div className="space-y-1">
+        <p className="font-medium">Pie y tobillo izquierdo</p>
+        <ul className="list-disc space-y-0.5 pl-5 text-xs text-muted-foreground">
+          {PIE.map((x) => (
+            <li key={x}>{x}</li>
+          ))}
+        </ul>
       </div>
 
       <div className="space-y-1">

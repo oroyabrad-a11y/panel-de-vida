@@ -167,6 +167,14 @@ export const PREHAB: { bloque: string; ejercicios: string[] }[] = [
     ],
   },
   {
+    bloque: "Pie y tobillo",
+    ejercicios: [
+      "Pie corto: sin doblar los dedos, sube el arco 5 s, 3×10 por pie",
+      "Elevación de talones lenta (sube 1 s, baja 3 s), 3×12",
+      "Elevación de puntas apoyado en la pared, 3×15",
+    ],
+  },
+  {
     bloque: "Equilibrio",
     ejercicios: ["Parado en un pie 3×30 s por lado (luego ojos cerrados, luego sobre un cojín)"],
   },
@@ -189,6 +197,7 @@ export const PRUEBA_CADERA = {
     "Inestabilidad de cadera del 0 al 10",
     "¿Sonó esta semana? Pocas veces, varias o muchas",
     "¿Dolió? Sí o no, y en qué movimiento",
+    "Tobillo izquierdo del 0 al 10 y si se hinchó",
   ],
   regla: "Si en la revisión bajó la inestabilidad, sigue igual. Si no cambia o duele, coméntalo al traumatólogo.",
 };
@@ -196,9 +205,19 @@ export const PRUEBA_CADERA = {
 export const CALAMBRES = [
   "Agua 2,5–3 L; con mucho sudor no quites la sal del todo (una pizca en las comidas o agua con limón y una pizca de sal)",
   "Potasio y magnesio: plátano, papa, camote, espinaca, avena, maní, yogur",
-  "Estira pantorrillas e isquios al final de cada sesión",
+  "Estira cuádriceps, isquios, aductores y flexor de cadera al final de cada sesión (30 s cada uno)",
   "Cuando te dé: estira suave el músculo y masajéalo",
   "Si te dan seguido, de noche o con hinchazón: consúltalo con el médico",
+];
+
+// Pie y tobillo izquierdo: al estar de pie el peso se va al talón izquierdo (posible compensación por la rodilla)
+// y hace poco duele el tobillo.
+export const PIE = [
+  "De pie: reparte el peso entre talón, base del dedo gordo y base del meñique, en los dos pies",
+  "En el mercado cambia de postura seguido y no te quedes apoyado en una sola pierna",
+  "Zapatillas con buena suela y soporte; evita sandalias planas para estar mucho tiempo de pie",
+  "Si el tobillo duele en la caminadora, baja la inclinación",
+  "Si el dolor sigue más de 1–2 semanas, se hincha o empeora: al traumatólogo",
 ];
 
 export const MUNECA = [
