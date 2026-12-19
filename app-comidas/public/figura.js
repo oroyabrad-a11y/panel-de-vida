@@ -85,81 +85,150 @@ function solve(spec, p) {
 
 const P = (a, b) => `M${a[0].toFixed(1)} ${a[1].toFixed(1)}L${b[0].toFixed(1)} ${b[1].toFixed(1)}`;
 const lerp = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
-// Estilo "anatómico": cuerpo gris con volumen sobre fondo oscuro y el músculo que trabaja en azul brillante.
-const BODY = "var(--fig-body,#b3b9c1)", DARK = "var(--fig-body2,#666d77)", LIGHT = "var(--fig-light,#f2f5f8)",
-  SHORTS = "var(--fig-shorts,#4b525c)", SHORTS2 = "var(--fig-shorts2,#252a30)", SHOE = "var(--fig-shoe,#2e3238)", HAIR = "var(--fig-hair,#23272c)",
-  HOT = "var(--fig-hot,#33bfff)", HOT2 = "var(--fig-hot2,#c9f0ff)";
-const st = (a, b, c, w, extra = "") => `<path d="${P(a, b)}" stroke="${c}" stroke-width="${w.toFixed ? +w.toFixed(1) : w}" stroke-linecap="round" fill="none"${extra}/>`;
+// Cuerpo humano: siluetas con forma de músculo (más anchas en el vientre muscular, finas en las articulaciones),
+// sombreado suave y el músculo que trabaja en azul brillante. Fondo oscuro.
+const SK = ["var(--fig-skin,#c3c8cf)", "var(--fig-skin2,#737a84)", "var(--fig-skin3,#f4f6f9)"];        // piel: base, sombra, brillo
+const SKF = ["var(--fig-skinF,#8f959e)", "var(--fig-skinF2,#4f555d)", "var(--fig-skinF3,#c9ced5)"];   // lado lejano (más oscuro)
+const SH = ["var(--fig-shorts,#3d434b)", "var(--fig-shorts2,#1f2328)", "#6a717b"];
+const SHOE = ["var(--fig-shoe,#2b2f35)", "#141619", "#59606a"];
+const HAIR = "var(--fig-hair,#1d2024)", HOT = "var(--fig-hot,#2fbcff)", HOT2 = "var(--fig-hot2,#c6efff)";
+const f1 = v => v.toFixed(1);
+const st = (a, b, c, w, extra = "") => `<path d="M${f1(a[0])} ${f1(a[1])}L${f1(b[0])} ${f1(b[1])}" stroke="${c}" stroke-width="${f1(w)}" stroke-linecap="round" fill="none"${extra}/>`;
 const off = (p, n, d) => [p[0] + n[0] * d, p[1] + n[1] * d];
-// Normal del segmento que mira hacia la luz (arriba a la izquierda)
-function lit(a, b) {
-  const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1;
-  let n = [-dy / l, dx / l];
-  if (n[0] * -0.45 + n[1] * -0.9 < 0) n = [-n[0], -n[1]];
-  return n;
+const LIGHTV = [-0.45, -0.9];
+// Curva cerrada suave por puntos (Catmull-Rom)
+function smooth(pts) {
+  const n = pts.length; let d = `M${f1(pts[0][0])} ${f1(pts[0][1])}`;
+  for (let i = 0; i < n; i++) {
+    const p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n];
+    d += `C${f1(p1[0] + (p2[0] - p0[0]) / 6)} ${f1(p1[1] + (p2[1] - p0[1]) / 6)} ${f1(p2[0] - (p3[0] - p1[0]) / 6)} ${f1(p2[1] - (p3[1] - p1[1]) / 6)} ${f1(p2[0])} ${f1(p2[1])}`;
+  }
+  return d + "Z";
 }
-// Miembro con volumen: borde oscuro, cuerpo y brillo
-function tube(a, b, w, base = BODY, dark = DARK) {
-  const n = lit(a, b);
-  return st(a, b, dark, w) + st(off(a, n, w * .1), off(b, n, w * .1), base, w * .74) + st(off(a, n, w * .27), off(b, n, w * .27), LIGHT, w * .18, ' opacity=".6"');
+// Contorno a lo largo de una línea central c(t) -> [punto, tangente]. prof: [t, ancho del lado "ant", ancho del lado opuesto]
+function outline(c, prof, ant, k = 1, shift = [0, 0], t0 = -9, t1 = 9) {
+  const A = [], B = [];
+  const pr = prof.filter(q => q[0] >= t0 - 1e-6 && q[0] <= t1 + 1e-6);
+  for (const [t, wa, wp] of pr) {
+    const [p, tg] = c(t), nr = [-tg[1] * ant, tg[0] * ant];
+    A.push([p[0] + nr[0] * wa * k + shift[0], p[1] + nr[1] * wa * k + shift[1]]);
+    B.push([p[0] - nr[0] * wp * k + shift[0], p[1] - nr[1] * wp * k + shift[1]]);
+  }
+  const ends = (q, dir) => { const [p, tg] = c(q[0]); const w = (q[1] + q[2]) / 2 * k * 0.55; return [p[0] + tg[0] * w * dir + shift[0], p[1] + tg[1] * w * dir + shift[1]]; };
+  return smooth([...A, ends(pr[pr.length - 1], 1), ...B.reverse(), ends(pr[0], -1)]);
 }
-// Músculo que trabaja: vientre muscular azul con brillo
-function hot(a, b, w, k0 = .12, k1 = .88) {
-  const A = lerp(a, b, k0), B = lerp(a, b, k1), n = lit(a, b);
-  return `<g filter="url(#figGlow)">` + st(A, B, HOT, w * .78) + st(off(A, n, w * .2), off(B, n, w * .2), HOT2, w * .2, ' opacity=".8"') + `</g>`;
+const lineC = (a, b) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, tg = [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; return t => [[a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], tg]; };
+// Parte del cuerpo con volumen: sombra, base corrida hacia la luz y brillo difuso
+function part(c, prof, ant, col, t0, t1) {
+  const lv = [LIGHTV[0] * 1.3, LIGHTV[1] * 1.3];
+  return `<path d="${outline(c, prof, ant, 1, [0, 0], t0, t1)}" fill="${col[1]}"/>` +
+    `<path d="${outline(c, prof, ant, 0.88, lv, t0, t1)}" fill="${col[0]}"/>` +
+    `<path d="${outline(c, prof, ant, 0.42, [LIGHTV[0] * 3.2, LIGHTV[1] * 3.2], t0, t1)}" fill="${col[2]}" opacity=".5" filter="url(#figSoft)"/>`;
 }
+function hotPart(c, prof, ant, t0, t1) {
+  return `<g filter="url(#figGlow)"><path d="${outline(c, prof, ant, 0.82, [LIGHTV[0], LIGHTV[1]], t0, t1)}" fill="${HOT}" opacity=".95"/>` +
+    `<path d="${outline(c, prof, ant, 0.32, [LIGHTV[0] * 3, LIGHTV[1] * 3], t0, t1)}" fill="${HOT2}" opacity=".7"/></g>`;
+}
+// Perfiles [t, anterior, posterior] (medio ancho)
+const PR = {
+  th: [[-0.08, 9, 9.5], [0.12, 10, 10], [0.38, 10, 9], [0.7, 8, 7], [0.92, 6.2, 6], [1.04, 6, 5.5]],
+  sn: [[-0.04, 5.8, 5.6], [0.12, 5.2, 7], [0.3, 4.8, 8.6], [0.52, 4.2, 6.2], [0.82, 3.4, 3.4], [1.02, 3.6, 3.8]],
+  ua: [[-0.12, 7.5, 7.5], [0.1, 8, 7.8], [0.32, 6, 6.6], [0.55, 6.4, 5.8], [0.84, 4.8, 4.6], [1.03, 4.4, 4.4]],
+  fa: [[-0.04, 4.6, 4.6], [0.2, 5.8, 5.2], [0.48, 4.8, 4.4], [0.86, 3.2, 3.1], [1.0, 3, 3]],
+  ft: [[-0.28, 4.8, 4.2], [0.25, 4.2, 3.2], [0.75, 3.4, 2.6], [1.08, 2.6, 2.2]],
+  torsoS: [[-0.2, 6, 7], [-0.06, 10, 12.5], [0.1, 10.5, 11.5], [0.3, 9.5, 8.6], [0.5, 10.5, 9.8], [0.66, 12, 11], [0.8, 12.8, 11.4], [0.93, 9.5, 10.5], [1.04, 5, 6]],
+  torsoF: [[-0.22, 13, 13], [-0.02, 17, 17], [0.16, 15.5, 15.5], [0.36, 14, 14], [0.6, 16.5, 16.5], [0.8, 19.5, 19.5], [0.92, 17.5, 17.5], [1.03, 7, 7]],
+};
 const DEFS = `<defs><filter id="figGlow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="1.8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>` +
+  `<filter id="figSoft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="1.6"/></filter>` +
   `<radialGradient id="figBg" cx="50%" cy="42%" r="72%"><stop offset="0" stop-color="var(--fig-bg1,#2b3039)"/><stop offset="1" stop-color="var(--fig-bg2,#060709)"/></radialGradient></defs>`;
+const cross = (u, v) => u[0] * v[1] - u[1] * v[0];
 function draw(spec, J, p) {
   const foco = new Set(spec.foco || []);
   const front = spec.view === "front";
-  const leg = s => {
+  const ta = Math.atan2(J.n[1] - J.r[1], J.n[0] - J.r[0]);
+  const fwd = front ? [0, 0] : [Math.cos(ta + Math.PI / 2), Math.sin(ta + Math.PI / 2)];   // hacia donde mira el pecho
+  // Lado anterior de un segmento: +1 si la normal (-ty, tx) apunta hacia "adelante"
+  const antOf = (a, b, toward, sign, cx) => {
+    const tg = [b[0] - a[0], b[1] - a[1]], nr = [-tg[1], tg[0]];
+    if (toward) { const v = [toward[0] - a[0], toward[1] - a[1]], cr = cross(tg, v); if (Math.abs(cr) > 0.06 * Math.hypot(...tg) * Math.hypot(...v)) return Math.sign(cr) * sign; }
+    if (front) return Math.sign((a[0] - cx) * nr[0] || 1) * -1;   // de frente: el lado de afuera como "posterior"
+    return (nr[0] * fwd[0] + nr[1] * fwd[1]) >= 0 ? 1 : -1;
+  };
+  const leg = (s, col) => {
     const P0 = J["p" + s], K = J["k" + s], A = J["a" + s], T = J["t" + s];
-    return tube(P0, K, 16) + (foco.has("th" + s) ? hot(P0, K, 16, .3, .9) : "") + tube(P0, lerp(P0, K, .34), 18, SHORTS, SHORTS2) +
-      tube(K, A, 13) + (foco.has("sn" + s) ? hot(K, A, 13, .08, .7) : "") + st(A, T, SHOE, front ? 9 : 10) + (foco.has("ft" + s) ? hot(A, T, 9, 0, 1) : "");
+    const aT = antOf(P0, K, A, -1, J.r[0]), aS = antOf(K, A, P0, -1, J.r[0]);
+    const cT = lineC(P0, K), cS = lineC(K, A), cF = lineC(A, T);
+    const fprof = front ? [[-0.4, 4, 4], [0.3, 4.5, 4.5], [1.1, 4, 4]] : PR.ft;
+    return part(cS, PR.sn, aS, col) + (foco.has("sn" + s) ? hotPart(cS, PR.sn, aS, 0.05, 0.6) : "") +
+      part(cT, PR.th, aT, col) + (foco.has("th" + s) ? hotPart(cT, PR.th, aT, 0.3, 0.92) : "") +
+      part(cT, PR.th.map(q => [q[0], q[1] + 0.8, q[2] + 0.8]), aT, SH, -0.08, 0.38) +
+      part(cF, fprof, antOf(A, T, null, 1, J.r[0]) || 1, SHOE) + (foco.has("ft" + s) ? hotPart(cF, fprof, 1, -0.2, 0.9) : "");
   };
-  const arm = s => {
+  const arm = (s, col) => {
     const S = J["s" + s], E = J["e" + s], Hh = J["h" + s];
-    return tube(S, E, 12) + (foco.has("ua" + s) ? hot(S, E, 12, .05, .85) : "") +
-      tube(E, Hh, 9.5) + (foco.has("fa" + s) ? hot(E, Hh, 9.5, .05, .75) : "") +
-      `<circle cx="${Hh[0].toFixed(1)}" cy="${Hh[1].toFixed(1)}" r="5" fill="${BODY}" stroke="${DARK}" stroke-width="1.5"/>`;
+    const aU = antOf(S, E, Hh, 1, J.n[0]), aF = antOf(E, Hh, S, 1, J.n[0]);
+    const cU = lineC(S, E), cA = lineC(E, Hh);
+    const dir = Math.atan2(Hh[1] - E[1], Hh[0] - E[0]) * 180 / Math.PI;
+    return part(cU, PR.ua, aU, col) + (foco.has("ua" + s) ? hotPart(cU, PR.ua, aU, -0.05, 0.85) : "") +
+      part(cA, PR.fa, aF, col) + (foco.has("fa" + s) ? hotPart(cA, PR.fa, aF, 0.05, 0.7) : "") +
+      `<ellipse cx="${f1(Hh[0] + Math.cos(dir * Math.PI / 180) * 3.5)}" cy="${f1(Hh[1] + Math.sin(dir * Math.PI / 180) * 3.5)}" rx="5.6" ry="3.6" transform="rotate(${f1(dir)} ${f1(Hh[0] + Math.cos(dir * Math.PI / 180) * 3.5)} ${f1(Hh[1] + Math.sin(dir * Math.PI / 180) * 3.5)})" fill="${col[0]}" stroke="${col[1]}" stroke-width="1.2"/>`;
   };
-  const far = html => front ? html : `<g opacity=".5">${html}</g>`;
   const props = layer => [...(spec.props || []), ...(spec.extra || [])].filter(x => (x.z || "back") === layer).map(x => prop(x, J)).join("");
-  // Tronco con curva opcional (arch)
+  // Tronco: línea central curva (arch) de la cadera al cuello
   const arch = p.arch || 0, mid = lerp(J.r, J.n, 0.5);
   const tl = Math.hypot(J.n[0] - J.r[0], J.n[1] - J.r[1]) || 1;
-  const nx = -(J.n[1] - J.r[1]) / tl, ny = (J.n[0] - J.r[0]) / tl;
-  const ctrl = [mid[0] + nx * arch, mid[1] + ny * arch];
-  const curve = (w, c, d = [0, 0], extra = "") => `<path d="M${(J.r[0] + d[0]).toFixed(1)} ${(J.r[1] + d[1]).toFixed(1)}Q${(ctrl[0] + d[0]).toFixed(1)} ${(ctrl[1] + d[1]).toFixed(1)} ${(J.n[0] + d[0]).toFixed(1)} ${(J.n[1] + d[1]).toFixed(1)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" fill="none"${extra}/>`;
-  const ln = lit(J.r, J.n);
-  let torso;
+  const ctrl = [mid[0] - (J.n[1] - J.r[1]) / tl * arch, mid[1] + (J.n[0] - J.r[0]) / tl * arch];
+  const cTor = t => {
+    const u = 1 - t, pt = [u * u * J.r[0] + 2 * u * t * ctrl[0] + t * t * J.n[0], u * u * J.r[1] + 2 * u * t * ctrl[1] + t * t * J.n[1]];
+    const d = [2 * u * (ctrl[0] - J.r[0]) + 2 * t * (J.n[0] - ctrl[0]), 2 * u * (ctrl[1] - J.r[1]) + 2 * t * (J.n[1] - ctrl[1])], l = Math.hypot(...d) || 1;
+    return [pt, [d[0] / l, d[1] / l]];
+  };
+  let torso, lines = "";
+  const tAnt = front ? 1 : antOf(J.r, J.n, null, 1, 0);
   if (front) {
-    const chest = lerp(J.r, J.n, 0.62);
-    torso = tube(J.r, J.n, 25) + st(chest, J.n, DARK, 31) + st(off(chest, [0, -1], 1.5), off(J.n, [0, -1], 1.5), BODY, 25) + tube(J.sN, J.sF, 13) +
-      st(lerp(chest, J.n, .3), J.n, LIGHT, 8, ' opacity=".35"') +
-      tube(J.pN, J.pF, 20, SHORTS, SHORTS2) + tube(J.r, lerp(J.r, J.n, 0.18), 26, SHORTS, SHORTS2) +
-      (foco.has("t") ? hot(J.r, J.n, 18, .2, .8) : "");
+    torso = part(cTor, PR.torsoF, 1, SK) + part(cTor, PR.torsoF.map(q => [q[0], q[1] + 0.6, q[2] + 0.6]), 1, SH, -0.22, 0.16);
+    const at = t => cTor(t)[0];
+    const pc = at(0.78), ab0 = at(0.58), ab1 = at(0.22);
+    lines = `<g stroke="${SK[1]}" stroke-width="1.1" fill="none" opacity=".75" stroke-linecap="round">` +
+      `<path d="M${f1(pc[0] - 14)} ${f1(pc[1] - 2)}Q${f1(pc[0] - 6)} ${f1(pc[1] + 7)} ${f1(pc[0])} ${f1(pc[1] + 1)}Q${f1(pc[0] + 6)} ${f1(pc[1] + 7)} ${f1(pc[0] + 14)} ${f1(pc[1] - 2)}"/>` +
+      st(ab0, ab1, SK[1], 1.1) + [0.5, 0.4, 0.3].map(t => { const q = at(t); return `<path d="M${f1(q[0] - 7)} ${f1(q[1])}Q${f1(q[0])} ${f1(q[1] + 1.5)} ${f1(q[0] + 7)} ${f1(q[1])}"/>`; }).join("") + `</g>`;
   } else {
-    const ang = Math.atan2(J.n[1] - J.r[1], J.n[0] - J.r[0]) + Math.PI / 2;
-    const fd = [Math.cos(ang), Math.sin(ang)];
-    const c1 = lerp(J.r, J.n, 0.45), c2 = lerp(J.r, J.n, 0.8);
-    torso = curve(23, DARK) + st(off(c1, fd, 2), off(c2, fd, 3), DARK, 23) + curve(17, BODY, [ln[0] * 2, ln[1] * 2]) + st(off(c1, fd, 2.5), off(c2, fd, 3.5), BODY, 17) +
-      curve(4, LIGHT, [ln[0] * 6.5, ln[1] * 6.5], ' opacity=".45"') +
-      tube(J.r, lerp(J.r, J.n, 0.2), 24, SHORTS, SHORTS2) +
-      (foco.has("t") ? `<g filter="url(#figGlow)">${curve(12, HOT, [fd[0] * 2, fd[1] * 2])}</g>` : "");
+    torso = part(cTor, PR.torsoS, tAnt, SK) + part(cTor, PR.torsoS.map(q => [q[0], q[1] + 0.6, q[2] + 0.6]), tAnt, SH, -0.2, 0.12);
+    const [pc, tg] = cTor(0.74), nr = [-tg[1] * tAnt, tg[0] * tAnt];
+    const a1 = off(pc, nr, 11.5), a2 = off(off(pc, nr, 4), tg, -3);
+    lines = `<path d="M${f1(a1[0])} ${f1(a1[1])}Q${f1(off(a1, tg, -4)[0])} ${f1(off(a1, tg, -4)[1])} ${f1(a2[0])} ${f1(a2[1])}" stroke="${SK[1]}" stroke-width="1.2" fill="none" opacity=".7"/>`;
   }
-  // Cabeza: cuello, cara y pelo
-  const fdir = front ? -90 : Math.atan2(J.hd[1] - J.n[1], J.hd[0] - J.n[0]) * 180 / Math.PI + 90;
-  const back = add(J.hd, fdir + 180, 2.5), top = add(J.hd, fdir - 90, 2.5);
-  const headc = `<circle cx="${J.hd[0].toFixed(1)}" cy="${J.hd[1].toFixed(1)}" r="${L.head + 1}" fill="${BODY}" stroke="${DARK}" stroke-width="2"/>` +
-    `<circle cx="${(J.hd[0] - 3).toFixed(1)}" cy="${(J.hd[1] - 3).toFixed(1)}" r="3" fill="${LIGHT}" opacity=".35"/>`;
-  const hair = front
-    ? `<path d="M${(J.hd[0] - 11).toFixed(1)} ${(J.hd[1] - 1).toFixed(1)}A11 11 0 0 1 ${(J.hd[0] + 11).toFixed(1)} ${(J.hd[1] - 1).toFixed(1)}Q${J.hd[0].toFixed(1)} ${(J.hd[1] - 7).toFixed(1)} ${(J.hd[0] - 11).toFixed(1)} ${(J.hd[1] - 1).toFixed(1)}Z" fill="${HAIR}"/>`
-    : `<circle cx="${((back[0] + top[0]) / 2).toFixed(1)}" cy="${((back[1] + top[1]) / 2).toFixed(1)}" r="${L.head - 1}" fill="${HAIR}"/>` + `<circle cx="${add(J.hd, fdir, 2)[0].toFixed(1)}" cy="${add(J.hd, fdir, 2)[1].toFixed(1)}" r="${L.head - 2}" fill="${BODY}"/>`;
-  const neck = tube(J.n, J.hd, 9) + (foco.has("cuello") ? hot(J.n, J.hd, 9, 0, .7) : "");
-  const shadow = `<ellipse cx="${J.r[0].toFixed(1)}" cy="${GROUND + 3}" rx="50" ry="4.5" fill="#000" opacity=".45"/>`;
-  return DEFS + `<rect width="${W}" height="${H}" fill="url(#figBg)"/>` + shadow + props("back") + (front ? "" : far(leg("F") + arm("F"))) + neck + (front ? leg("F") + leg("N") : "") + torso + (front ? arm("F") + arm("N") : leg("N")) + headc + hair + (front ? "" : arm("N")) + props("front");
+  if (foco.has("t")) torso += hotPart(cTor, front ? PR.torsoF : PR.torsoS.map(q => [q[0], q[1], q[2] * 0.6]), tAnt, 0.12, 0.85);
+  // Cabeza: cráneo, cara (mandíbula y nariz), oreja y pelo
+  const hdir = Math.atan2(J.hd[1] - J.n[1], J.hd[0] - J.n[0]);
+  const hv = [Math.cos(hdir), Math.sin(hdir)];
+  let face = hv[1] < 0 ? [-hv[1], hv[0]] : [hv[1], -hv[0]];
+  if (!front && fwd[0] * face[0] + fwd[1] * face[1] < 0) face = [-face[0], -face[1]];
+  const neckC = lineC(J.n, J.hd);
+  const neck = part(neckC, [[-0.25, 6, 7], [0.5, 4.6, 4.8], [0.9, 4.6, 4.6]], 1, SK) + (foco.has("cuello") ? hotPart(neckC, [[0, 6, 6], [0.8, 4.5, 4.5]], 1, 0, 0.8) : "");
+  const H0 = J.hd, deg = hdir * 180 / Math.PI;
+  let head;
+  if (front) {
+    head = `<ellipse cx="${f1(H0[0])}" cy="${f1(H0[1] + 1)}" rx="8.6" ry="10.8" fill="${SK[1]}"/><ellipse cx="${f1(H0[0] - 0.6)}" cy="${f1(H0[1] + 0.4)}" rx="7.8" ry="10" fill="${SK[0]}"/>` +
+      `<ellipse cx="${f1(H0[0] - 9)}" cy="${f1(H0[1] + 1)}" rx="1.8" ry="3" fill="${SK[1]}"/><ellipse cx="${f1(H0[0] + 9)}" cy="${f1(H0[1] + 1)}" rx="1.8" ry="3" fill="${SK[1]}"/>` +
+      `<path d="M${f1(H0[0] - 8.6)} ${f1(H0[1] - 1)}Q${f1(H0[0] - 9)} ${f1(H0[1] - 12)} ${f1(H0[0])} ${f1(H0[1] - 11)}Q${f1(H0[0] + 9)} ${f1(H0[1] - 12)} ${f1(H0[0] + 8.6)} ${f1(H0[1] - 1)}Q${f1(H0[0])} ${f1(H0[1] - 7)} ${f1(H0[0] - 8.6)} ${f1(H0[1] - 1)}Z" fill="${HAIR}"/>` +
+      `<path d="M${f1(H0[0] - 3)} ${f1(H0[1] + 6)}Q${f1(H0[0])} ${f1(H0[1] + 7.5)} ${f1(H0[0] + 3)} ${f1(H0[1] + 6)}" stroke="${SK[1]}" stroke-width="1" fill="none"/>`;
+  } else {
+    const c = H0, cf = off(off(c, face, 3.4), hv, -0.8), jaw = off(off(c, face, 4.6), hv, -5.6), nose = off(off(c, face, 9.9), hv, -0.2);
+    const hc = off(off(c, face, -1.8), hv, 1.6), ear = off(off(c, face, -0.8), hv, -0.8);
+    const E = (q, rx, ry, fill, extra = "") => `<ellipse cx="${f1(q[0])}" cy="${f1(q[1])}" rx="${rx}" ry="${ry}" transform="rotate(${f1(deg)} ${f1(q[0])} ${f1(q[1])})" fill="${fill}"${extra}/>`;
+    head = E(c, 10.4, 9.6, SK[1]) + E(off(c, LIGHTV, 0.6), 9.6, 8.8, SK[0]) + E(hc, 9.4, 8.6, HAIR) +
+      E(cf, 6.6, 7.2, SK[0]) + `<ellipse cx="${f1(jaw[0])}" cy="${f1(jaw[1])}" rx="4.8" ry="4" fill="${SK[0]}"/>` +
+      `<circle cx="${f1(nose[0])}" cy="${f1(nose[1])}" r="1.8" fill="${SK[0]}"/>` + E(ear, 2.2, 3, SK[1]) +
+      `<circle cx="${f1(off(cf, face, 2.5)[0])}" cy="${f1(off(off(cf, face, 2.5), hv, 1.5)[1])}" r="0.9" fill="${SK[1]}"/>`;
+  }
+  const shadow = `<ellipse cx="${f1(J.r[0])}" cy="${GROUND + 3}" rx="50" ry="4.5" fill="#000" opacity=".45"/>`;
+  const farSide = front ? "" : leg("F", SKF) + arm("F", SKF);
+  const body = front
+    ? neck + leg("F", SK) + leg("N", SK) + torso + lines + arm("F", SK) + arm("N", SK) + head
+    : farSide + neck + torso + lines + leg("N", SK) + head + arm("N", SK);
+  return DEFS + `<rect width="${W}" height="${H}" fill="url(#figBg)"/>` + shadow + props("back") + body + props("front");
 }
 
 function pt(v, J) { return typeof v === "string" ? J[v] : v; }
