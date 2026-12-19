@@ -67,14 +67,37 @@ Va en el paso de movilidad de cada sesión, y en casa los días sin gym.
 | Rodilla | Extensión terminal de rodilla con liga | 3×15 |
 | Rodilla | Sentadilla isométrica en la pared, sin pasar de 90° | 3×30–45 s |
 | Rodilla | Step-up a un escalón bajo, lento | 3×10 por lado |
+| Rodilla | Sentarse y pararse de una silla, lento (3 s al bajar) | 3×10 |
 | Cadera | Almeja con liga | 3×15 por lado |
 | Cadera | Abducción lateral acostado | 3×12 por lado |
 | Cadera | Puente de glúteo (luego a una pierna) | 3×12 |
 | Cadera | Caminata lateral con liga | 3×10 pasos por lado |
 | Cadera | Plancha lateral | 3×20–30 s por lado |
+| Psoas | Marcha sentado con liga en los pies (sube en 1 s, baja en 3 s) | 3×10 por lado |
+| Psoas | Elevación de rodilla de pie con liga, apoyado en la pared, 2 s arriba | 3×10 por lado |
+| Psoas | Dead bug | 3×8 por lado |
 | Equilibrio | Parado en un pie (luego ojos cerrados, luego sobre un cojín) | 3×30 s por lado |
 
 El equilibrio es clave con el LCA roto: entrena a la rodilla a estabilizarse sola.
+
+### Prueba de 4 semanas: cuádriceps, glúteo y psoas
+Del 21 dic al 18 ene. La idea: si la cadera mejora fortaleciendo estos músculos, probablemente les faltaba fuerza.
+
+- **Cuádriceps:** isométrico, extensión terminal con liga, sentadilla en la pared, step-up y sentarse y pararse de la silla; en el gym, sentadilla en máquina y extensión (Legs A).
+- **Glúteo:** puente, almeja, abducción lateral y caminata lateral; en el gym, hip thrust y peso muerto rumano (Legs B).
+- **Psoas:** marcha sentado y elevación de rodilla de pie con liga, más dead bug. Si al levantar la rodilla contra la liga te duele (no solo suena), baja la resistencia o sáltalo y coméntalo.
+
+**Cada domingo, al pesarte, anota en la libreta:**
+| Semana | Inestabilidad (0–10) | ¿Sonó? (pocas / varias / muchas) | ¿Dolió? ¿En qué? |
+|---|---|---|---|
+| 27 dic | | | |
+| 3 ene | | | |
+| 10 ene | | | |
+| 17 ene | | | |
+
+Antes de empezar, anota cómo estás hoy para comparar.
+
+**Cómo leerlo el 18 ene:** si la inestabilidad bajó y suena menos, sigue con la rutina. Si sigue igual o empieza a doler, llévale estas notas al traumatólogo; le sirven para entender qué pasa. Aunque mejore, igual coméntaselo en tu próximo control por la rodilla.
 
 ### Activación antes de Legs A y Legs B (5 min)
 Almeja 1×15 por lado · puente de glúteo 1×15 · extensión terminal con liga 1×15 · equilibrio en un pie 2×30 s.

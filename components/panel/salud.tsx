@@ -8,6 +8,7 @@ import {
   MOVILIDAD,
   PREHAB,
   PREHAB_REGLAS,
+  PRUEBA_CADERA,
   COMIDAS,
   ESTRUCTURA_SESION,
   MUNECA,
@@ -82,6 +83,21 @@ export function Salud({ hoy }: { hoy: SaludHoy }) {
           </>
         )}
       </div>
+
+      {hoy.diaSemana === 0 && (
+        <div className="rounded-md border p-2">
+          <p className="font-medium">
+            Prueba de cadera ({PRUEBA_CADERA.inicio.split("-").reverse().slice(0, 2).join("/")} al{" "}
+            {PRUEBA_CADERA.revision.split("-").reverse().slice(0, 2).join("/")})
+          </p>
+          <ul className="list-disc space-y-0.5 pl-5 text-muted-foreground">
+            {PRUEBA_CADERA.anotar.map((a) => (
+              <li key={a}>{a}</li>
+            ))}
+          </ul>
+          <p className="text-xs text-muted-foreground">{PRUEBA_CADERA.regla}</p>
+        </div>
+      )}
 
       {hoy.prehab && (
         <div className="space-y-1">

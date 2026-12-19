@@ -36,7 +36,7 @@ export type Sesion = {
 // Índice 0 = domingo (igual que Date.getUTCDay).
 type Prehab = "casa" | "activacion" | null;
 const SEMANA: (Sesion & { gym: boolean; rodilla?: boolean; prehab?: Prehab })[] = [
-  { gym: false, nombre: "Descanso", ejercicios: [], notas: ["Pésate en ayunas y anótalo", "Meal prep para lunes a jueves"] },
+  { gym: false, nombre: "Descanso", ejercicios: [], notas: ["Pésate en ayunas y anótalo", "Prueba de cadera: anota en la libreta cómo estuvo la semana"] },
   {
     gym: true,
     nombre: "Push",
@@ -145,6 +145,7 @@ export const PREHAB: { bloque: string; ejercicios: string[] }[] = [
       "Extensión terminal de rodilla con liga 3×15",
       "Sentadilla isométrica en la pared, sin pasar de 90°, 3×30–45 s",
       "Step-up a un escalón bajo, lento, 3×10 por lado",
+      "Sentarse y pararse de una silla, lento (3 s al bajar), 3×10",
     ],
   },
   {
@@ -155,6 +156,14 @@ export const PREHAB: { bloque: string; ejercicios: string[] }[] = [
       "Puente de glúteo 3×12 (luego a una pierna)",
       "Caminata lateral con liga 3×10 pasos por lado",
       "Plancha lateral 3×20–30 s por lado",
+    ],
+  },
+  {
+    bloque: "Psoas (flexor de cadera)",
+    ejercicios: [
+      "Marcha sentado con liga en los pies: sube la rodilla en 1 s y baja en 3 s, 3×10 por lado",
+      "Elevación de rodilla de pie con liga, apoyado en la pared, mantén 2 s arriba, 3×10 por lado",
+      "Dead bug 3×8 por lado",
     ],
   },
   {
@@ -171,6 +180,18 @@ export const PREHAB_REGLAS = [
   "Lento y controlado; molestia leve está bien, dolor no",
   "Semanas 1–2 suave; 3–4 liga más dura y más tiempo; 5+ puente a una pierna, escalón más alto y equilibrio en cojín",
 ];
+
+// Prueba de 4 semanas: fortalecer cuádriceps, glúteo y psoas y ver si mejora la cadera.
+export const PRUEBA_CADERA = {
+  inicio: "2026-12-21",
+  revision: "2027-01-18",
+  anotar: [
+    "Inestabilidad de cadera del 0 al 10",
+    "¿Sonó esta semana? Pocas veces, varias o muchas",
+    "¿Dolió? Sí o no, y en qué movimiento",
+  ],
+  regla: "Si en la revisión bajó la inestabilidad, sigue igual. Si no cambia o duele, coméntalo al traumatólogo.",
+};
 
 export const CALAMBRES = [
   "Agua 2,5–3 L; con mucho sudor no quites la sal del todo (una pizca en las comidas o agua con limón y una pizca de sal)",
