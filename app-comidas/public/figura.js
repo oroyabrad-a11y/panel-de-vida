@@ -296,5 +296,17 @@ function still(spec, i = 1) {
   return `<svg viewBox="0 0 ${W} ${H}" class="fig" aria-hidden="true">${draw(spec, solve(spec, p), p)}</svg>`;
 }
 
-window.Figura = { mount, still, GROUND, W, H };
+// Posición en el tiempo (ms) según la secuencia del ejercicio
+function poseAt(spec, ms) {
+  const poses = spec.poses, seq = spec.seq || [[1, 1], [1, 0.4], [0, 2], [0, 0.4]];
+  const total = seq.reduce((a, s) => a + s[1], 0);
+  let tt = (ms / 1000) % total, from = poses[seq[seq.length - 1][0]];
+  for (const [to, d] of seq) {
+    if (tt <= d) return lerpPose(from, poses[to], ease(d ? tt / d : 1));
+    tt -= d; from = poses[to];
+  }
+  return from;
+}
+
+window.Figura = { mount, still, solve, poseAt, PR, L, GROUND, W, H };
 })();
