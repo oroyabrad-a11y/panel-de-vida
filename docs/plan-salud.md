@@ -1,113 +1,206 @@
-# Plan de salud, físico e imagen
+# Plan de gym y alimentación · Verano 2027
 
-Todo lo que armamos con Claude: metas, gimnasio, dieta peruana, rutina de cara, sueño y postura, más la app de comidas. Lo del día a día aparece en la sección **Salud y comidas** del panel y en el resumen matutino. Los datos están en `lib/salud.ts`; edítalos ahí si algo cambia.
+Vacaciones: 16 dic 2026 – 14 mar 2027. Lo del día aparece en la sección **Salud y comidas** del panel y en el resumen matutino. Los datos están en `lib/salud.ts`; edítalos ahí si algo cambia.
+
+Material relacionado: página "Mi rutina de gym" en Notion (dentro de "Panel de Vida · Verano 2027") y el horario imprimible con la tabla de peso de los 13 domingos: https://claude.ai/artifact/58Eccug2WBJ99Ln7ZNneg3
 
 ## Datos y metas
 
 | | |
 |---|---|
-| Edad | 21 años |
-| Altura / peso inicial | 1,70 m / 94 kg |
-| Objetivo | Bajar grasa sin perder músculo |
-| Calorías | 2.200 – 2.300 al día (déficit moderado) |
-| Proteína | ~160 g al día |
-| Ritmo esperado | 0,5 – 0,8 kg por semana (6 – 9 kg en 3 meses) |
-| Agua | 2 – 3 litros al día |
-| Sueño | 7 – 8 horas, siempre a la misma hora |
+| Edad / altura | 21 años / 1,70 m |
+| Peso | 94 kg → **86 – 88 kg** (hasta mediados de marzo) |
+| Ritmo | 0,5 – 1 kg por semana |
+| Objetivo estético | Hombros y bíceps (el bíceps crece menos que el tríceps) |
+| Calorías | ~2.300 al día (déficit de 400 – 500; gasto ~2.800 – 3.000) |
+| Proteína | 140 – 160 g |
+| Agua | 2,5 – 3 L |
+| Pesaje | Domingos en ayunas |
 
-- Pésate 1 vez por semana, el mismo día y en ayunas.
-- Si en 2 semanas no bajas nada, quita unas 200 kcal (por ejemplo, medio plato de arroz).
-- Cuando puedas, hazte un análisis de sangre básico (glucosa, colesterol y tiroides).
+## Horario
 
-## Gimnasio: PPL (Push / Pull / Legs) en 3 días
+| Hora | Qué |
+|---|---|
+| 4:45 | Levantarse |
+| 5:00 – 9:00 | Trabajo con mamá |
+| 9:00 – 11:00 | Gym (lunes a viernes) |
+| Después | Ayudar en el mercado |
+| 15:00 | Libre |
+| 21:00 | Dormir |
 
-| Día | Foco | Ejercicios |
+En el gym no llevas celular: apunta pesos y repes en la libreta.
+
+## Rodilla izquierda
+
+- **Ligamento cruzado anterior (LCA) desgarrado por completo.**
+- El traumatólogo te dijo que estás bien: a otra persona le costaría caminar, pero a ti te sostienen los músculos. Te indicó **fortalecer la pierna para postergar la operación**. Por eso los días de pierna (Legs A y Legs B) son parte clave del plan.
+- Prioriza isquiotibiales (curl femoral, peso muerto rumano), cuádriceps y glúteo (hip thrust): son los que estabilizan la rodilla.
+- Movimientos controlados y sin rebote. Lo usual con el LCA roto es evitar giros, pivotes, saltos y cambios bruscos de dirección; en el baile, cuidado con los giros sobre la pierna izquierda.
+- Si la rodilla "se va", se hincha o duele: para y consulta al traumatólogo o a un fisio.
+- Si tienes dudas con algún ejercicio, como la extensión de cuádriceps o qué tan profundo bajar en la sentadilla, pregúntale al traumatólogo o a un fisio en tu próximo control.
+
+## Cadera
+
+- La sientes algo inestable y **te suena**. Al levantar la rodilla sientes que algo "se mueve" arriba, cerca del hueso de la cadera.
+- Muchas veces es un tendón que pasa por encima del hueso al mover la pierna ("cadera en resorte"). Si no duele, suele ser común y mejora fortaleciendo el glúteo medio y estirando el flexor de cadera. No es un diagnóstico: coméntaselo al traumatólogo en tu próximo control, junto con lo de la rodilla.
+- Consulta antes si suena **con dolor**, si se traba o bloquea, si te duele la ingle o si cojeas.
+
+## Movilidad y fortalecimiento de rodilla y cadera
+
+Hacer sin dolor: molestia leve está bien, dolor no. Rodilla alineada con el pie (que no se vaya hacia adentro), lento y controlado. Necesitas una mini liga elástica.
+
+### Movilidad (8 min)
+Va en el paso de movilidad de cada sesión, y en casa los días sin gym.
+1. Gato-vaca ×10
+2. 90/90 de cadera ×8 por lado
+3. Estiramiento de flexor de cadera (rodilla en el piso sobre una toalla) 30 s por lado
+4. Tobillo: rodilla a la pared ×10 por lado
+5. Figura 4 para glúteo 30 s por lado
+6. Isquios con toalla, acostado, 30 s por lado
+7. Muñecas: círculos y apoyo suave 1 min
+
+### Fortalecimiento (15–20 min, en casa martes, jueves y sábado desde las 15:00)
+| Bloque | Ejercicio | Series |
 |---|---|---|
-| **Push** (lunes) | Pecho, hombros y tríceps | Press de banca 4×6–8 · Press militar 3×8–10 · Press inclinado con mancuernas 3×10–12 · Elevaciones laterales 4×12–15 · Fondos o tríceps en polea 3×10–12 |
-| **Pull** (miércoles) | Espalda y bíceps | Dominadas o jalón al pecho 4×8–10 · Remo con barra 3×8–10 · Remo con mancuerna 3×10–12 · Face pulls 3×15 · Curl de bíceps 3×10–12 · Curl martillo 2×12 |
-| **Legs** (viernes) | Piernas y core | Sentadilla 4×6–8 · Peso muerto rumano 3×8–10 · Prensa 3×10–12 · Curl femoral 3×12 · Pantorrillas 4×15 · Plancha 3×45 s |
+| Rodilla | Isométrico de cuádriceps (toalla bajo la rodilla, aprieta) | 10 × 10 s |
+| Rodilla | Elevación de pierna recta | 3×12 por lado |
+| Rodilla | Extensión terminal de rodilla con liga | 3×15 |
+| Rodilla | Sentadilla isométrica en la pared, sin pasar de 90° | 3×30–45 s |
+| Rodilla | Step-up a un escalón bajo, lento | 3×10 por lado |
+| Cadera | Almeja con liga | 3×15 por lado |
+| Cadera | Abducción lateral acostado | 3×12 por lado |
+| Cadera | Puente de glúteo (luego a una pierna) | 3×12 |
+| Cadera | Caminata lateral con liga | 3×10 pasos por lado |
+| Cadera | Plancha lateral | 3×20–30 s por lado |
+| Equilibrio | Parado en un pie (luego ojos cerrados, luego sobre un cojín) | 3×30 s por lado |
 
-- **Sobrecarga progresiva:** cuando llegues al tope de repeticiones en todas las series, sube el peso la siguiente semana.
-- Descanso: 2–3 min en los básicos (banca, militar, remo, sentadilla, rumano) y 1–2 min en el resto.
-- Deja 1–2 repeticiones en reserva; la última serie puede ir al fallo en los accesorios.
-- Elevaciones laterales y face pulls son clave para hombros anchos y buena postura (forma en V).
-- Con 3 días, cada músculo se entrena 1 vez por semana. Si algún día puedes ir 4 o más, rota PPL seguido (Push, Pull, Legs, Push…) para entrenar cada músculo más seguido.
-- Martes, jueves y sábado: caminar 40 min (u 8.000 – 10.000 pasos). Domingo: descanso.
+El equilibrio es clave con el LCA roto: entrena a la rodilla a estabilizarse sola.
+
+### Activación antes de Legs A y Legs B (5 min)
+Almeja 1×15 por lado · puente de glúteo 1×15 · extensión terminal con liga 1×15 · equilibrio en un pie 2×30 s.
+
+### Progresión
+- Semanas 1–2: suave, con liga ligera.
+- Semanas 3–4: liga más dura y más tiempo en los isométricos.
+- Semana 5 en adelante: puente a una pierna, escalón más alto y equilibrio sobre un cojín.
+
+## Calambres ("conejos")
+
+- Agua 2,5–3 L. Con mucho sudor no quites la sal del todo: una pizca en las comidas, o agua con limón y una pizca de sal.
+- Potasio y magnesio: plátano, papa, camote, espinaca, avena, maní y yogur (ya están en tu menú).
+- Estira pantorrillas e isquios al final de cada sesión.
+- Cuando te dé: estira suave el músculo y masajéalo.
+- Si te dan seguido, de noche o con hinchazón: consúltalo con el médico (te puede pedir un análisis de electrolitos).
+
+## Muñeca izquierda
+
+- Tendón inflamado; la radiografía salió bien y el traumatólogo te dio pastillas, pero la sientes algo inestable.
+- Muñequeras en press con mancuernas y sin impulso con esa muñeca.
+- Movilidad de muñecas en cada sesión.
+- Si duele: para y consulta al traumatólogo, a un fisio o al entrenador del gym. No te autodiagnostiques.
+
+## Rutina semanal
+
+| Día | Sesión | Ejercicios |
+|---|---|---|
+| Lunes | **Push** | Press banca plano en máquina · press inclinado (máquina o mancuernas) · press militar en máquina 32 kg 2×6–8 · laterales en polea 4×15–20 (drop 10 → 6 kg) en superserie con jalón de tríceps · tríceps katana · fondos asistidos 2×6–10 · crunch en máquina |
+| Martes | **Pull** | Jalón neutro · jalón en V · remo abierto · remo unilateral neutro · pec deck invertido · trapecio con mancuernas 3×15 · curl inclinado · curl predicador · curl martillo |
+| Miércoles | **Legs A** | Sentadilla en máquina · extensión de cuádriceps · curl femoral 2×10–15 · aductores · pantorrillas (primera semana con 20 % menos de peso) |
+| Jueves | **Hombros y brazos** | Bíceps primero: curl bayesiano, predicador, martillo · laterales · pec deck invertido · press militar ligero · tríceps |
+| Viernes | **Legs B + core** | Peso muerto rumano · hip thrust · curl femoral · pantorrillas · lumbar · abdominales |
+| Sábado | Activo | Baile o caminata |
+| Domingo | Descanso | Pesarse en ayunas |
+
+- La división en Legs A y Legs B la propuso el coach; se puede cambiar.
+- **Rodilla:** la pierna se entrena para estabilizar la rodilla, por indicación del traumatólogo (ver "Rodilla izquierda").
+- **Época de exámenes (2 días):** un día torso completo y otro día pierna.
+
+### Estructura de cada sesión
+1. Calentamiento 5–7 min
+2. Movilidad 5–8 min (cadera, tobillo y muñecas; ver "Movilidad y fortalecimiento")
+3. Aproximación: 50 % y 75 % × 5 en el primer ejercicio
+4. Pesas 60–75 min. Compuestos: 2 series pesadas de 6–8 cerca del fallo
+5. Cardio 15–20 min en caminadora inclinada
+6. Estiramiento 8–10 min
+
+### Registro de cargas
+Última sesión registrada: jueves 17 dic (Pull). La muñeca estuvo bien.
+
+| Ejercicio | Hiciste | Próximo paso |
+|---|---|---|
+| Jalón al pecho | 68 kg | 73 kg cuando salgan 8 repes limpias en las 2 series |
+| Remo unilateral | 30 kg (antes 40) | Subir de 2 en 2 kg si la muñeca no molesta |
+| Trapecio | 14 kg, 4×15 | Probar 16 kg |
+| Curl inclinado | 10 kg × ~10 + drop a 6 kg × 10, 3 series | 12 kg cuando hagas 12 repes con 10 kg en las 3 series; bajar en 3 s |
+| Curl predicador | 15 kg unilateral → 5 kg → 25 kg a dos brazos × 10 | Probar 16–17 kg unilateral |
+| Crunch en máquina | 48 kg × 15 | +5 kg cuando salga fácil |
 
 ## Nutrición
 
-### Macros del día
-| | Gramos | kcal |
-|---|---|---|
-| Proteína | 160 g | 640 |
-| Grasa | 70 g | 630 |
-| Carbohidratos | ~245 g | ~980 |
-| **Total** | | **~2.250** |
+### Reglas
+- Plato: ½ verduras, ¼ proteína, ¼ carbohidrato.
+- Si el peso no baja 2 domingos seguidos: quita ~150 kcal (½ taza de arroz) o camina más.
+- Cada ~6 semanas: 1 semana con ~300 kcal más, como descanso.
+- Al llegar a 86 – 88 kg: mantenimiento de ~2.700 kcal, misma proteína.
 
-Fibra: 25 – 30 g al día.
+### Alimentos que te gustan
+- **Proteína:** pollo (pechuga o encuentro sin piel), huevos sancochados, atún en lata, bistec o churrasco
+- **Carbohidratos:** arroz, papa, camote, plátano, plátano bellaco sancochado, avena
+- **Verduras:** todas, sobre todo zanahoria, tomate, pepino, espárragos, brócoli y espinaca
+- **Otros:** yogur griego, manzana
 
-### Reparto por comida (aproximado)
-| Comida | kcal | Proteína |
-|---|---|---|
-| Desayuno | 450 | 35 g |
-| Media mañana | 250 | 20 g |
-| Almuerzo | 650 | 45 g |
-| Pre-gym / tarde | 400 | 30 g |
-| Cena | 500 | 40 g |
+### Menú base (meal prep para 4 días)
+| Hora | Qué | kcal | Proteína |
+|---|---|---|---|
+| 5:00 | 50 g de avena + 150 g de yogur griego + 1 manzana | 400 | 23 g |
+| 8:30 | 2 huevos sancochados + 1 plátano (antes del gym) | 245 | 13 g |
+| 12:00 | 180 g de pollo + 1½ tazas de arroz (incluye ½ taza de ajuste) + brócoli y zanahoria | 680 | 55 g |
+| 15:30 | 1 lata de atún + camote o plátano bellaco + ensalada de tomate y pepino | 380 | 27 g |
+| 19:00 | 150 g de bistec + 1 papa mediana + espinaca o espárragos | 500 | 40 g |
+| | **Total** | **~2.200** | **~158 g** |
 
-### Reglas que más pesan
-- Proteína en cada comida: 35 – 45 g en las principales y 20 – 30 g en los snacks.
-- Carbos alrededor del gym: plátano antes, y arroz o papa en la comida de después.
-- Días sin gym: media porción menos de arroz o papa en la cena.
-- Fibra con verduras en almuerzo y cena, y menestras 2 – 3 veces por semana.
-- Grasas con medida: 1 cda de aceite por olla, ¼ de palta, 20 g de maní.
-- Si en 2 semanas el peso no baja, quita 200 kcal.
+Con aceite, aliños y fruta extra se llega a ~2.300.
 
-## Dieta
+### Equivalencias para variar
+- **Proteína:** 180 g de pollo = 150 g de bistec = 1½ latas de atún = 4 huevos + 1 clara
+- **Carbohidrato:** 1 taza de arroz = 1 papa grande (250 g) = 1 camote mediano = ½ plátano bellaco grande
 
-### Lo que se repite todos los días
-- **Desayuno:** 3 huevos y 2 claras (revueltos con tomate y cebolla, o en tortilla), 1 pan integral y 1 fruta. Para variar: ½ taza de avena con leche descremada, plátano y 2 huevos sancochados.
-- **Media mañana:** yogur griego natural o leche descremada, con un puñado de maní (20 g).
-- **Antes del gimnasio:** 1 plátano.
-- **Tarde:** 1 lata de atún con 1 pan, o 1 fruta con 2 huevos sancochados.
+### Ideas de platos
+Lomo o pollo saltado casero (1 cdta de aceite) · sudado de pollo con camote · causa de atún light (con yogur griego en vez de mayonesa) · tortilla de 3 huevos con espinaca y bellaco · pollo al horno con papa y zanahoria · overnight oats.
 
-### Almuerzos y cenas de la semana
+Otras opciones del plan anterior: ají de gallina light, seco de pollo con frejoles, ceviche con camote, chaufa casero con mucho pollo, sudado de pescado, lentejas con huevo.
 
-| Día | Almuerzo | Cena |
-|---|---|---|
-| Lun | Pollo saltado (papa sancochada o ½ taza de arroz, sin papas fritas) | Tortilla de verduras con 2 huevos y 100 g de pollo |
-| Mar | Lentejas con ½ taza de arroz, 1 huevo en poco aceite y ensalada | Pescado a la plancha (bonito o jurel) con ensalada y ½ camote |
-| Mié | Ají de gallina light con ½ taza de arroz y papa | Ensalada de pollo deshilachado con ¼ de palta y choclo |
-| Jue | Seco de pollo con frejoles y ½ taza de arroz | Saltado de verduras con carne magra |
-| Vie | Ceviche con camote y un poco de choclo, más una causa de atún pequeña | Pollo al horno con verduras salteadas |
-| Sáb | Arroz chaufa casero (mucho pollo y huevo, poco arroz, poco sillao) | Sudado de pescado con ½ yuca |
-| Dom | Comida libre, en porción normal | Algo ligero: 3 huevos con ensalada |
+### Lista de compras (4 días)
+Pechuga 1 kg · bistec magro 800 g · 12 huevos · 4 latas de atún en agua · yogur griego sin azúcar 1 kg · arroz 300 g · avena 500 g · papa 1 kg · 2 camotes · 2 plátanos bellacos · 4 plátanos · 4 manzanas · 2 brócolis · 5 zanahorias · 6 tomates · 3 pepinos · espinaca y espárragos (1 atado de cada uno) · limones, cebolla roja, ajo · comino, pimienta, sillao bajo en sodio, poco aceite.
 
-Nada de sopa a la minuta.
+### Meal prep
+1. Arroz a la olla.
+2. Sancocha juntos papa, camote y bellaco.
+3. Huevos 10–12 min.
+4. Pollo al horno o a la plancha, en 4 tápers de 180 g.
+5. Brócoli al vapor 5 min.
+6. Verduras picadas sin aliñar.
+7. Bistec crudo en 4 porciones: congela 2 y cocínalo el mismo día que lo comes.
 
-**Porciones:** proteína 150 – 200 g (palma y media) · arroz, papa o camote del tamaño de tu puño · verduras libres.
+Seguridad: el pollo cocido dura 3–4 días; congela el táper del día 4.
 
 ### Cómo cocinar
-- 1 cucharada de aceite por olla o sartén, no un chorro.
+- 1 cucharadita de aceite por sartén, no un chorro.
 - Mejor plancha, horno, sancochado o sudado que frito.
 - Poca sal; dale sabor con ajo, comino, ají, limón, culantro y orégano.
-- Saltados con papa sancochada. Cremas (ají de gallina, huancaína) con leche evaporada light y poco pan.
 
 ### Lo que más suma sin darte cuenta
-- Gaseosas, jugos con azúcar y chicha: cámbialos por agua o refresco sin azúcar.
+- Gaseosas, jugos con azúcar y chicha: cámbialos por agua.
 - Pollo a la brasa, salchipapa y frituras: 1 vez por semana como máximo.
 - Alcohol: muchas calorías y te hincha la cara.
 - Pan y galletas entre comidas.
 
-### Meal prep
-- **Domingo:** sancocha 1 kg de pollo, arroz para 3 días, papas y camotes; lava las verduras; sancocha 12 huevos.
-- **Miércoles:** repite la mitad.
-
-### Lista de compras de la semana
-- **Proteína:** 2 kg de pechuga de pollo, 1 kg de pescado, ½ kg de carne magra, 30 huevos, 4 latas de atún, ½ kg de lentejas o frejoles
-- **Carbohidratos:** arroz, papa, camote, pan integral, avena, choclo
-- **Verduras:** cebolla, tomate, lechuga, pepino, zanahoria, brócoli, pimiento, ají
-- **Otros:** plátanos, frutas de estación, limón, yogur griego, leche descremada, maní, 1 palta, aceite de oliva
+## Pendientes
+- En el próximo control: confirmar qué ejercicios de pierna te convienen y contar lo de la cadera (suena y algo se mueve al levantar la rodilla).
+- Comprar una mini liga elástica para la rutina de rodilla y cadera.
+- Armar un menú de 4 días distinto para el próximo meal prep.
+- Hoja imprimible con la lista de compras.
+- Seguir revisando pesos y repeticiones para saber cuándo subir.
 
 ## Cara y piel
 - **Mañana (5 min):** limpiador para piel grasa, crema hidratante en gel, protector solar FPS 50.
@@ -116,8 +209,8 @@ Nada de sopa a la minuta.
 - Menos sal, poca comida procesada y casi nada de alcohol: es lo que más hincha la cara.
 
 ## Sueño
-- 7 – 8 horas, siempre a la misma hora.
-- Celular fuera 30 minutos antes de dormir.
+- De 21:00 a 4:45 (casi 8 horas), siempre a la misma hora.
+- Celular fuera a las 20:30.
 - Boca arriba con la cabeza un poco elevada, o alternando de lado.
 - En 2 semanas se nota: ojos más abiertos y cara menos hinchada.
 

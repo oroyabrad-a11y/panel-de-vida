@@ -1,5 +1,6 @@
-// Plan personal de salud (dieta, gimnasio y rutinas) armado en la conversación con Claude.
+// Plan de gym y alimentación · Verano 2027 (vacaciones del 16 dic 2026 al 14 mar 2027).
 // Datos fijos: se editan aquí. El registro diario de comidas vive en la app de comidas.
+// Plan completo: docs/plan-salud.md
 
 export const APP_COMIDAS_URL = "https://mi-plan-de-comidas.netlify.app";
 
@@ -7,107 +8,242 @@ export const perfil = {
   edad: 21,
   alturaM: 1.7,
   pesoInicialKg: 94,
-  objetivo: "Bajar grasa sin perder músculo",
-  kcal: "2.200 – 2.300",
-  proteinaG: 160,
-  ritmo: "0,5 – 0,8 kg por semana",
-  agua: "2 – 3 litros",
-  sueno: "7 – 8 horas, siempre a la misma hora",
+  metaKg: "86 – 88",
+  objetivo: "Bajar grasa; hombros y bíceps",
+  kcal: "~2.300",
+  proteina: "140 – 160",
+  ritmo: "0,5 – 1 kg por semana",
+  agua: "2,5 – 3 L",
+  sueno: "21:00 – 4:45",
 };
 
-export type DiaGym = "Push" | "Pull" | "Legs";
+export const HORARIO = [
+  { hora: "4:45", que: "Levantarse" },
+  { hora: "5:00 – 9:00", que: "Trabajo con mamá" },
+  { hora: "9:00 – 11:00", que: "Gym (lunes a viernes)" },
+  { hora: "11:00 – 15:00", que: "Mercado" },
+  { hora: "15:00", que: "Tiempo libre" },
+  { hora: "21:00", que: "Dormir" },
+];
 
-// PPL en 3 días: cada sesión con 3 a 4 series; sube peso o reps cada semana (sobrecarga progresiva).
-export const GIMNASIO: Record<DiaGym, { foco: string; ejercicios: string[] }> = {
-  Push: {
-    foco: "Pecho, hombros y tríceps",
-    ejercicios: ["Press de banca 4×6–8", "Press militar 3×8–10", "Press inclinado con mancuernas 3×10–12", "Elevaciones laterales 4×12–15", "Fondos o tríceps en polea 3×10–12"],
-  },
-  Pull: {
-    foco: "Espalda y bíceps",
-    ejercicios: ["Dominadas o jalón al pecho 4×8–10", "Remo con barra 3×8–10", "Remo con mancuerna 3×10–12", "Face pulls 3×15", "Curl de bíceps 3×10–12", "Curl martillo 2×12"],
-  },
-  Legs: {
-    foco: "Piernas y core",
-    ejercicios: ["Sentadilla 4×6–8", "Peso muerto rumano 3×8–10", "Prensa 3×10–12", "Curl femoral 3×12", "Pantorrillas 4×15", "Plancha 3×45 s"],
-  },
+export type Sesion = {
+  nombre: string;
+  ejercicios: string[];
+  notas?: string[];
+  metas?: string[]; // próximas cargas según la última sesión registrada
 };
 
 // Índice 0 = domingo (igual que Date.getUTCDay).
-const MENU: { almuerzo: string; cena: string }[] = [
-  { almuerzo: "Comida libre: pollo a la brasa, chifa o lo que quieras, en porción normal", cena: "Algo ligero: 3 huevos con ensalada" },
-  { almuerzo: "Pollo saltado con papa sancochada o ½ taza de arroz (sin papas fritas)", cena: "Tortilla de verduras con 2 huevos y 100 g de pollo" },
-  { almuerzo: "Lentejas con ½ taza de arroz, 1 huevo en poco aceite y ensalada", cena: "Pescado a la plancha (bonito o jurel) con ensalada y ½ camote" },
-  { almuerzo: "Ají de gallina light con ½ taza de arroz y papa", cena: "Ensalada de pollo deshilachado con ¼ de palta y choclo" },
-  { almuerzo: "Seco de pollo con frejoles y ½ taza de arroz", cena: "Saltado de verduras con carne magra" },
-  { almuerzo: "Ceviche con camote y un poco de choclo, más una causa de atún pequeña", cena: "Pollo al horno con verduras salteadas" },
-  { almuerzo: "Arroz chaufa casero: mucho pollo y huevo, poco arroz y poco sillao", cena: "Sudado de pescado con ½ yuca" },
+type Prehab = "casa" | "activacion" | null;
+const SEMANA: (Sesion & { gym: boolean; rodilla?: boolean; prehab?: Prehab })[] = [
+  { gym: false, nombre: "Descanso", ejercicios: [], notas: ["Pésate en ayunas y anótalo", "Meal prep para lunes a jueves"] },
+  {
+    gym: true,
+    nombre: "Push",
+    ejercicios: [
+      "Press banca plano en máquina",
+      "Press inclinado (máquina o mancuernas, con muñequeras)",
+      "Press militar en máquina 32 kg, 2×6–8",
+      "Laterales en polea 4×15–20 (drop 10 → 6 kg) en superserie con jalón de tríceps",
+      "Tríceps katana",
+      "Fondos asistidos 2×6–10",
+      "Crunch en máquina",
+    ],
+  },
+  {
+    gym: true,
+    prehab: "casa",
+    nombre: "Pull",
+    ejercicios: [
+      "Jalón neutro",
+      "Jalón en V",
+      "Remo abierto",
+      "Remo unilateral neutro",
+      "Pec deck invertido",
+      "Trapecio con mancuernas 3×15",
+      "Curl inclinado",
+      "Curl predicador",
+      "Curl martillo",
+    ],
+    metas: [
+      "Jalón: 68 kg → 73 kg cuando salgan 8 repes limpias en las 2 series",
+      "Remo unilateral: 30 kg, sube de 2 en 2 kg si la muñeca no molesta",
+      "Trapecio: probar 16 kg (hiciste 14 kg 4×15)",
+      "Curl inclinado: 12 kg cuando hagas 12 repes con 10 kg en las 3 series; baja en 3 s",
+      "Curl predicador: probar 16–17 kg unilateral",
+      "Crunch: +5 kg cuando 48 kg × 15 salga fácil",
+    ],
+  },
+  {
+    gym: true,
+    nombre: "Legs A",
+    ejercicios: ["Sentadilla en máquina", "Extensión de cuádriceps", "Curl femoral 2×10–15", "Aductores", "Pantorrillas"],
+    rodilla: true,
+    prehab: "activacion",
+  },
+  {
+    gym: true,
+    prehab: "casa",
+    nombre: "Hombros y brazos",
+    ejercicios: [
+      "Bíceps primero: curl bayesiano",
+      "Curl predicador",
+      "Curl martillo",
+      "Elevaciones laterales",
+      "Pec deck invertido",
+      "Press militar ligero",
+      "Tríceps",
+    ],
+    notas: ["Empiezas por bíceps porque es el que más te cuesta crecer"],
+  },
+  {
+    gym: true,
+    nombre: "Legs B + core",
+    ejercicios: ["Peso muerto rumano", "Hip thrust", "Curl femoral", "Pantorrillas", "Lumbar", "Abdominales"],
+    rodilla: true,
+    prehab: "activacion",
+  },
+  { gym: false, nombre: "Baile o caminata", ejercicios: [], notas: ["Día activo y suave. En el baile, cuidado con los giros sobre la pierna izquierda"], rodilla: true, prehab: "casa" },
 ];
 
-const GYM_POR_DIA: (DiaGym | null)[] = [null, "Push", null, "Pull", null, "Legs", null];
+export const ESTRUCTURA_SESION = [
+  "Calentamiento 5–7 min",
+  "Movilidad 5–8 min (cadera, tobillo y muñecas)",
+  "Aproximación: 50 % y 75 % × 5 en el primer ejercicio",
+  "Pesas 60–75 min · compuestos: 2 series pesadas de 6–8 cerca del fallo",
+  "Cardio 15–20 min en caminadora inclinada",
+  "Estiramiento 8–10 min",
+];
 
-// Nutrición: 160 g proteína (640 kcal) + 70 g grasa (630 kcal) + carbos con el resto.
-export const MACROS = { proteina: 160, grasa: 70, carbos: 245, fibra: 30 };
+// Rodilla izquierda: ligamento cruzado anterior (LCA) desgarrado por completo.
+// El traumatólogo indicó fortalecer la pierna para postergar la operación.
+export const RODILLA = [
+  "LCA izquierdo roto: el traumatólogo pidió fortalecer la pierna para postergar la operación, así que los días de pierna son clave",
+  "Movimientos controlados y sin rebote; evita giros, pivotes y saltos",
+  "Prioriza isquiotibiales (curl femoral, rumano), cuádriceps y glúteo: estabilizan la rodilla",
+  "Si la rodilla se va, se hincha o duele: para y consúltalo",
+];
+
+// Movilidad diaria (8 min): va en el paso de movilidad de cada sesión y los otros días en casa.
+export const MOVILIDAD = [
+  "Gato-vaca ×10",
+  "90/90 de cadera ×8 por lado",
+  "Estiramiento de flexor de cadera (rodilla en el piso sobre una toalla) 30 s por lado",
+  "Tobillo: rodilla a la pared ×10 por lado",
+  "Figura 4 para glúteo 30 s por lado",
+  "Isquios con toalla, acostado, 30 s por lado",
+  "Muñecas: círculos y apoyo suave 1 min",
+];
+
+// Fortalecimiento de rodilla y cadera (15–20 min). En casa martes, jueves y sábado desde las 15:00.
+export const PREHAB: { bloque: string; ejercicios: string[] }[] = [
+  {
+    bloque: "Rodilla",
+    ejercicios: [
+      "Isométrico de cuádriceps (toalla bajo la rodilla, aprieta) 10 × 10 s",
+      "Elevación de pierna recta 3×12 por lado",
+      "Extensión terminal de rodilla con liga 3×15",
+      "Sentadilla isométrica en la pared, sin pasar de 90°, 3×30–45 s",
+      "Step-up a un escalón bajo, lento, 3×10 por lado",
+    ],
+  },
+  {
+    bloque: "Cadera",
+    ejercicios: [
+      "Almeja con liga 3×15 por lado",
+      "Abducción lateral acostado 3×12 por lado",
+      "Puente de glúteo 3×12 (luego a una pierna)",
+      "Caminata lateral con liga 3×10 pasos por lado",
+      "Plancha lateral 3×20–30 s por lado",
+    ],
+  },
+  {
+    bloque: "Equilibrio",
+    ejercicios: ["Parado en un pie 3×30 s por lado (luego ojos cerrados, luego sobre un cojín)"],
+  },
+];
+
+// Versión corta antes de Legs A y Legs B (5 min).
+export const ACTIVACION = ["Almeja 1×15 por lado", "Puente de glúteo 1×15", "Extensión terminal con liga 1×15", "Equilibrio en un pie 2×30 s"];
+
+export const PREHAB_REGLAS = [
+  "Rodilla alineada con el pie: que no se vaya hacia adentro",
+  "Lento y controlado; molestia leve está bien, dolor no",
+  "Semanas 1–2 suave; 3–4 liga más dura y más tiempo; 5+ puente a una pierna, escalón más alto y equilibrio en cojín",
+];
+
+export const CALAMBRES = [
+  "Agua 2,5–3 L; con mucho sudor no quites la sal del todo (una pizca en las comidas o agua con limón y una pizca de sal)",
+  "Potasio y magnesio: plátano, papa, camote, espinaca, avena, maní, yogur",
+  "Estira pantorrillas e isquios al final de cada sesión",
+  "Cuando te dé: estira suave el músculo y masajéalo",
+  "Si te dan seguido, de noche o con hinchazón: consúltalo con el médico",
+];
+
+export const MUNECA = [
+  "Muñequeras en press con mancuernas",
+  "Sin impulso con la muñeca izquierda",
+  "Si duele: para y consulta al traumatólogo, a un fisio o al entrenador del gym",
+];
+
+export const MACROS = { proteina: "140 – 160", kcal: "~2.300", agua: "2,5 – 3 L" };
+
+// Menú base de meal prep (para 4 días).
+export const COMIDAS = [
+  { hora: "5:00", que: "50 g de avena + 150 g de yogur griego + 1 manzana", kcal: 400, proteina: 23 },
+  { hora: "8:30", que: "2 huevos sancochados + 1 plátano (antes del gym)", kcal: 245, proteina: 13 },
+  { hora: "12:00", que: "180 g de pollo + 1½ tazas de arroz + brócoli y zanahoria", kcal: 680, proteina: 55 },
+  { hora: "15:30", que: "1 lata de atún + camote o plátano bellaco + ensalada de tomate y pepino", kcal: 380, proteina: 27 },
+  { hora: "19:00", que: "150 g de bistec + 1 papa mediana + espinaca o espárragos", kcal: 500, proteina: 40 },
+];
+export const TOTAL_COMIDAS = COMIDAS.reduce(
+  (t, c) => ({ kcal: t.kcal + c.kcal, proteina: t.proteina + c.proteina }),
+  { kcal: 0, proteina: 0 },
+);
 
 export const NUTRICION = [
-  "Proteína repartida: 35–45 g en desayuno, almuerzo y cena; 20–30 g en cada snack",
-  "Carbos alrededor del gym: plátano antes y arroz o papa en la comida de después",
-  "Días sin gym: media porción menos de arroz o papa en la cena",
-  "Fibra 25–30 g: verduras en almuerzo y cena, menestras 2–3 veces por semana",
-  "Grasas con medida: 1 cda de aceite por olla, ¼ de palta, 20 g de maní",
-  "Sin gaseosas, jugos con azúcar ni chicha; frituras 1 vez por semana como máximo",
-  "Si en 2 semanas no bajas, quita 200 kcal (medio plato de arroz)",
+  "Plato: ½ verduras, ¼ proteína, ¼ carbohidrato",
+  "Si el peso no baja 2 domingos seguidos: quita ~150 kcal (½ taza de arroz) o camina más",
+  "Cada ~6 semanas: 1 semana con ~300 kcal más, como descanso",
+  "Al llegar a 86–88 kg: mantenimiento de ~2.700 kcal, misma proteína",
 ];
 
-// Aproximado por comida (suma ≈ 2.250 kcal y 160 g de proteína).
-export const COMIDAS_MACROS = [
-  { comida: "Desayuno", kcal: 450, proteina: 35 },
-  { comida: "Media mañana", kcal: 250, proteina: 20 },
-  { comida: "Almuerzo", kcal: 650, proteina: 45 },
-  { comida: "Pre-gym / tarde", kcal: 400, proteina: 30 },
-  { comida: "Cena", kcal: 500, proteina: 40 },
+export const EQUIVALENCIAS = [
+  "Proteína: 180 g de pollo = 150 g de bistec = 1½ latas de atún = 4 huevos + 1 clara",
+  "Carbo: 1 taza de arroz = 1 papa grande (250 g) = 1 camote mediano = ½ plátano bellaco grande",
 ];
-
-export const FIJOS = {
-  desayuno: "3 huevos y 2 claras, 1 pan integral y 1 fruta (o avena con leche, plátano y 2 huevos)",
-  mediaManana: "Yogur griego natural o leche descremada, con un puñado de maní (20 g)",
-  preEntreno: "1 plátano",
-  tarde: "1 lata de atún con 1 pan, o 1 fruta con 2 huevos sancochados",
-  porciones: "Proteína 150–200 g (palma y media) · arroz, papa o camote del tamaño de tu puño · verduras libres",
-};
 
 export const RUTINA_DIARIA = [
   "Cara en la mañana: limpiador, crema hidratante en gel y protector solar FPS 50",
   "Cara en la noche: limpiador y crema hidratante",
   "Chin tucks: 3 series de 10",
-  "2 – 3 litros de agua, poca sal",
-  "Celular fuera 30 min antes de dormir; dormir boca arriba",
+  "Celular fuera 30 min antes de dormir (a las 20:30)",
 ];
 
 export type SaludHoy = {
   diaSemana: number;
-  gimnasio: { dia: DiaGym; foco: string; ejercicios: string[] } | null;
-  actividad: string;
-  almuerzo: string;
-  cena: string;
+  sesion: Sesion;
+  gym: boolean;
+  rodilla: boolean;
+  prehab: Prehab;
   mealPrep: string | null;
 };
 
 export function saludDeHoy(ymd: string): SaludHoy {
   const [y, m, d] = ymd.split("-").map(Number);
   const dia = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
-  const g = GYM_POR_DIA[dia];
+  const { gym, rodilla, prehab, ...sesion } = SEMANA[dia];
   return {
     diaSemana: dia,
-    gimnasio: g ? { dia: g, ...GIMNASIO[g] } : null,
-    actividad: g ? "Descansa 2–3 min en los básicos y 1–2 min en el resto; sube peso o reps cada semana" : dia === 0 ? "Descanso" : "Caminar 40 min (u 8.000 – 10.000 pasos)",
-    almuerzo: MENU[dia].almuerzo,
-    cena: MENU[dia].cena,
+    sesion,
+    gym,
+    rodilla: !!rodilla,
+    prehab: prehab ?? null,
     mealPrep:
       dia === 0
-        ? "Meal prep: sancocha 1 kg de pollo, arroz para 3 días, papas, camotes y 12 huevos"
-        : dia === 3
-          ? "Meal prep: repite la mitad de lo del domingo"
+        ? "Meal prep (lunes a jueves): arroz, sancochar papa, camote y bellaco, huevos 10–12 min, pollo en 4 tápers de 180 g, brócoli al vapor 5 min. Congela el táper del día 4."
+        : dia === 4
+          ? "Meal prep (viernes a domingo) o compra para el siguiente bloque de 4 días."
           : null,
   };
 }

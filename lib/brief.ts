@@ -6,7 +6,7 @@ import { cargarTodo } from "@/lib/dashboard";
 import { pedirTexto } from "@/lib/anthropic";
 import { plantillaResumen } from "@/lib/email/brief-template";
 import { formatDia, formatHora, ymdInTz } from "@/lib/time";
-import { MACROS, perfil, saludDeHoy } from "@/lib/salud";
+import { TOTAL_COMIDAS, perfil, saludDeHoy } from "@/lib/salud";
 
 const SYSTEM = `Eres el asistente personal de una persona y le escribes su resumen matutino en español, tono directo y cercano.
 Usa solo los datos que recibes; no inventes eventos, correos ni tareas. Si una sección no tiene datos, dilo en una línea.
@@ -21,7 +21,7 @@ Máximo 5, cada uno con remitente y qué piden.
 ## Alertas
 Las alertas recibidas, una por línea.
 ## Salud de hoy
-Una o dos líneas con el gimnasio o la caminata, el almuerzo y la cena del plan, y el meal prep si toca.
+Una o dos líneas con la sesión de gym de hoy (o el descanso), una meta de carga si la hay, el aviso de la rodilla si viene y el meal prep si toca.
 ## Sugerencia
 Solo si el día está sobrecargado (poco tiempo libre, choques o muchas tareas para hoy): una propuesta concreta para reorganizarlo. Si no, una línea diciendo que el día se ve manejable.`;
 
@@ -62,11 +62,13 @@ export async function generarResumen(db: Db, userId: string, ahora = new Date())
     salud_hoy: (() => {
       const s = saludDeHoy(ymdInTz(ahora, tz));
       return {
-        actividad: s.gimnasio ? `Gimnasio ${s.gimnasio.dia} (${s.gimnasio.foco}): ${s.gimnasio.ejercicios.join(", ")}` : s.actividad,
-        almuerzo: s.almuerzo,
-        cena: s.cena,
+        gym: s.gym ? `9:00 ${s.sesion.nombre}: ${s.sesion.ejercicios.join(", ")}` : s.sesion.nombre,
+        metas_de_carga: s.sesion.metas ?? [],
+        notas: s.sesion.notas ?? [],
+        rodilla_cadera: s.prehab === "casa" ? "Rutina de rodilla y cadera en casa desde las 15:00 (15–20 min)" : s.prehab === "activacion" ? "Activación de rodilla y cadera antes de pierna (5 min)" : null,
+        rodilla: s.rodilla ? "LCA izquierdo roto: fortalecer pierna (indicación del traumatólogo), controlado y sin giros ni saltos" : null,
         meal_prep: s.mealPrep,
-        metas: `${perfil.kcal} kcal · P ${MACROS.proteina} g · C ${MACROS.carbos} g · G ${MACROS.grasa} g · agua ${perfil.agua}`,
+        metas: `${perfil.kcal} kcal (menú base ${TOTAL_COMIDAS.kcal}), proteína ${perfil.proteina} g, agua ${perfil.agua}, peso ${perfil.pesoInicialKg} → ${perfil.metaKg} kg`,
       };
     })(),
   };
