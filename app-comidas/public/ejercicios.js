@@ -59,7 +59,7 @@ def("triceps_katana", {
 });
 def("fondos_asistidos", {
   n: "Fondos asistidos", musc: "Pecho bajo y tríceps", tipo: "reps", muneca: true,
-  anim: { props: [FL, line(96, 108, 150, 108, 6)], poses: [{ x: 118, y: 104, t: -88, hN: [124, 108], thN: 95, snN: 178 }, { x: 112, y: 128, t: -72, hN: [124, 108], thN: 100, snN: 178 }], seq: [[1, 2], [1, 0.3], [0, 1], [0, 0.4]], foco: ["uaN", "faN", "t"], elbow: { N: "back", F: "back" } },
+  anim: { props: [FL, line(96, 108, 150, 108, 6), line(150, 108, 150, G, 6)], poses: [{ x: 118, y: 104, t: -88, hN: [124, 108], thN: 95, snN: 178 }, { x: 114, y: 130, t: -76, hN: [124, 108], thN: 100, snN: 178 }], seq: [[1, 2], [1, 0.3], [0, 1], [0, 0.4]], foco: ["uaN", "faN", "t"], elbow: { N: "back", F: "back" }, extra: [{ t: "seg", a: "kN", b: "aN", dy: 9, w: 9 }] },
   pasos: ["Apoya las rodillas en la plataforma de asistencia", "Baja hasta que los brazos queden a 90°", "Empuja hacia arriba sin bloquear los codos"],
   claves: ["No bajes de más si molesta el hombro", "Muñecas rectas sobre las barras"],
 });
@@ -105,7 +105,7 @@ def("curl_predicador", {
 });
 def("curl_martillo", {
   n: "Curl martillo", musc: "Braquial y antebrazo", tipo: "reps",
-  anim: { props: [FL], poses: [{ ...STAND, uaN: 92, faN: 90 }, { ...STAND, uaN: 95, faN: -70 }], seq: [[1, 1], [1, 0.3], [0, 2], [0, 0.3]], foco: ["faN"], extra: [db("hN", true)] },
+  anim: { props: [FL], poses: [{ ...STAND, t: -88, uaN: 97, faN: 92 }, { ...STAND, t: -88, uaN: 100, faN: -62 }], seq: [[1, 1], [1, 0.3], [0, 2], [0, 0.3]], foco: ["uaN", "faN"], extra: [db("hN", true)] },
   pasos: ["Palmas mirándose, como si tuvieras martillos", "Sube sin balancear el cuerpo", "Baja lento"], claves: ["Codos quietos a los costados"],
 });
 def("curl_bayesiano", {
@@ -144,7 +144,7 @@ def("curl_femoral", {
 });
 def("aductores", {
   n: "Máquina de aductores", musc: "Aductores (parte interna del muslo)", tipo: "reps",
-  anim: { view: "front", props: [FL], poses: [{ x: 120, y: 100, t: -90, uaN: 96, faN: 92, thN: 118, snN: 92 }, { x: 120, y: 100, t: -90, uaN: 96, faN: 92, thN: 95, snN: 90 }], seq: [[1, 1], [1, 0.5], [0, 2], [0, 0.3]], foco: ["thN", "thF"], extra: [pad("kN", 6), pad("kF", 6)], alt: "Piernas abiertas que se cierran" },
+  anim: { view: "front", len: { th: 0.5 }, props: [FL, rect(90, 146, 60, 10), line(120, 156, 120, G, 6), line(90, G, 150, G, 5)], poses: [{ x: 120, y: 142, t: -90, uaN: 100, faN: 80, thN: 162, snN: 95 }, { x: 120, y: 142, t: -90, uaN: 100, faN: 80, thN: 112, snN: 92 }], seq: [[1, 1], [1, 0.5], [0, 2], [0, 0.3]], foco: ["thN", "thF"], extra: [pad("kN", 6), pad("kF", 6)], alt: "Sentado: piernas abiertas que se cierran" },
   pasos: ["Siéntate con las almohadillas en la parte interna de las rodillas", "Cierra las piernas apretando", "Abre lento"], claves: ["Rango cómodo, sin forzar la apertura"],
 });
 def("pantorrillas", {
@@ -159,17 +159,17 @@ def("rumano", {
 });
 def("hip_thrust", {
   n: "Hip thrust", musc: "Glúteo", tipo: "reps", rodilla: true,
-  anim: { props: [FL, rect(40, 120, 40, 66, )], poses: [{ x: 104, y: 166, t: -158, hd: 30, uaN: 180, faN: 120, fN: [146, G], fF: [140, G] }, { x: 104, y: 128, t: 182, hd: 50, uaN: 120, faN: 60, fN: [146, G], fF: [140, G] }], seq: [[1, 1], [1, 1], [0, 2], [0, 0.3]], foco: ["thN"], extra: [{ t: "plate", at: "r", z: "front" }] },
+  anim: { props: [FL, rect(26, 142, 48, 44)], poses: [{ x: 114, y: 173, t: -140, hd: 15, hN: [116, 165], hF: [116, 165], fN: [160, G], fF: [154, G] }, { x: 126, y: 140, t: 180, hd: 30, hN: [128, 132], hF: [128, 132], fN: [160, G], fF: [154, G] }], seq: [[1, 1], [1, 1], [0, 2], [0, 0.3]], foco: ["thN", "t"], knee: { N: "up", F: "up" }, elbow: { N: "up", F: "up" }, extra: [{ t: "plate", at: "r", z: "front" }] },
   pasos: ["Espalda alta apoyada en el banco, barra en la cadera", "Empuja con los talones hasta alinear rodillas, cadera y hombros", "Aprieta el glúteo 1 s arriba", "Baja controlado"], claves: ["Barbilla hacia el pecho", "Rodillas sin irse hacia adentro"],
 });
 def("lumbar", {
   n: "Hiperextensiones (lumbar)", musc: "Espalda baja y glúteo", tipo: "reps",
-  anim: { props: [FL, line(110, 130, 138, 112, 12), line(122, 124, 122, G, 6), line(60, 178, 76, 160, 8), line(76, 160, 122, 150, 5)], poses: [{ x: 120, y: 116, t: 105, hd: 0, uaN: 100, faN: 90, fN: [70, 168], fF: [72, 170] }, { x: 120, y: 116, t: -42, hd: 0, uaN: 40, faN: -30, fN: [70, 168], fF: [72, 170] }], seq: [[1, 1.2], [1, 0.6], [0, 1.8], [0, 0.3]], foco: ["t"] },
+  anim: { props: [FL, line(121, 130, 137, 110, 14), line(129, 126, 129, G, 6), line(70, 176, 129, 172, 5), line(56, 180, 72, 166, 8)], poses: [{ x: 120, y: 112, t: 75, hd: 10, hNr: [12, 9], hFr: [12, 9], fN: [66, 176], fF: [70, 178] }, { x: 120, y: 112, t: -50, hd: 0, hNr: [12, 9], hFr: [12, 9], fN: [66, 176], fF: [70, 178] }], seq: [[1, 1.2], [1, 0.6], [0, 1.8], [0, 0.3]], foco: ["t"], elbow: { N: "chest", F: "chest" } },
   pasos: ["Cadera sobre el borde del soporte", "Baja con la espalda recta", "Sube hasta que el cuerpo quede en línea, sin pasarte"], claves: ["No hiperextiendas arriba", "Movimiento lento"],
 });
 def("abdominales", {
   n: "Crunch abdominal en el piso", musc: "Abdomen", tipo: "reps",
-  anim: { props: [FL], poses: [{ x: 130, y: 176, t: 180, uaN: -150, faN: 160, fN: [176, G], fF: [170, G] }, { x: 130, y: 176, t: -150, uaN: -150, faN: 160, fN: [176, G], fF: [170, G] }], seq: [[1, 1], [1, 0.5], [0, 1.5], [0, 0.3]], foco: ["t"], knee: { N: "up", F: "up" } },
+  anim: { props: [FL], poses: [{ x: 130, y: 176, t: 180, hd: 0, hNr: [26, 8], hFr: [26, 8], fN: [176, G], fF: [170, G] }, { x: 130, y: 176, t: -158, arch: -6, hd: 25, hNr: [26, 8], hFr: [26, 8], fN: [176, G], fF: [170, G] }], seq: [[1, 1], [1, 0.5], [0, 1.5], [0, 0.3]], foco: ["t"], knee: { N: "up", F: "up" }, elbow: { N: "chest", F: "chest" } },
   pasos: ["Boca arriba, rodillas dobladas", "Despega los hombros del piso apretando el abdomen", "Baja lento"], claves: ["No jales el cuello con las manos"],
 });
 
@@ -275,8 +275,8 @@ def("gato_vaca", {
 });
 def("cadera_9090", {
   n: "90/90 de cadera", musc: "Rotadores de cadera", tipo: "reps",
-  anim: { view: "front", props: [FL], poses: [{ x: 120, y: 164, t: -90, uaN: 120, faN: 90, thN: 160, snN: 90, thF: 120, snF: 200 }, { x: 120, y: 164, t: -90, uaN: 120, faN: 90, thN: 120, snN: -20, thF: 20, snF: 90 }], seq: [[1, 2], [1, 0.5], [0, 2], [0, 0.5]], foco: ["thN", "thF"], alt: "Rodillas que pasan de un lado al otro" },
-  pasos: ["Sentado en el piso, rodillas dobladas a 90°", "Lleva las dos rodillas hacia un lado", "Luego hacia el otro, despacio"], claves: ["Sin dolor en la rodilla"],
+  anim: { len: { thF: 0.42, snN: 0.4 }, props: [FL], poses: [{ x: 110, y: 172, t: -88, hd: 0, thN: 0, snN: 130, ftN: 60, thF: 176, snF: 180, ftF: 90, hN: [92, G - 2], hF: [92, G - 2] }, { x: 112, y: 172, t: -52, hd: 15, thN: 0, snN: 130, ftN: 60, thF: 176, snF: 180, ftF: 90, hN: [158, G - 2], hF: [158, G - 2] }], seq: [[1, 2], [1, 1.5], [0, 2], [0, 0.5]], foco: ["thN", "t"], elbow: { N: "back", F: "back" }, alt: "Sentado 90/90, inclinándose sobre la pierna de adelante" },
+  pasos: ["Sentado en el piso: la pierna de adelante doblada a 90° frente a ti y la de atrás doblada a 90° al costado", "Espalda recta, inclínate despacio sobre la pierna de adelante", "Regresa y cambia de lado"], claves: ["Sin dolor en la rodilla", "Si cuesta, apoya las manos atrás"],
 });
 def("flexor_cadera", {
   n: "Estiramiento de flexor de cadera", musc: "Psoas y cuádriceps", tipo: "tiempo", seg: 30,
@@ -290,7 +290,7 @@ def("tobillo_pared", {
 });
 def("figura4", {
   n: "Figura 4 (glúteo)", musc: "Glúteo y rotadores", tipo: "tiempo", seg: 30,
-  anim: { props: [FL], poses: [{ ...FLOOR_BACK, uaN: 0, faN: -40, thN: -60, snN: 30, fF: [160, G] }, { ...FLOOR_BACK, uaN: 10, faN: -30, thN: -70, snN: 20, fF: [150, 150] }], seq: [[1, 2], [1, 3], [0, 2]], foco: ["thN"], knee: { F: "up" } },
+  anim: { len: { thN: 0.62, snN: 0.72 }, props: [FL], poses: [{ ...FLOOR_BACK, thF: -50, snF: 88, fN: [163, 137], hN: [150, 152], hF: [150, 152] }, { ...FLOOR_BACK, hd: 10, thF: -75, snF: 8, fN: [149, 129], hN: [141, 142], hF: [141, 142] }], seq: [[1, 2], [1, 3], [0, 2]], foco: ["thN"], knee: { N: "up" }, elbow: { N: "up", F: "up" } },
   pasos: ["Boca arriba, tobillo sobre la rodilla contraria", "Jala el muslo de abajo hacia el pecho", "Aguanta respirando"], claves: ["Sin forzar la rodilla"],
 });
 def("isquios_toalla", {
@@ -300,12 +300,12 @@ def("isquios_toalla", {
 });
 def("estira_cuad", {
   n: "Estiramiento de cuádriceps", musc: "Cuádriceps", tipo: "tiempo", seg: 30,
-  anim: { props: [FL, line(186, 30, 186, G, 6)], poses: [{ ...STAND, x: 140, hN: [182, 84], fN: undefined, thN: 92, snN: -80, ftN: -170, fF: [138, G], elbow: 0 }, { ...STAND, x: 140, hN: [182, 84], fN: undefined, thN: 100, snN: -75, ftN: -170, fF: [138, G] }], seq: [[1, 2], [1, 3], [0, 2]], foco: ["thN"] },
+  anim: { props: [FL, line(186, 30, 186, G, 6)], poses: [{ ...STAND, x: 140, hN: [182, 84], hF: [117, 106], fN: undefined, thN: 105, snN: -110, ftN: 160, fF: [138, G] }, { ...STAND, x: 140, hN: [182, 84], hF: [113, 108], fN: undefined, thN: 110, snN: -108, ftN: 160, fF: [138, G] }], seq: [[1, 2], [1, 3], [0, 2]], foco: ["thN"] },
   pasos: ["Apoyado en la pared", "Toma el pie y llévalo hacia el glúteo", "Rodillas juntas, aguanta"], claves: ["Si la rodilla molesta, usa una toalla en el tobillo"],
 });
 def("estira_aductores", {
   n: "Estiramiento de aductores", musc: "Aductores", tipo: "tiempo", seg: 30,
-  anim: { view: "front", props: [FL], poses: [{ x: 120, y: 112, t: -90, uaN: 60, faN: 10, fN: [70, G], fF: [170, G] }, { x: 104, y: 122, t: -90, uaN: 60, faN: 10, fN: [70, G], fF: [170, G] }], seq: [[1, 2], [1, 3], [0, 2]], foco: ["thF"] },
+  anim: { view: "front", props: [FL], poses: [{ x: 120, y: 112, t: -90, hN: [101, 140], hF: [139, 140], fN: [70, G], fF: [170, G] }, { x: 104, y: 122, t: -90, hN: [84, 148], hF: [125, 146], fN: [70, G], fF: [170, G] }], seq: [[1, 2], [1, 3], [0, 2]], foco: ["thF"] },
   pasos: ["Piernas abiertas", "Lleva el peso a una pierna doblando esa rodilla", "La otra pierna estirada: aguanta"], claves: ["Rodilla doblada sobre el pie, sin girar"],
 });
 def("estira_pantorrilla", {
