@@ -34,6 +34,7 @@ function ik(s, tgt, a, b, side, cx) {
 function lerpPose(A, B, k) {
   const o = {};
   for (const key of new Set([...Object.keys(A), ...Object.keys(B)])) {
+    if ((A[key] === undefined) !== (B[key] === undefined) && (Array.isArray(A[key]) || Array.isArray(B[key]))) { o[key] = k < 0.5 ? A[key] : B[key]; continue; }
     const a = A[key] ?? B[key], b = B[key] ?? A[key];
     if (Array.isArray(a)) o[key] = a.map((v, i) => v + (b[i] - v) * k);
     else if (typeof a === "number") o[key] = a + (b - a) * k;
@@ -78,40 +79,69 @@ function solve(spec, p) {
 }
 
 const P = (a, b) => `M${a[0].toFixed(1)} ${a[1].toFixed(1)}L${b[0].toFixed(1)} ${b[1].toFixed(1)}`;
+const lerp = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
+// Colores del cuerpo (se pueden cambiar con variables CSS)
+const SKIN = "var(--fig-skin,#d9a07a)", SHIRT = "var(--fig-shirt,#2f63b8)", SHORTS = "var(--fig-shorts,#2a2a31)", SHOE = "var(--fig-shoe,#1b1b1f)", HAIR = "var(--fig-hair,#231a14)";
+const st = (a, b, c, w, extra = "") => `<path d="${P(a, b)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" fill="none"${extra}/>`;
 function draw(spec, J, p) {
   const foco = new Set(spec.foco || []);
-  const col = (seg, far) => foco.has(seg) ? "var(--red)" : far ? "var(--mut)" : "var(--ink)";
   const front = spec.view === "front";
-  const seg = (a, b, name, far, w = 8) => `<path d="${P(a, b)}" stroke="${col(name, far && !front)}" stroke-width="${w}" stroke-linecap="round" fill="none" opacity="${far && !front && !foco.has(name) ? 0.55 : 1}"/>`;
-  const limb = s => {
-    const far = s === "F";
-    return seg(J["p" + s], J["k" + s], "th" + s, far, 9) + seg(J["k" + s], J["a" + s], "sn" + s, far, 8) + seg(J["a" + s], J["t" + s], "ft" + s, far, 6);
+  const glow = (a, b, name, w) => foco.has(name) ? st(a, b, "var(--red)", w - 3, ' opacity=".9"') : "";
+  const leg = s => {
+    const P0 = J["p" + s], K = J["k" + s], A = J["a" + s], T = J["t" + s], mid = lerp(P0, K, 0.55);
+    return st(P0, K, SKIN, 16) + st(P0, mid, SHORTS, 18) + glow(P0, K, "th" + s, 16) +
+      st(K, A, SKIN, 13) + glow(K, A, "sn" + s, 13) + st(A, T, SHOE, front ? 9 : 10) + glow(A, T, "ft" + s, 9);
   };
-  const arm = s => { const far = s === "F"; return seg(J["s" + s], J["e" + s], "ua" + s, far, 7) + seg(J["e" + s], J["h" + s], "fa" + s, far, 6); };
-  const props = (layer) => (spec.props || []).filter(x => (x.z || "back") === layer).map(x => prop(x, J)).join("");
-  // Tronco con curva opcional (gato-vaca)
-  const arch = p.arch || 0, mid = [(J.r[0] + J.n[0]) / 2, (J.r[1] + J.n[1]) / 2];
+  const arm = s => {
+    const S = J["s" + s], E = J["e" + s], Hh = J["h" + s];
+    return st(S, E, SKIN, 11) + st(S, lerp(S, E, 0.45), SHIRT, 14) + glow(S, E, "ua" + s, 11) +
+      st(E, Hh, SKIN, 9) + glow(E, Hh, "fa" + s, 9) + `<circle cx="${Hh[0].toFixed(1)}" cy="${Hh[1].toFixed(1)}" r="5" fill="${SKIN}"/>`;
+  };
+  const far = html => front ? html : `<g opacity=".55">${html}</g>`;
+  const props = layer => [...(spec.props || []), ...(spec.extra || [])].filter(x => (x.z || "back") === layer).map(x => prop(x, J)).join("");
+  // Tronco: cintura, pecho y hombros, con curva opcional
+  const arch = p.arch || 0, mid = lerp(J.r, J.n, 0.5);
   const nx = -(J.n[1] - J.r[1]) / L.t, ny = (J.n[0] - J.r[0]) / L.t;
   const ctrl = [mid[0] + nx * arch, mid[1] + ny * arch];
-  const torso = `<path d="M${J.r[0].toFixed(1)} ${J.r[1].toFixed(1)}Q${ctrl[0].toFixed(1)} ${ctrl[1].toFixed(1)} ${J.n[0].toFixed(1)} ${J.n[1].toFixed(1)}" stroke="${foco.has("t") ? "var(--red)" : "var(--ink)"}" stroke-width="12" stroke-linecap="round" fill="none"/>`;
-  const extras = front ? `<path d="${P(J.sN, J.sF)}" stroke="var(--ink)" stroke-width="8" stroke-linecap="round"/><path d="${P(J.pN, J.pF)}" stroke="var(--ink)" stroke-width="9" stroke-linecap="round"/>` : "";
-  const head = `<circle cx="${J.hd[0].toFixed(1)}" cy="${J.hd[1].toFixed(1)}" r="${L.head}" fill="var(--bg)" stroke="var(--ink)" stroke-width="5"/>`;
-  return props("back") + (front ? "" : limb("F") + arm("F")) + extras + torso + (front ? limb("F") + arm("F") : "") + limb("N") + arm("N") + head + props("front");
+  const curve = (w, c, extra = "") => `<path d="M${J.r[0].toFixed(1)} ${J.r[1].toFixed(1)}Q${ctrl[0].toFixed(1)} ${ctrl[1].toFixed(1)} ${J.n[0].toFixed(1)} ${J.n[1].toFixed(1)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" fill="none"${extra}/>`;
+  let torso;
+  if (front) {
+    const chest = lerp(J.r, J.n, 0.62);
+    torso = st(J.r, J.n, SHIRT, 24) + st(chest, J.n, SHIRT, 34) + st(J.sN, J.sF, SHIRT, 13) + st(J.pN, J.pF, SHORTS, 20) + st(J.r, lerp(J.r, J.n, 0.18), SHORTS, 26) +
+      (foco.has("t") ? st(lerp(J.r, J.n, 0.15), lerp(J.r, J.n, 0.85), "var(--red)", 16, ' opacity=".85"') : "");
+  } else {
+    // pecho hacia adelante (perpendicular al tronco)
+    const fd = [Math.cos(rad(Math.atan2(J.n[1] - J.r[1], J.n[0] - J.r[0]) * 180 / Math.PI + 90)), Math.sin(rad(Math.atan2(J.n[1] - J.r[1], J.n[0] - J.r[0]) * 180 / Math.PI + 90))];
+    const c1 = lerp(J.r, J.n, 0.45), c2 = lerp(J.r, J.n, 0.8);
+    const off = (q, d) => [q[0] + fd[0] * d, q[1] + fd[1] * d];
+    torso = curve(22, SHIRT) + st(off(c1, 2), off(c2, 3), SHIRT, 22) + st(J.r, lerp(J.r, J.n, 0.2), SHORTS, 24) +
+      (foco.has("t") ? curve(13, "var(--red)", ' opacity=".85"') : "");
+  }
+  // Cabeza: cuello, cara y pelo
+  const fdir = front ? -90 : Math.atan2(J.hd[1] - J.n[1], J.hd[0] - J.n[0]) * 180 / Math.PI + 90;
+  const back = add(J.hd, fdir + 180, 2.5), top = add(J.hd, fdir - 90, 2.5);
+  const headc = `<circle cx="${J.hd[0].toFixed(1)}" cy="${J.hd[1].toFixed(1)}" r="${L.head + 1}" fill="${SKIN}"/>`;
+  const hair = front
+    ? `<path d="M${(J.hd[0] - 11).toFixed(1)} ${(J.hd[1] - 1).toFixed(1)}A11 11 0 0 1 ${(J.hd[0] + 11).toFixed(1)} ${(J.hd[1] - 1).toFixed(1)}Q${J.hd[0].toFixed(1)} ${(J.hd[1] - 7).toFixed(1)} ${(J.hd[0] - 11).toFixed(1)} ${(J.hd[1] - 1).toFixed(1)}Z" fill="${HAIR}"/>`
+    : `<circle cx="${((back[0] + top[0]) / 2).toFixed(1)}" cy="${((back[1] + top[1]) / 2).toFixed(1)}" r="${L.head - 1}" fill="${HAIR}"/>` + `<circle cx="${add(J.hd, fdir, 2)[0].toFixed(1)}" cy="${add(J.hd, fdir, 2)[1].toFixed(1)}" r="${L.head - 2}" fill="${SKIN}"/>`;
+  const neck = st(J.n, J.hd, SKIN, 9);
+  const shadow = `<ellipse cx="${J.r[0].toFixed(1)}" cy="${GROUND + 3}" rx="46" ry="4" fill="var(--ink)" opacity=".07"/>`;
+  return shadow + props("back") + (front ? "" : far(leg("F") + arm("F"))) + neck + (front ? leg("F") + leg("N") : "") + torso + (front ? arm("F") + arm("N") : leg("N")) + headc + hair + (front ? "" : arm("N")) + props("front");
 }
 
 function pt(v, J) { return typeof v === "string" ? J[v] : v; }
 function prop(x, J) {
   switch (x.t) {
     case "floor": return `<path d="M0 ${GROUND + 4}H${W}" stroke="var(--line)" stroke-width="3"/>`;
-    case "rect": return `<rect x="${x.x}" y="${x.y}" width="${x.w}" height="${x.h}" rx="${x.r ?? 4}" fill="var(--card2)" stroke="var(--line)" stroke-width="2"/>`;
-    case "line": return `<path d="M${x.x1} ${x.y1}L${x.x2} ${x.y2}" stroke="var(--line)" stroke-width="${x.w || 5}" stroke-linecap="round"/>`;
-    case "cable": { const a = pt(x.from, J), b = pt(x.to, J); return `<path d="${P(a, b)}" stroke="var(--mut)" stroke-width="1.6"/><circle cx="${a[0]}" cy="${a[1]}" r="4" fill="var(--mut)"/>`; }
+    case "rect": return `<rect x="${x.x}" y="${x.y}" width="${x.w}" height="${x.h}" rx="${x.r ?? 4}" fill="var(--fig-pad,#59606b)" stroke="var(--fig-frame,#3c424b)" stroke-width="2"/>`;
+    case "line": return `<path d="M${x.x1} ${x.y1}L${x.x2} ${x.y2}" stroke="var(--fig-steel,#9aa1ab)" stroke-width="${x.w || 5}" stroke-linecap="round"/>`;
+    case "cable": { const a = pt(x.from, J), b = pt(x.to, J); const tw = Array.isArray(x.from) ? `<rect x="${a[0] - 6}" y="6" width="12" height="${GROUND - 6}" rx="3" fill="var(--fig-steel,#9aa1ab)"/><rect x="${a[0] - 4}" y="${GROUND - 60}" width="8" height="50" rx="2" fill="var(--fig-frame,#3c424b)"/>` : ""; return tw + `<path d="${P(a, b)}" stroke="var(--mut)" stroke-width="1.8"/><circle cx="${a[0]}" cy="${a[1]}" r="5" fill="var(--fig-frame,#3c424b)"/>`; }
     case "band": { const a = pt(x.from, J), b = pt(x.to, J); return `<path d="${P(a, b)}" stroke="var(--aji)" stroke-width="4" stroke-linecap="round"/>`; }
     case "db": { const h = J[x.at]; const v = x.v; return v ? `<rect x="${(h[0] - 3).toFixed(1)}" y="${(h[1] - 9).toFixed(1)}" width="6" height="18" rx="2" fill="var(--ink)"/>` : `<rect x="${(h[0] - 9).toFixed(1)}" y="${(h[1] - 3).toFixed(1)}" width="18" height="6" rx="2" fill="var(--ink)"/><rect x="${(h[0] - 10).toFixed(1)}" y="${(h[1] - 6).toFixed(1)}" width="5" height="12" rx="1.5" fill="var(--ink)"/><rect x="${(h[0] + 5).toFixed(1)}" y="${(h[1] - 6).toFixed(1)}" width="5" height="12" rx="1.5" fill="var(--ink)"/>`; }
     case "plate": { const h = J[x.at]; return `<circle cx="${h[0].toFixed(1)}" cy="${h[1].toFixed(1)}" r="${x.r || 14}" fill="none" stroke="var(--ink)" stroke-width="4"/><circle cx="${h[0].toFixed(1)}" cy="${h[1].toFixed(1)}" r="3" fill="var(--ink)"/>`; }
     case "bar": { const a = J[x.a], b = J[x.b]; return `<path d="${P([a[0] - 16, a[1]], [b[0] + 16, b[1]])}" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>`; }
-    case "pad": { const h = J[x.at]; return `<circle cx="${h[0].toFixed(1)}" cy="${h[1].toFixed(1)}" r="${x.r || 7}" fill="var(--card2)" stroke="var(--mut)" stroke-width="2"/>`; }
-    case "handle": { const h = J[x.at]; return `<circle cx="${h[0].toFixed(1)}" cy="${h[1].toFixed(1)}" r="5" fill="none" stroke="var(--mut)" stroke-width="3"/>`; }
+    case "pad": { const h = J[x.at]; return `<circle cx="${h[0].toFixed(1)}" cy="${h[1].toFixed(1)}" r="${x.r || 7}" fill="var(--fig-pad,#59606b)" stroke="var(--fig-frame,#3c424b)" stroke-width="2"/>`; }
+    case "handle": { const h = J[x.at]; return `<rect x="${(h[0] - 3).toFixed(1)}" y="${(h[1] - 8).toFixed(1)}" width="6" height="16" rx="3" fill="var(--fig-frame,#3c424b)"/>`; }
     case "towel": { const a = J[x.a], b = J[x.b]; return `<path d="${P(a, b)}" stroke="var(--F)" stroke-width="4" stroke-linecap="round"/>`; }
     case "incline": return `<path d="M10 ${GROUND - 2}L${W - 10} ${GROUND - 26}" stroke="var(--line)" stroke-width="6" stroke-linecap="round"/>`;
     default: return "";

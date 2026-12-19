@@ -5,7 +5,7 @@ const G = 186;                      // piso
 const FL = { t: "floor" };
 const rect = (x, y, w, h, z) => ({ t: "rect", x, y, w, h, z });
 const line = (x1, y1, x2, y2, w, z) => ({ t: "line", x1, y1, x2, y2, w, z });
-const seat = (x, y = 146) => [rect(x - 28, y, 56, 9), line(x, y + 9, x, G, 5)];
+const seat = (x, y = 146) => [rect(x - 26, y, 52, 10), line(x, y + 10, x, G, 6), line(x - 30, G, x + 30, G, 5), rect(x - 34, y - 64, 10, 66)];
 const bench = (x1, x2, y = 150) => [rect(x1, y, x2 - x1, 10), line(x1 + 8, y + 10, x1 + 8, G, 5), line(x2 - 8, y + 10, x2 - 8, G, 5)];
 const cable = (from, to = "hN", z = "back") => ({ t: "cable", from, to, z });
 const db = (at, v) => ({ t: "db", at, v, z: "front" });
@@ -23,7 +23,7 @@ const def = (id, o) => { E[id] = { id, ...o }; };
 /* ---------- PUSH ---------- */
 def("press_banca_maq", {
   n: "Press de banca en máquina", musc: "Pecho, hombro frontal y tríceps", tipo: "reps", muneca: true,
-  anim: { props: [FL, ...seat(98), line(80, 150, 84, 76, 6)], poses: [{ ...SIT, uaN: 160, faN: -15 }, { ...SIT, uaN: 2, faN: 0 }], seq: [[1, 1], [1, 0.3], [0, 2.2], [0, 0.4]], foco: ["uaN", "faN", "t"], extra: [{ t: "handle", at: "hN", z: "front" }] },
+  anim: { props: [FL, ...seat(98), line(80, 150, 84, 76, 6)], poses: [{ ...SIT, uaN: 150, faN: -8 }, { ...SIT, uaN: 2, faN: 0 }], seq: [[1, 1], [1, 0.3], [0, 2.2], [0, 0.4]], foco: ["uaN", "faN", "t"], extra: [{ t: "handle", at: "hN", z: "front" }] },
   pasos: ["Ajusta el asiento para que las manijas queden a la altura del pecho", "Espalda pegada al respaldo y pies firmes", "Empuja hasta casi estirar los brazos, sin bloquear los codos", "Regresa lento (2–3 s) hasta sentir el pecho estirado"],
   claves: ["Hombros abajo y atrás", "Muñecas rectas, en línea con el antebrazo"],
 });
@@ -59,7 +59,7 @@ def("triceps_katana", {
 });
 def("fondos_asistidos", {
   n: "Fondos asistidos", musc: "Pecho bajo y tríceps", tipo: "reps", muneca: true,
-  anim: { props: [FL, line(96, 108, 150, 108, 6)], poses: [{ x: 118, y: 104, t: -88, hN: [124, 108], thN: 110, snN: 80 }, { x: 112, y: 130, t: -70, hN: [124, 108], thN: 120, snN: 75 }], seq: [[1, 2], [1, 0.3], [0, 1], [0, 0.4]], foco: ["uaN", "faN", "t"], elbow: { N: "back", F: "back" } },
+  anim: { props: [FL, line(96, 108, 150, 108, 6)], poses: [{ x: 118, y: 104, t: -88, hN: [124, 108], thN: 95, snN: 178 }, { x: 112, y: 128, t: -72, hN: [124, 108], thN: 100, snN: 178 }], seq: [[1, 2], [1, 0.3], [0, 1], [0, 0.4]], foco: ["uaN", "faN", "t"], elbow: { N: "back", F: "back" } },
   pasos: ["Apoya las rodillas en la plataforma de asistencia", "Baja hasta que los brazos queden a 90°", "Empuja hacia arriba sin bloquear los codos"],
   claves: ["No bajes de más si molesta el hombro", "Muñecas rectas sobre las barras"],
 });
@@ -164,7 +164,7 @@ def("hip_thrust", {
 });
 def("lumbar", {
   n: "Hiperextensiones (lumbar)", musc: "Espalda baja y glúteo", tipo: "reps",
-  anim: { props: [FL, line(100, 120, 150, 170, 10)], poses: [{ x: 118, y: 128, t: 105, hd: 0, uaN: 40, faN: -120, fN: [168, 178], fF: [164, 180] }, { x: 118, y: 128, t: -150, hd: 0, uaN: 40, faN: -120, fN: [168, 178], fF: [164, 180] }], seq: [[1, 1.2], [1, 0.6], [0, 1.8], [0, 0.3]], foco: ["t"] },
+  anim: { props: [FL, line(110, 130, 138, 112, 12), line(122, 124, 122, G, 6), line(60, 178, 76, 160, 8), line(76, 160, 122, 150, 5)], poses: [{ x: 120, y: 116, t: 105, hd: 0, uaN: 100, faN: 90, fN: [70, 168], fF: [72, 170] }, { x: 120, y: 116, t: -42, hd: 0, uaN: 40, faN: -30, fN: [70, 168], fF: [72, 170] }], seq: [[1, 1.2], [1, 0.6], [0, 1.8], [0, 0.3]], foco: ["t"] },
   pasos: ["Cadera sobre el borde del soporte", "Baja con la espalda recta", "Sube hasta que el cuerpo quede en línea, sin pasarte"], claves: ["No hiperextiendas arriba", "Movimiento lento"],
 });
 def("abdominales", {
@@ -275,7 +275,7 @@ def("gato_vaca", {
 });
 def("cadera_9090", {
   n: "90/90 de cadera", musc: "Rotadores de cadera", tipo: "reps",
-  anim: { view: "front", props: [FL], poses: [{ x: 120, y: 176, t: -90, uaN: 120, faN: 90, thN: 160, snN: 90, thF: 120, snF: 200 }, { x: 120, y: 176, t: -90, uaN: 120, faN: 90, thN: 120, snN: -20, thF: 20, snF: 90 }], seq: [[1, 2], [1, 0.5], [0, 2], [0, 0.5]], foco: ["thN", "thF"], alt: "Rodillas que pasan de un lado al otro" },
+  anim: { view: "front", props: [FL], poses: [{ x: 120, y: 164, t: -90, uaN: 120, faN: 90, thN: 160, snN: 90, thF: 120, snF: 200 }, { x: 120, y: 164, t: -90, uaN: 120, faN: 90, thN: 120, snN: -20, thF: 20, snF: 90 }], seq: [[1, 2], [1, 0.5], [0, 2], [0, 0.5]], foco: ["thN", "thF"], alt: "Rodillas que pasan de un lado al otro" },
   pasos: ["Sentado en el piso, rodillas dobladas a 90°", "Lleva las dos rodillas hacia un lado", "Luego hacia el otro, despacio"], claves: ["Sin dolor en la rodilla"],
 });
 def("flexor_cadera", {
