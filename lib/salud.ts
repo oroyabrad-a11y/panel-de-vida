@@ -93,8 +93,12 @@ const SEMANA: (Sesion & { gym: boolean; rodilla?: boolean; prehab?: Prehab })[] 
       "Pec deck invertido",
       "Press militar ligero",
       "Tríceps",
+      "Cuello: curl de cuello (flexión y extensión) con disco ligero, 2×15–20",
     ],
-    notas: ["Empiezas por bíceps porque es el que más te cuesta crecer"],
+    notas: [
+      "Empiezas por bíceps porque es el que más te cuesta crecer",
+      "Cuello: peso ligero, lento y sin tirones; si duele o marea, para",
+    ],
   },
   {
     gym: true,

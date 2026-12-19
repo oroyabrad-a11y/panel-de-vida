@@ -153,13 +153,14 @@ Te dan en la cadera y en la rodilla, o sea en los músculos del muslo y la cader
 | Lunes | **Push** | Press banca plano en máquina · press inclinado (máquina o mancuernas) · press militar en máquina 32 kg 2×6–8 · laterales en polea 4×15–20 (drop 10 → 6 kg) en superserie con jalón de tríceps · tríceps katana · fondos asistidos 2×6–10 · crunch en máquina |
 | Martes | **Pull** | Jalón neutro · jalón en V · remo abierto · remo unilateral neutro · pec deck invertido · trapecio con mancuernas 3×15 · curl inclinado · curl predicador · curl martillo |
 | Miércoles | **Legs A** | Sentadilla en máquina · extensión de cuádriceps · curl femoral 2×10–15 · aductores · pantorrillas (primera semana con 20 % menos de peso) |
-| Jueves | **Hombros y brazos** | Bíceps primero: curl bayesiano, predicador, martillo · laterales · pec deck invertido · press militar ligero · tríceps |
+| Jueves | **Hombros y brazos** | Bíceps primero: curl bayesiano, predicador, martillo · laterales · pec deck invertido · press militar ligero · tríceps · cuello: curl de cuello (flexión y extensión) con disco ligero 2×15–20 |
 | Viernes | **Legs B + core** | Peso muerto rumano · hip thrust · curl femoral · pantorrillas · lumbar · abdominales |
 | Sábado | Activo | Baile o caminata |
 | Domingo | Descanso | Pesarse en ayunas |
 
 - La división en Legs A y Legs B la propuso el coach; se puede cambiar.
 - **Rodilla:** la pierna se entrena para estabilizar la rodilla, por indicación del traumatólogo (ver "Rodilla izquierda").
+- **Cuello (jueves):** peso ligero, movimiento lento y en todo el rango, sin tirones ni rebotes. Sube el peso muy de a poco. Si duele, marea u hormiguea, para.
 - **Época de exámenes (2 días):** un día torso completo y otro día pierna.
 
 ### Estructura de cada sesión
