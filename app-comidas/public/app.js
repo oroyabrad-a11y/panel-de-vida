@@ -285,7 +285,7 @@ function rDiario() {
   </div>`;
   if (!stripMoved) { const s = $("#strip"), sel = s.querySelector(".sel"); if (sel) s.scrollLeft = sel.offsetLeft - s.clientWidth / 2 + sel.clientWidth / 2; stripMoved = true; }
 }
-function fmtQty(x) { if (x.u === "porción" && !x.b[2] && !x.b[3] && x.g === 100 * x.a) return r1(x.a) + " porción"; return x.u === "gramos" ? r0(x.g) + " g" : `${r1(x.a)} ${x.u} (${r0(x.g)} g)`; }
+function fmtQty(x) { if (x.u === "porción" && !x.b[2] && !x.b[3] && x.g === 100 * x.a) return r1(x.a) + " porción"; return x.u === "gramos" ? r0(x.g) + " g" : `${r1(x.a)} ${plural(x.u, x.a)} (${r0(x.g)} g)`; }
 function fastElapsed() { const f = D.fast || {}; if (!f.start) return ""; const m = Math.floor((Date.now() - f.start) / 60000); return Math.floor(m / 60) + ":" + pad(m % 60); }
 setInterval(() => { const e = $("#fastT"); if (e) e.textContent = fastElapsed(); }, 30000);
 
@@ -300,15 +300,27 @@ function planFor(d) {
   const g0 = G(), PO = PT - meals.reduce((a, m) => a + m.ing.filter(([f]) => isP(f)).reduce((b, [f, g]) => b + BY[f].b[1] * g / 100, 0), 0);
   const sp = clamp((g0.p - PO) / ((PT - PO) || 1), 0.5, 1.6);
   const so = clamp((g0.k - KP * sp) / (KO || 1), 0.5, 2.2);
-  for (const m of meals) { m.ing = m.ing.map(([f, g]) => [f, Math.max(5, Math.round(g * (isP(f) ? sp : so) / 5) * 5)]); m.n = m.ing.reduce((t, [f, g]) => t.map((v, i) => v + (BY[f] ? BY[f].b[i] * g / 100 : 0)), [0,0,0,0,0,0,0]); }
+  // Porciones reales: huevos, frutas, latas, potes enteros; lo demás en gramos redondos
+  for (const m of meals) m.ing = m.ing.map(([f, g]) => [f, snapG(f, g * (isP(f) ? sp : so))]);
+  // Ajuste fino: los carbos en gramos corrigen lo que movió el redondeo
+  const kOf = (f, g) => BY[f] ? BY[f].b[0] * g / 100 : 0;
+  const all = meals.flatMap(m => m.ing), adj = all.filter(([f]) => BY[f] && !isP(f) && !cntUnit(f) && !f.startsWith("Aceite"));
+  const tk = all.reduce((a, [f, g]) => a + kOf(f, g), 0), ka = adj.reduce((a, [f, g]) => a + kOf(f, g), 0);
+  if (ka > 0) { const r = clamp(1 + (g0.k - tk) / ka, 0.6, 1.6); for (const x of adj) x[1] = snapG(x[0], x[1] * r); }
+  for (const m of meals) m.n = m.ing.reduce((t, [f, g]) => t.map((v, i) => v + (BY[f] ? BY[f].b[i] * g / 100 : 0)), [0,0,0,0,0,0,0]);
   return meals;
 }
+const COUNT = new Set(["unidad","lata","pote","tajada","scoop","mazorca","trozo","presa","paquete","tableta","bolsa","botella","cuarto de pollo"]);
+function cntUnit(f) { const u = BY[f] && BY[f].u[0]; return u && COUNT.has(u[0]) ? u : null; }
+function snapG(f, g) { const u = cntUnit(f); if (u) return Math.max(1, Math.round(g / u[1])) * u[1]; const st = g < 40 ? 5 : 10; return Math.max(st, Math.round(g / st) * st); }
+function plural(u, q) { if (Math.abs(q - 1) < 0.01) return u; const [w, ...rest] = u.split(" "); return [w + (/[dlnrz]$/.test(w) ? "es" : /[aeiouó]$/.test(w) ? "s" : (w === "g" ? "" : "s")), ...rest].join(" "); }
+const isLiquid = f => BY[f] && (BY[f].cat === "Bebidas" || /^(Leche|Yogur bebible)/.test(f));
 function niceQty(f, g, buy) {
-  const u = BY[f] && BY[f].u[0];
-  if (u && ["unidad","filete","lata","presa","bistec","pote","tajada","scoop","mazorca","trozo"].includes(u[0])) { const q = g / u[1]; const qq = buy ? Math.max(1, Math.ceil(q - 0.1)) : (q < 1.5 ? r1(Math.round(q * 2) / 2) : Math.round(q)); return qq + " " + u[0] + (qq > 1 && !u[0].endsWith("s") ? (/[aeiou]$/.test(u[0]) || u[0] === "scoop" ? "s" : "es") : ""); }
-  if (u && u[0] === "vaso") return (buy ? Math.ceil(g / 1000) : r1(g / 1000)) + " L";
+  const u = cntUnit(f);
+  if (u) { const q = buy ? Math.max(1, Math.ceil(g / u[1] - 0.1)) : Math.max(1, Math.round(g / u[1])); return q + " " + plural(u[0], q) + (buy || u[0] === "lata" ? "" : ` (${r0(q * u[1])} g)`); }
+  if (isLiquid(f)) return buy ? Math.max(1, Math.ceil(g / 1000)) + " L" : (g >= 1000 ? r1(g / 1000) + " L" : r0(g) + " ml");
   if (buy) return g >= 1000 ? r1(Math.ceil(g / 250) * 0.25) + " kg" : Math.ceil(g / 50) * 50 + " g";
-  return g >= 1000 ? r1(g / 1000) + " kg" : Math.round(g / 10) * 10 + " g";
+  return g >= 1000 ? r1(g / 1000) + " kg" : r0(g) + " g";
 }
 function rPlan() {
   const g = G(), days = [...Array(7)].map((_, i) => addDays(today(), i));
@@ -317,7 +329,7 @@ function rPlan() {
   $("#v-plan").innerHTML = `<div class="sec stack">
     <p class="note" style="margin:0">Plan de comida peruana armado a tu meta de ${nf(g.k)} kcal. Las porciones se ajustan solas a tus calorías. Toca "Cambiar" para ver otra opción.</p>
     <div class="dayseg">${days.map(d => `<button data-act="planDay" data-d="${d}" aria-pressed="${d === planDay}">${d === today() ? "Hoy" : esc(fmtDay(d))}</button>`).join("")}</div>
-    <div class="card"><div class="nut"><div><b>${nf(tot[0])}</b><span>kcal</span></div><div class="p"><b>${r0(tot[1])}</b><span>proteína g</span></div><div class="c"><b>${r0(tot[2])}</b><span>carbos g</span></div><div class="f"><b>${r0(tot[3])}</b><span>grasa g</span></div></div></div>
+    <div class="card"><div class="nut"><div><b>${nf(meals.reduce((a, m) => a + Math.round(m.n[0]), 0))}</b><span>kcal</span></div><div class="p"><b>${meals.reduce((a, m) => a + Math.round(m.n[1]), 0)}</b><span>proteína g</span></div><div class="c"><b>${r0(tot[2])}</b><span>carbos g</span></div><div class="f"><b>${r0(tot[3])}</b><span>grasa g</span></div></div></div>
     <div>${meals.map(m => `<div class="pmeal"><div><span class="note">${mealName(m.m)}</span><h3>${esc(m.name)}</h3><small>${m.ing.map(([f, gr]) => esc(f) + " " + esc(niceQty(f, gr))).join(" · ")}</small><small>${nf(m.n[0])} kcal · P ${r0(m.n[1])} g</small></div>
       <div class="b"><button data-act="planSwap" data-m="${m.m}">Cambiar</button><button class="primary" data-act="planLog" data-m="${m.m}">Registrar</button></div></div>`).join("")}</div>
     <div class="row"><button class="primary" data-act="planLogAll">Registrar todo el día</button><button data-act="planShop">Enviar la semana a compras</button><button data-act="planShuffle">Generar otro plan</button></div>
