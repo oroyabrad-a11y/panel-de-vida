@@ -207,6 +207,7 @@ export const CALAMBRES = [
   "Potasio y magnesio: plátano, papa, camote, espinaca, avena, maní, yogur",
   "Estira cuádriceps, isquios, aductores y flexor de cadera al final de cada sesión (30 s cada uno)",
   "Cuando te dé: estira suave el músculo y masajéalo",
+  "Giros para soltar tensión: sentado o acostado, nunca de pie con el pie fijo (la rodilla gira)",
   "Si te dan seguido, de noche o con hinchazón: consúltalo con el médico",
 ];
 
@@ -218,6 +219,7 @@ export const PIE = [
   "Zapatillas con buena suela y soporte; evita sandalias planas para estar mucho tiempo de pie",
   "Si el tobillo duele en la caminadora, baja la inclinación",
   "Si el dolor sigue más de 1–2 semanas, se hincha o empeora: al traumatólogo",
+  "Al caminar te desvías a un lado: glúteo medio y equilibrio en un pie ayudan; pide al fisio que analice tu marcha",
 ];
 
 export const MUNECA = [

@@ -121,6 +121,13 @@ Almeja 1×15 por lado · puente de glúteo 1×15 · extensión terminal con liga
 - Ejercicios de pie y tobillo en la rutina de casa (pie corto, elevación de talones y de puntas) y el equilibrio en un pie.
 - **Ve al traumatólogo** si el dolor sigue más de 1–2 semanas, si se hincha, si empeora o si no puedes apoyar bien.
 
+## Marcha: te desvías hacia un lado
+
+- Al caminar sientes que el cuerpo se va hacia un lado. No te mareas y crees que es compensación: primero te lesionaste la cadera y luego la rodilla.
+- Tiene sentido: con las dos lesiones el cuerpo aprende a cargar más un lado. Lo que más ayuda es fortalecer el **glúteo medio** (almeja, abducción lateral, caminata lateral, plancha lateral) y el **equilibrio en un pie**, que ya están en tu rutina.
+- Pídele a un fisio que analice cómo caminas: puede corregirlo con ejercicios específicos.
+- **Ve a emergencias de inmediato** si la desviación aparece de golpe o viene con mareo, hormigueo, debilidad de un lado, o problemas para hablar o ver.
+
 ## Calambres ("conejos")
 
 Te dan en la cadera y en la rodilla, o sea en los músculos del muslo y la cadera.
@@ -129,6 +136,7 @@ Te dan en la cadera y en la rodilla, o sea en los músculos del muslo y la cader
 - Potasio y magnesio: plátano, papa, camote, espinaca, avena, maní y yogur (ya están en tu menú).
 - Estira al final de cada sesión, 30 s cada uno: cuádriceps, isquios, aductores y flexor de cadera.
 - Cuando te dé: estira suave el músculo y masajéalo.
+- **Girar el cuerpo para "soltar":** el alivio es real, pero dura poco. Relaja la tensión y el "crac" es gas en la articulación, no algo que vuelva a su sitio. Está bien si es suave y no duele, pero no arregla la causa: eso lo hace el fortalecimiento. Hazlo **sentado o acostado**, nunca de pie con el pie fijo, porque así gira la rodilla sin el LCA.
 - Si te dan seguido, de noche o con hinchazón: consúltalo con el médico (te puede pedir un análisis de electrolitos).
 
 ## Muñeca izquierda
@@ -237,6 +245,7 @@ Seguridad: el pollo cocido dura 3–4 días; congela el táper del día 4.
 ## Pendientes
 - En el próximo control: confirmar qué ejercicios de pierna te convienen y contar lo de la cadera (suena y algo se mueve al levantar la rodilla).
 - Comprar una mini liga elástica para la rutina de rodilla y cadera.
+- Contar al traumatólogo o fisio que al caminar te desvías hacia un lado, y pedir un análisis de marcha.
 - Contar al traumatólogo lo del tobillo izquierdo y que el peso se va al talón (antes si duele más de 1–2 semanas o se hincha).
 - Armar un menú de 4 días distinto para el próximo meal prep.
 - Hoja imprimible con la lista de compras.
