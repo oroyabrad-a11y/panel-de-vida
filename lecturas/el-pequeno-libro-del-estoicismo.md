@@ -8,6 +8,9 @@
 ## Una línea por capítulo (de memoria)
 - Cap. 1 —
 
+## Palabras nuevas
+- palabra — significado
+
 ## Capítulos que salté y por qué
 
 ## Lo que voy a aplicar
