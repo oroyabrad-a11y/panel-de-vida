@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase 01 de inglés</title>
+<meta name="claude:search" content="Clase interactiva de inglés para finanzas sobre tasas de interés e inflación. Tiene un simulador con un control deslizante que muestra qué pasa con préstamos, gasto, inflación, acciones y bonos, audios con voz en inglés, un puente de cognados y falsos amigos entre español e inglés, tarjetas de vocabulario en las dos direcciones con fechas de repaso espaciado, ejercicios de gramática que se corrigen solos, cronómetro para hablar y un cuadro para escribir. Estilo de revista económica, blanco con rojo y azul pizarra.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#e9eef1);--mute:light-dark(#55606a,#9fb0ba);--red:#e3120b;--slate:light-dark(#2e6f8e,#7fb6d1);--panel:light-dark(#e3ecf0,#18262e);--rule:light-dark(#cfd8dd,#2a3a44);--ok:light-dark(#1d7a46,#6fd39b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:20px}
+p{max-width:68ch;margin:.4em 0}
+.tab{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:14px;padding:4px 10px;margin-bottom:14px}
+.sub{color:var(--mute)}
+.panel{background:var(--panel)}
+section+section{border-top:1px solid var(--rule)}
+button{font:600 15px Inter,system-ui,sans-serif;min-height:44px;padding:0 16px;border:1.5px solid var(--slate);background:transparent;color:var(--slate);cursor:pointer;border-radius:6px}
+button.main{background:var(--slate);color:var(--bg)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+/* block strip */
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:4px 6px;margin-top:22px}
+.strip a{display:block;color:inherit;text-decoration:none;font-size:13px;padding-top:8px;border-top:6px solid var(--slate)}
+.strip a b{display:block;font-size:15px}
+/* simulator */
+.sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,4vw,48px);align-items:start;margin-top:10px}
+@media(max-width:760px){.sim{grid-template-columns:minmax(0,1fr)}}
+.rate{font:600 clamp(56px,9vw,96px)/1 "Source Serif 4",Georgia,serif;color:var(--red)}
+input[type=range]{width:100%;accent-color:var(--red);height:44px}
+.say{font-family:"Source Serif 4",Georgia,serif;font-size:20px;line-height:1.4;border-left:4px solid var(--red);padding-left:14px;margin-top:14px}
+.bars div.b{margin:0 0 14px}
+.bars .lab{display:flex;justify-content:space-between;gap:8px;font-size:15px}
+.bars .lab i{font-style:normal;color:var(--mute)}
+.bars .t{height:22px;background:var(--rule);border-radius:3px;overflow:hidden}
+.bars .f{height:100%;background:var(--slate);transition:width .35s}
+.bars .f.hot{background:var(--red)}
+.arrow{font-weight:600}
+.note{font-size:13px;color:var(--mute)}
+/* lists */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.fix{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule)}
+.fix s{color:var(--mute)}.fix strong{font-weight:600}
+.x{color:var(--red);font-weight:600}.v{color:var(--ok);font-weight:600}
+.text{font-family:"Source Serif 4",Georgia,serif;font-size:19px;line-height:1.6;max-width:66ch}
+.text mark{background:transparent;border-bottom:2px solid var(--red);color:inherit;cursor:pointer}
+.text mark:focus-visible{outline:3px solid var(--red)}
+.gloss{min-height:28px;font-weight:600;color:var(--slate)}
+details{border-top:1px solid var(--rule);padding:10px 0}
+summary{cursor:pointer;min-height:32px;font-weight:600}
+.shadow li{margin:10px 0}
+/* grammar */
+.formula{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:18px;margin:14px 0}
+.chip{padding:8px 14px;border-radius:6px;background:var(--panel);font-weight:600}
+.chip.to{background:var(--red);color:#fff}
+.verbs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}
+.verbs span{border:1.5px solid var(--slate);color:var(--slate);border-radius:20px;padding:4px 12px;font-size:15px}
+.ex{display:grid;gap:6px;margin:14px 0}
+.ex input,textarea{font:16px Inter,system-ui,sans-serif;width:100%;padding:10px 12px;border:1.5px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink)}
+.ex input.good{border-color:var(--ok)}.ex input.bad{border-color:var(--red)}
+.fb{font-size:14px;min-height:20px}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.card{min-height:120px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;padding:14px;border:1.5px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:8px}
+.card b{font:600 21px "Source Serif 4",Georgia,serif}
+.card small{font-size:14px;color:var(--mute);font-weight:400}
+.card.on{background:var(--slate);color:var(--bg)}.card.on small{color:var(--bg)}
+/* speaking */
+.clock{font:600 clamp(48px,8vw,72px)/1 "Source Serif 4",Georgia,serif;color:var(--slate)}
+.clock.run{color:var(--red)}
+ol.q li{margin:8px 0}
+.count{display:flex;gap:24px;flex-wrap:wrap;margin:10px 0;font-size:15px}
+.count b{font:600 28px "Source Serif 4",Georgia,serif;display:block}
+@media(prefers-reduced-motion:reduce){.bars .f{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="band">
+ <div class="wrap">
+  <span class="tab">Ciclo 1 · Semana 1 · Lunes 21/12</span>
+  <h1>Interest rates &amp; inflation</h1>
+  <p class="sub">Clase 01 · 40 minutos · Gramática: verbo + <b>to</b>. Toca un bloque para ir directo. Los botones <b>Escuchar</b> leen en voz alta en inglés.</p>
+  <nav class="strip scroll" id="strip"></nav>
+ </div>
+</header>
+
+<section class="band panel" id="sim">
+ <div class="wrap">
+  <h2>Mueve la tasa y mira qué pasa</h2>
+  <div class="sim">
+   <div>
+    <div class="rate"><span id="rv">5.0</span>%</div>
+    <label for="r" class="sub">Central bank interest rate</label>
+    <input type="range" id="r" min="0" max="10" step="0.5" value="5">
+    <div class="row"><button id="lo">Cut rates</button><button id="hi">Raise rates</button><button class="main" id="saysim">Escuchar</button></div>
+    <p class="say" id="say"></p>
+   </div>
+   <div class="bars" id="bars"></div>
+  </div>
+  <p class="note">Simulador ilustrativo: muestra la dirección de cada efecto, no cifras reales.</p>
+ </div>
+</section>
+
+<section class="band" id="warm">
+ <div class="wrap">
+  <h2>Warm-up · 3 min</h2>
+  <p>Tus errores de la prueba oral. Escucha la forma correcta y repítela dos veces.</p>
+  <div id="fixes"></div>
+  <h3 style="margin-top:28px">Antes de empezar: adivina</h3>
+  <p class="sub">Responde sin mirar nada, aunque no sepas. Intentar antes de estudiar hace que recuerdes mejor la respuesta después.</p>
+  <div id="pre"></div>
+ </div>
+</section>
+
+<section class="band panel" id="bridge">
+ <div class="wrap">
+  <h2>Puente español → inglés</h2>
+  <p>Tu español es una ventaja: muchas palabras de finanzas se parecen. Aprende los patrones para adivinar palabras nuevas, y los falsos amigos para no caer.</p>
+  <div class="grid2" style="margin-top:18px">
+   <div><h3>Patrones que se repiten</h3><div id="pat"></div></div>
+   <div><h3>Falsos amigos en finanzas</h3><div id="ff"></div></div>
+  </div>
+  <h3 style="margin-top:26px">Donde el español y el inglés funcionan distinto</h3>
+  <div id="contrast"></div>
+ </div>
+</section>
+
+<section class="band" id="listen">
+ <div class="wrap grid2">
+  <div>
+   <h2>Listening · 10 min</h2>
+   <p><b>Paso 1:</b> escucha sin leer. <b>Paso 2:</b> abre el texto y escucha leyendo.</p>
+   <div class="row"><button class="main" id="ls">Escuchar lento</button><button id="ln">Velocidad normal</button><button id="stop">Parar</button></div>
+   <details><summary>Ver el texto</summary><p class="text" id="ltext"></p></details>
+   <h3 style="margin-top:20px">Responde en inglés</h3>
+   <div id="lq"></div>
+  </div>
+  <div>
+   <h3>Shadowing</h3>
+   <p>Escucha cada frase y repítela igualita, imitando el ritmo. Tres veces cada una.</p>
+   <ol class="shadow" id="shadow"></ol>
+  </div>
+ </div>
+</section>
+
+<section class="band panel" id="read">
+ <div class="wrap grid2">
+  <div>
+   <h2>Reading · 8 min</h2>
+   <h3>Why the Fed matters to Peru</h3>
+   <p class="sub">Toca las palabras subrayadas para ver qué significan.</p>
+   <div class="gloss" id="gloss" aria-live="polite"></div>
+   <div class="text" id="rtext"></div>
+   <div class="row"><button id="rs">Escuchar el texto</button></div>
+  </div>
+  <div>
+   <h3>Preguntas</h3>
+   <div id="rq"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="gram">
+ <div class="wrap grid2">
+  <div>
+   <h2>Gramática · verbo + to</h2>
+   <div class="formula"><span class="chip">want / prefer / decide…</span>+<span class="chip to">to</span>+<span class="chip">verbo</span></div>
+   <div class="verbs"><span>want</span><span>need</span><span>decide</span><span>prefer</span><span>plan</span><span>try</span><span>would like</span><span>my goal is</span></div>
+   <p>The Fed <b>wants to</b> control inflation. Investors <b>prefer to</b> buy bonds. My goal <b>is to</b> reach B2.</p>
+   <div class="formula"><span class="chip">para qué</span>=<span class="chip to">to</span>+<span class="chip">verbo</span><span class="x">nunca for + verbo</span></div>
+   <p>I study English <b>to</b> get a better job. <s class="sub">for get</s></p>
+  </div>
+  <div>
+   <h3>Corrige la frase</h3>
+   <div id="gx"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band panel" id="vocab">
+ <div class="wrap">
+  <h2>Vocabulario de hoy</h2>
+  <p>Primero intenta decir la respuesta en voz alta y <b>después</b> toca la tarjeta. Español → inglés es más difícil, y por eso fija mejor.</p>
+  <div class="row" style="margin:12px 0 16px"><button class="main" id="d1" aria-pressed="true">Inglés → español</button><button id="d2" aria-pressed="false">Español → inglés</button></div>
+  <div class="cards" id="cards"></div>
+  <h3 style="margin-top:28px">Cuándo repasar estas tarjetas</h3>
+  <p class="sub">Repasar justo cuando estás por olvidar, con espacios cada vez más largos, es lo que deja las palabras en la memoria de largo plazo.</p>
+  <div class="strip" id="rev"></div>
+ </div>
+</section>
+
+<section class="band" id="speak">
+ <div class="wrap grid2">
+  <div>
+   <h2>Speaking · 10 min</h2>
+   <p>30–60 segundos por pregunta. Si te trabas: <i>"Let me think…"</i>, <i>"What I mean is…"</i>, <i>"How do you say ___?"</i></p>
+   <ol class="q">
+    <li>In your own words, what is inflation?</li>
+    <li>Why do central banks raise interest rates?</li>
+    <li>What happens to stocks and bonds when rates go up?</li>
+    <li>How does the Fed affect Peru?</li>
+   </ol>
+   <p><b>Grábate</b> en el celular respondiendo la 2 y la 3 juntas.</p>
+  </div>
+  <div>
+   <div class="clock" id="clock">1:00</div>
+   <div class="row" style="margin-top:12px"><button class="main" id="go">Empezar 1 minuto</button><button id="reset">Reiniciar</button></div>
+   <p class="note">Practica también con Claude en modo voz: "Let's practice. Ask me about interest rates and correct me at the end."</p>
+  </div>
+ </div>
+</section>
+
+<section class="band panel" id="write">
+ <div class="wrap grid2">
+  <div>
+   <h2>Writing · 7 min</h2>
+   <p>80–100 palabras: <i>Explain to a friend who doesn't study finance why central banks raise interest rates, and what happens to borrowing, spending and stock prices.</i></p>
+   <p>Usa al menos <b>3 verbos + to</b> y <b>3 palabras nuevas</b>.</p>
+   <div class="count"><span><b id="wc">0</b>palabras</span><span><b id="tc">0</b>verbos + to</span><span><b id="nc">0</b>palabras nuevas</span></div>
+  </div>
+  <div>
+   <label for="w" class="sub">Tu texto</label>
+   <textarea id="w" rows="9" placeholder="Central banks raise interest rates to…"></textarea>
+   <div class="row" style="margin-top:10px"><button class="main" id="copy">Copiar para que Claude lo corrija</button><span class="fb" id="cfb" aria-live="polite"></span></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="recall">
+ <div class="wrap">
+  <h2>Cierre: lo que recuerdas</h2>
+  <p>Sin subir a mirar, escribe o di en voz alta: <b>3 palabras nuevas</b>, <b>la regla de hoy</b> con un ejemplo tuyo, y <b>en una frase</b> por qué suben las tasas. Después abre cada respuesta y compara.</p>
+  <div id="rc"></div>
+ </div>
+</section>
+
+<section class="band panel" id="why">
+ <div class="wrap">
+  <h2>Por qué la clase está armada así</h2>
+  <div class="grid2" id="sci"></div>
+ </div>
+</section>
+
+<footer class="band"><div class="wrap"><p class="sub">Al terminar: anota tus errores nuevos en errores.md y llena "Mi registro de hoy" en la ficha de la clase.</p></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* speech */
+let voice=null;
+const pick=()=>{try{const vs=speechSynthesis.getVoices();voice=vs.find(v=>/en-US/.test(v.lang)&&/Google|Samantha|Aria|Jenny/.test(v.name))||vs.find(v=>/^en/.test(v.lang))||null}catch(e){}};
+try{pick();speechSynthesis.onvoiceschanged=pick}catch(e){}
+const speak=(t,rate=.95)=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice)u.voice=voice;u.rate=rate;speechSynthesis.speak(u)}catch(e){}};
+
+/* strip */
+const blocks=[['warm','Warm-up + puente','3 min',3],['listen','Listening','10 min',10],['read','Reading','8 min',8],['gram','Gramática','2 min',2],['speak','Speaking','10 min',10],['write','Writing','7 min',7]];
+$('strip').innerHTML=blocks.map(b=>`<a href="#${b[0]}"><b>${b[1]}</b>${b[2]}</a>`).join('');
+
+/* simulator */
+const fx=[
+ ['Borrowing cost','pedir prestado',r=>10+r*9,1],
+ ['Spending','gasto de la gente',r=>95-r*7,0],
+ ['Inflation','inflación (con retraso)',r=>88-r*7.5,0],
+ ['Stock prices','precio de las acciones',r=>90-r*6,0],
+ ['Bond yields','rendimiento de los bonos',r=>12+r*8.5,1]];
+let last=5;
+const draw=()=>{
+ const r=+$('r').value;$('rv').textContent=r.toFixed(1);
+ const up=r>last,down=r<last;
+ $('bars').innerHTML=fx.map(f=>{const w=Math.max(4,Math.min(100,f[2](r)));const a=up?(f[3]?'↑ go up':'↓ go down'):down?(f[3]?'↓ go down':'↑ go up'):'';return `<div class="b"><div class="lab"><span><b>${f[0]}</b> <i>${f[1]}</i></span><span class="arrow">${a}</span></div><div class="t"><div class="f ${f[3]?'hot':''}" style="width:${w}%"></div></div></div>`}).join('');
+ $('say').textContent=r>=6?`Rates are high, at ${r}%. Borrowing is expensive, so people and companies spend less. Inflation slows down. Investors prefer to buy bonds, so stock prices often go down.`:r<=3?`Rates are low, at ${r}%. Borrowing is cheap, so people spend more and companies invest more. The economy grows, but inflation can go up. Stocks are more attractive than bonds.`:`Rates are moderate, at ${r}%. The central bank is trying to keep inflation under control without stopping growth.`;
+ last=r};
+$('r').addEventListener('input',draw);
+$('hi').onclick=()=>{$('r').value=Math.min(10,+$('r').value+1.5);draw()};
+$('lo').onclick=()=>{$('r').value=Math.max(0,+$('r').value-1.5);draw()};
+$('saysim').onclick=()=>speak($('say').textContent,.9);
+draw();
+
+/* warm-up */
+const fixes=[['My goal is improve my English.','My goal for next year is to improve my English.'],['I like travel to Thailand for watch a fight.','I would like to travel to Thailand to watch a fight.'],['Bank centrals raise rates because he wants control inflation.','Central banks raise rates because they want to control inflation.']];
+$('fixes').innerHTML=fixes.map((f,i)=>`<div class="fix"><span class="x">✗</span><s>${esc(f[0])}</s><span></span><span class="v">✓</span><strong>${esc(f[1])}</strong><button data-f="${i}">Escuchar</button></div>`).join('');
+$('fixes').onclick=e=>{const b=e.target.closest('button');if(b)speak(fixes[b.dataset.f][1],.85)};
+
+/* listening */
+const L=`Imagine you want to buy a car. Prices are going up every month. This is inflation. When inflation is too high, the central bank decides to act. It raises interest rates. Now, borrowing money is more expensive. A car loan costs more, so you decide to wait. Many people do the same. Companies also borrow less, and they invest less. When people and companies spend less, prices stop going up so fast. That is the goal. But there is a cost. When rates go up, many investors prefer to buy bonds, because bonds now pay a better yield and they are safer. They sell some stocks, so stock prices often go down. When inflation falls, the central bank can cut rates again. Then borrowing is cheaper, and the economy starts to grow faster.`;
+$('ltext').textContent=L;
+$('ls').onclick=()=>speak(L,.75);$('ln').onclick=()=>speak(L,1);$('stop').onclick=()=>{try{speechSynthesis.cancel()}catch(e){}};
+const qa=(id,list)=>{$(id).innerHTML=list.map(q=>`<details><summary>${esc(q[0])}</summary><p class="v">${esc(q[1])}</p></details>`).join('')};
+qa('lq',[['a) What do central banks do when inflation is high?','They raise interest rates.'],['b) Why do people spend less?','Because borrowing is more expensive.'],['c) What happens to stocks?','Stock prices often go down.']]);
+const sh=['When inflation is too high, the central bank decides to act.','Borrowing money is more expensive.','Many investors prefer to buy bonds.'];
+$('shadow').innerHTML=sh.map((s,i)=>`<li><p>${esc(s)}</p><button data-s="${i}">Escuchar</button></li>`).join('');
+$('shadow').onclick=e=>{const b=e.target.closest('button');if(b)speak(sh[b.dataset.s],.8)};
+
+/* reading */
+const G={affect:'afectar','emerging markets':'mercados emergentes',attractive:'atractivo',yield:'rendimiento','loses value':'pierde valor',imports:'importaciones',closely:'de cerca',protect:'proteger','under control':'bajo control',borrow:'pedir prestado'};
+const R=['The Federal Reserve, or "the Fed", is the central bank of the United States. Its decisions [affect] the whole world, and Peru is no exception.','When the Fed raises interest rates, investing in the United States becomes more [attractive]. Investors can get a good [yield] from safe American bonds, so many of them decide to move money out of [emerging markets] like Peru. When dollars leave the country, the sol usually [loses value] against the dollar. A weaker sol makes [imports] more expensive, and this can push inflation up in Peru.','For this reason, the Central Reserve Bank of Peru (BCRP) watches the Fed very [closely]. Sometimes it needs to keep its own rates high to [protect] the sol and control prices. Other times, when inflation is [under control], it prefers to cut rates to help companies [borrow] and grow.','For a finance student, the lesson is simple: to understand the Peruvian economy, you also need to follow what happens in Washington.'];
+$('rtext').innerHTML=R.map(p=>'<p>'+esc(p).replace(/\[([^\]]+)\]/g,(m,w)=>`<mark tabindex="0" data-w="${w}">${w}</mark>`)+'</p>').join('');
+const gl=e=>{const m=e.target.closest('mark');if(m){$('gloss').textContent=`${m.dataset.w} = ${G[m.dataset.w]}`;speak(m.dataset.w,.8)}};
+$('rtext').onclick=gl;$('rtext').onkeydown=e=>{if(e.key==='Enter')gl(e)};
+$('rs').onclick=()=>speak(R.join(' ').replace(/[\[\]]/g,''),.85);
+qa('rq',[['1. Why do investors move money out of Peru when the Fed raises rates?','Because they can get a good yield from safe American bonds.'],['2. What happens to the sol when dollars leave the country?','It usually loses value against the dollar.'],['3. Why does a weaker sol push inflation up?','Because imports become more expensive.'],['4. When does the BCRP prefer to cut rates?','When inflation is under control.']]);
+
+/* grammar */
+const gx=[['I want work in a bank.','I want to work in a bank.'],['Companies decide borrow less.','Companies decide to borrow less.'],['I use Bloomberg for analyze stocks.','I use Bloomberg to analyze stocks.'],['My plan is study every day.','My plan is to study every day.']];
+const norm=s=>s.toLowerCase().replace(/[^a-z ]/g,'').replace(/\s+/g,' ').trim();
+$('gx').innerHTML=gx.map((g,i)=>`<div class="ex"><label for="g${i}"><s class="sub">${esc(g[0])}</s></label><div class="row" style="flex-wrap:nowrap"><input id="g${i}" autocomplete="off"><button data-g="${i}">Revisar</button></div><div class="fb" id="gf${i}" aria-live="polite"></div></div>`).join('');
+$('gx').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=b.dataset.g,inp=$('g'+i),ok=norm(inp.value)===norm(gx[i][1]);inp.className=ok?'good':'bad';$('gf'+i).innerHTML=ok?'<span class="v">¡Correcto!</span>':`<span class="x">Casi.</span> ${esc(gx[i][1])}`;if(ok)speak(gx[i][1],.9)};
+
+/* pretest */
+qa('pre',[['¿Cómo se dice "subir las tasas" en inglés?','To raise rates.'],['Si las tasas suben, ¿qué pasa con las acciones?','Stock prices often go down.'],['¿"Renta fija" se dice "fixed rent"?','No: fixed income. "Rent" es alquiler.']]);
+
+/* bridge */
+const pat=[['-ción','-tion','inflación → inflation · inversión → investment (ojo: -ment)'],['-dad','-ty','liquidez → liquidity · volatilidad → volatility'],['-mente','-ly','rápidamente → quickly · cercanamente → closely'],['-ivo','-ive','atractivo → attractive · positivo → positive'],['-ero / -ario','-ary / -ial','monetario → monetary · financiero → financial']];
+$('pat').innerHTML=pat.map(p=>`<div class="fix"><span class="chip">${esc(p[0])}</span><span>${esc(p[2])}</span><span class="chip to">${esc(p[1])}</span></div>`).join('');
+const ff=[['billion','mil millones','No es "billón" (un millón de millones).'],['rent','alquiler','Renta fija = fixed income.'],['actual','real, verdadero','"Actual" (de ahora) = current.'],['inversion','inversión de la curva','Inversión (invertir dinero) = investment.'],['eventually','al final, con el tiempo','"Eventualmente" = possibly.'],['to realize','darse cuenta','Realizar una operación = to carry out.']];
+$('ff').innerHTML=ff.map(f=>`<div class="fix"><span class="x">≠</span><span><b>${esc(f[0])}</b> = ${esc(f[1])}<br><span class="sub">${esc(f[2])}</span></span><span></span></div>`).join('');
+const ct=[['El adjetivo va antes','bancos centrales → central banks','Como en "Banco Central de Reserva", el inglés lo dice al revés: Central Reserve Bank.'],['El sujeto no se omite','"Suben las tasas para…" → They raise rates to…','En español el verbo ya dice quién; en inglés siempre va it, they, he…'],['"Para" + verbo = to','para controlar → to control','Nunca "for control".'],['Instituciones = it / they','el banco… él → the bank… it','"He" solo para personas.']];
+$('contrast').innerHTML='<div class="grid2">'+ct.map(c=>`<div><h3>${esc(c[0])}</h3><p><b>${esc(c[1])}</b></p><p class="sub">${esc(c[2])}</p></div>`).join('')+'</div>';
+
+/* vocab */
+const V=[['interest rate','tasa de interés'],['to raise','subir (algo)'],['to cut','bajar, recortar'],['inflation','inflación'],['hawkish','a favor de subir tasas'],['dovish','a favor de bajar tasas'],['to borrow','pedir prestado'],['to lend','prestar'],['loan','préstamo'],['fixed income','renta fija'],['equities','renta variable'],['yield','rendimiento'],['investor','inversor'],['to spend','gastar']];
+let dir=0;
+const deal=()=>{$('cards').innerHTML=V.map((v,i)=>`<button class="card" data-c="${i}"><b>${esc(v[dir])}</b><small>Dilo en voz alta y toca</small></button>`).join('')};
+$('cards').onclick=e=>{const c=e.target.closest('.card');if(!c)return;const v=V[c.dataset.c],on=c.classList.toggle('on');c.querySelector('small').textContent=on?v[1-dir]:'Dilo en voz alta y toca';if(on)speak(v[0],.8)};
+const setDir=d=>{dir=d;$('d1').className=d?'':'main';$('d2').className=d?'main':'';$('d1').setAttribute('aria-pressed',!d);$('d2').setAttribute('aria-pressed',!!d);deal()};
+$('d1').onclick=()=>setDir(0);$('d2').onclick=()=>setDir(1);deal();
+const rev=[['Hoy','21/12'],['Al día siguiente','mar 22/12'],['3 días','jue 24/12'],['1 semana','lun 28/12'],['2 semanas','lun 4/1'],['1 mes','mié 20/1']];
+$('rev').innerHTML=rev.map(x=>`<a style="flex:1"><b>${x[1]}</b>${x[0]}</a>`).join('');
+
+/* clock */
+let left=60,tm=null;
+const show=()=>{$('clock').textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`};
+$('go').onclick=()=>{if(tm)return;$('clock').classList.add('run');tm=setInterval(()=>{left--;show();if(left<=0){clearInterval(tm);tm=null;$('clock').classList.remove('run');$('clock').textContent='¡Tiempo!'}},1000)};
+$('reset').onclick=()=>{clearInterval(tm);tm=null;left=60;$('clock').classList.remove('run');show()};
+
+/* writing */
+const TO=/\b(want|wants|need|needs|decide|decides|prefer|prefers|plan|plans|try|tries|trying|would like|is|are)\s+to\s+[a-z]+/gi;
+const NEW=V.map(v=>v[0].replace('to ',''));
+const count=()=>{const t=$('w').value;$('wc').textContent=(t.match(/[A-Za-z']+/g)||[]).length;$('tc').textContent=(t.match(TO)||[]).length;const lt=t.toLowerCase();$('nc').textContent=NEW.filter(w=>lt.includes(w)).length};
+$('w').addEventListener('input',count);
+$('copy').onclick=async()=>{const txt=`Corrige mi texto en inglés (clase 01, interest rates). Explícame cada error en español y dime cuáles anoto en errores.md:\n\n${$('w').value}`;try{await navigator.clipboard.writeText(txt);$('cfb').textContent='Copiado. Pégalo en el chat con Claude.'}catch(e){$('cfb').textContent='No se pudo copiar: selecciona el texto y cópialo a mano.'}};
+qa('rc',[['3 palabras nuevas','Por ejemplo: borrow, yield, fixed income, hawkish, investor…'],['La regla de hoy','Verbo (want, prefer, decide…) + to + verbo. "Para" + verbo también es to: I study to get a job.'],['¿Por qué suben las tasas?','Central banks raise interest rates to control inflation: borrowing gets expensive, so people spend less.']]);
+const sci=[['Te pregunto antes de enseñarte','Intentar responder antes de estudiar, aunque falles, mejora lo que recuerdas después (efecto del pretest; Richland, Kornell y Kao, 2009).'],['Recuerdas en vez de releer','Sacar la información de memoria fija más que volver a leerla (efecto de la evaluación; Roediger y Karpicke, 2006). Por eso las tarjetas y el cierre sin mirar.'],['Repasas con espacios','Repasar en días separados retiene mucho más que estudiar todo junto (Cepeda y colegas, 2006, revisión de cientos de estudios).'],['Usas tu español','Las palabras parecidas en dos idiomas (cognados) se reconocen y se aprenden más rápido (Costa, Caramazza y Sebastián-Gallés, 2000). Los falsos amigos se marcan aparte para no confundirlos.'],['Imagen + palabra + sonido','Ver el mecanismo, leerlo y escucharlo a la vez deja más de una huella en la memoria (codificación dual de Paivio; aprendizaje multimedia de Mayer).'],['Repites imitando y produces','El shadowing mejora la pronunciación y la comprensión auditiva (Hamada, 2016), y hablar y escribir te obliga a notar lo que te falta (hipótesis del output de Swain, 1985).'],['Cuesta un poco, y está bien','Lo que exige esfuerzo, como responder de español a inglés, se recuerda mejor (dificultades deseables de Bjork, 1994). Si te equivocas, aprendes más con la corrección.']];
+$('sci').innerHTML=sci.map(x=>`<div><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p></div>`).join('');
+setTimeout(count,300);
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

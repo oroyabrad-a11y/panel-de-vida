@@ -34,6 +34,21 @@ Es complemento del curso de inglés de la UPC, no lo reemplaza: allá la base ge
 6. **Comprensión auditiva:** confundí "raise" con "rice". Hace falta mucho más listening.
 7. **Presente perfecto:** "I've practiced Muay Thai for three years".
 
+## Método: lo que dice la ciencia y cómo se usa aquí
+
+| Técnica | Estudio | En la clase |
+|---|---|---|
+| **Pretest** | Richland, Kornell y Kao (2009) | 2–3 preguntas para adivinar antes de estudiar el tema |
+| **Recuperar, no releer** | Roediger y Karpicke (2006) | Tarjetas, preguntas y el cierre de memoria, sin mirar |
+| **Repaso espaciado** | Cepeda y colegas (2006) | Repasar el vocabulario al día 1, 3, 7, 14 y 30 |
+| **Puente con el español** | Costa, Caramazza y Sebastián-Gallés (2000), cognados | Patrones (-ción → -tion), falsos amigos (billion ≠ billón) y contrastes de gramática |
+| **Imagen + texto + sonido** | Paivio (codificación dual); Mayer (aprendizaje multimedia) | Simulador visual, textos que se escuchan |
+| **Shadowing** | Hamada (2016) | Repetir frases imitando el ritmo |
+| **Producir** | Swain (1985), hipótesis del output | Speaking grabado y writing corregido |
+| **Dificultad útil** | Bjork (1994) | Tarjetas de español → inglés, que cuestan más y fijan mejor |
+
+Versión visual e interactiva de la clase 01: [visual/clase-01.html](visual/clase-01.html) (también como página en Claude).
+
 ## Cómo es cada clase (40 min)
 
 Bloques cortos para no cansarme. Siempre el mismo orden, así no pierdo tiempo pensando qué sigue.
