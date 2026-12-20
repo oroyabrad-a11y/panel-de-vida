@@ -4,7 +4,7 @@ Mi espacio para leer más y quedarme con lo que importa.
 
 | # | Libro | Autor | Estado | Empezado | Terminado |
 |---|---|---|---|---|---|
-| 1 | [El pequeño libro del estoicismo](el-pequeno-libro-del-estoicismo.md) | Jonas Salzgeber | Por empezar | | |
+| 1 | [El pequeño libro del estoicismo](el-pequeno-libro-del-estoicismo.md) | Jonas Salzgeber | Leyendo | 20/12/2026 | |
 | 2 | [El poder del ahora](el-poder-del-ahora.md) | Eckhart Tolle | Por leer | | |
 | 3 | [Vendes o vendes](vendes-o-vendes.md) | Grant Cardone | Por leer | | |
 

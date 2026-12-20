@@ -1,9 +1,9 @@
 # El pequeño libro del estoicismo — Jonas Salzgeber
 
-**Estado:** Por empezar · **Empezado:** · **Terminado:**
+**Estado:** Leyendo · **Empezado:** 20/12/2026 · **Terminado:**
 
 ## Qué quiero sacar de este libro
-- (ej.: herramientas para no reaccionar a lo que no controlo)
+- Aprender y adoptar la calma y la sabiduría con la que los grandes estoicos, como Marco Aurelio, enfrentaban las adversidades, las dificultades y las situaciones complicadas.
 
 ## Una línea por capítulo (de memoria)
 - Cap. 1 —
