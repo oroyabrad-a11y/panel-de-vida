@@ -182,3 +182,56 @@ td.n,th.n{text-align:end;font-variant-numeric:tabular-nums}
 .fitems .gin input{width:72px;min-height:40px;text-align:end}
 .tag{font-size:11px;font-weight:700;background:var(--aji);color:var(--ajiInk);border-radius:6px;padding:1px 6px;vertical-align:middle}
 .err{color:var(--red);margin:0;font-weight:600}
+/* ---------- Gym ---------- */
+nav.bot{grid-template-columns:repeat(6,1fr)}
+nav.bot button{font-size:11px}
+@media(min-width:760px){nav.bot{left:50%;right:auto;width:min(680px,100% - 200px);transform:translateX(-50%);border:1px solid var(--line);border-bottom:0;border-radius:16px 16px 0 0}}
+.glist{display:grid;gap:8px}
+.gex{display:flex;gap:12px;align-items:center;text-align:left;padding:8px;min-height:72px;background:var(--card)}
+.gex span:last-child{display:grid;gap:2px;min-width:0}
+.gex small{color:var(--mut);font-weight:500}
+.gthumb{flex:none;width:84px;height:70px;border-radius:10px;overflow:hidden;background:linear-gradient(#fbfbfb,#d6d7d9)}
+.gthumb svg,.gthumb img{width:100%;height:100%;display:block;object-fit:cover}
+.glast{color:var(--ok)!important}
+.gbt{margin:4px 0 0;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+.gwarn{margin:0;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--aji) 18%,transparent);font-size:14px}
+.gwarn b{margin-right:4px}
+.gok{margin:0;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--ok) 16%,transparent);font-size:14px;font-weight:600}
+.gsug{margin:0;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--P) 14%,transparent);font-size:14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.gfig{border-radius:14px;overflow:hidden;aspect-ratio:6/5;max-height:46vh;margin:0 auto;width:100%;background-color:#eceded;background-image:linear-gradient(rgba(0,0,0,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.06) 1px,transparent 1px),linear-gradient(#fbfbfb,#d4d5d7);background-size:24px 24px,24px 24px,100% 100%}
+.gfig>div,.gfig .fig3d,.gfig svg,.gfig canvas{width:100%;height:100%;display:block}
+.gfig canvas{object-fit:contain;height:100%!important}
+.gbar{height:6px;border-radius:9px;background:var(--track);width:180px;margin-top:4px;overflow:hidden}
+.gbar i{display:block;height:100%;background:var(--red)}
+.gin{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gin label{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--mut)}
+.step{display:flex;gap:6px}
+.step input{text-align:center;font-size:22px;font-weight:700;min-height:52px;padding:4px}
+.step button{min-width:48px;font-size:22px;padding:0}
+button.big{min-height:56px;font-size:18px;width:100%}
+.grest{display:grid;gap:8px;justify-items:center;text-align:center;padding:12px;border-radius:14px;background:var(--card)}
+.gtimer{font:800 64px/1 Archivo,Inter,sans-serif;font-variant-numeric:tabular-nums}
+.gdone{text-align:center}
+.gsteps{margin:4px 0 0;padding-left:20px;display:grid;gap:4px}
+.gstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.gstats .card{display:grid;gap:2px;padding:10px;text-align:center}
+.gstats b{font:800 24px/1.1 Archivo,Inter,sans-serif}
+.gstats small{font-size:12px;color:var(--mut)}
+.gheat{display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:repeat(7,1fr);gap:3px;max-width:420px}
+.gheat i,.gk{display:block;aspect-ratio:1;border-radius:3px;background:var(--track)}
+.gk{width:12px;display:inline-block}
+.gheat i.h1,.gk.h1{background:color-mix(in srgb,var(--ok) 40%,transparent)}
+.gheat i.h2,.gk.h2{background:color-mix(in srgb,var(--ok) 70%,transparent)}
+.gheat i.h3,.gk.h3{background:var(--ok)}
+.gheat i.fut{background:transparent;border:1px dashed var(--line)}
+.ghist{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ghist span{display:grid}
+.gpast{border:1px solid var(--line);border-radius:12px;padding:8px 10px;display:grid;gap:6px}
+.gpast legend{font-weight:700;padding:0 4px}
+.gpast legend small{color:var(--mut);font-weight:500}
+.gprow{flex-wrap:nowrap}
+.gprow span{flex:none;width:58px;font-size:13px;color:var(--mut)}
+.gprow input{min-width:0}
+button.big{line-height:1;font-family:Inter,system-ui,sans-serif}
+.glist .li{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:start;padding:8px 12px;min-height:52px;background:var(--card);border:1px solid var(--line);border-radius:12px;font-weight:600}
+.glist .li small{color:var(--mut);font-weight:400;text-align:end}

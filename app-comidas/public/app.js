@@ -232,13 +232,14 @@ function weightRate(ws) {
 }
 
 /* ---------- Vistas ---------- */
-const TITLES = { diario: "Diario", plan: "Plan de comidas", progreso: "Progreso", compras: "Lista de compras", mas: "Más" };
+const TITLES = { diario: "Diario", plan: "Plan de comidas", gym: "Gym", progreso: "Progreso", compras: "Lista de compras", mas: "Más" };
+const VIEWS = ["diario", "plan", "gym", "progreso", "compras", "mas"];
 function render() {
   const p = cur();
   $("#profBtn").textContent = p ? p.name + " ▾" : "Perfil";
   $("#title").textContent = TITLES[tab];
   if (!p) return;
-  ({ diario: rDiario, plan: rPlan, progreso: rProgreso, compras: rCompras, mas: rMas })[tab]();
+  ({ diario: rDiario, plan: rPlan, gym: () => window.GYM && GYM.render($("#v-gym")), progreso: rProgreso, compras: rCompras, mas: rMas })[tab]();
 }
 
 function rDiario() {
@@ -808,10 +809,11 @@ const ACT = {
     try { await navigator.clipboard.writeText(txt); toast("Lista copiada. Pégala en WhatsApp."); } catch (e) { toast("No se pudo compartir"); }
   }
 };
+if (window.GYM) Object.assign(ACT, GYM.ACT);
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-act],[data-tab]");
   if (!b) { if (openMenu && !e.target.closest(".menu")) { openMenu = null; render(); } return; }
-  if (b.dataset.tab) { tab = b.dataset.tab; openMenu = null; document.querySelectorAll("nav.bot button").forEach(x => x.setAttribute("aria-current", x === b)); ["diario","plan","progreso","compras","mas"].forEach(v => $("#v-" + v).classList.toggle("hidden", v !== tab)); if (tab === "diario") stripMoved = false; window.scrollTo(0, 0); render(); return; }
+  if (b.dataset.tab) { tab = b.dataset.tab; openMenu = null; document.querySelectorAll("nav.bot button").forEach(x => x.setAttribute("aria-current", x === b)); VIEWS.forEach(v => $("#v-" + v).classList.toggle("hidden", v !== tab)); if (tab === "diario") stripMoved = false; window.scrollTo(0, 0); render(); return; }
   const fn = ACT[b.dataset.act];
   if (fn) { e.preventDefault(); fn(b); }
 });
@@ -878,11 +880,13 @@ function applyTheme() { const t = P.theme || "auto"; document.documentElement.da
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if (P.theme === "auto") { applyTheme(); render(); } });
 
 function load() {
+  if (window.GYM) GYM.reset();
   const p = cur(); if (!p) { render(); return; }
   D = ls.get(DK(p.id), {});
   day = today(); stripMoved = false; openMenu = null;
   render();
 }
+window.APP = { put, del, docs, saveDay, toast, openSheet, closeSheet, head, S1, S2, esc, today, parse, iso, addDays, fmtDay, fmtShort, uid, barChart, render: () => render(), get: k => D[k], profileId: () => P.cur };
 applyTheme();
 if (!cur()) P.cur = P.list[0] ? P.list[0].id : null;
 if (P.cur) load(); else { render(); openProfile(true); }

@@ -279,7 +279,7 @@ function mount(el, spec) {
   if (!hasGL) return Fg.mount(el, spec);
   el.innerHTML = `<div class="fig3d" role="img" aria-label="${(spec.alt || "Animación del ejercicio").replace(/"/g, "")}"></div>`;
   const box = el.firstChild;
-  const f = { el, paused: false, pause() { this.paused = true; }, play() { this.paused = false; }, toggle() { this.paused = !this.paused; } };
+  const f = { el, paused: false, dead: false, pause() { this.paused = true; }, play() { this.paused = false; }, toggle() { this.paused = !this.paused; } };
   load().then(() => {
     const w = 480, h = 400;
     const r = renderer(w, h);
@@ -288,9 +288,10 @@ function mount(el, spec) {
     const S = makeScene(spec, w, h);
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) f.paused = true;
-    let t0 = performance.now(), acc = 0, last = t0;
+    let t0 = performance.now(), acc = 0, last = t0, gone = 0;
     const loop = now => {
-      if (!box.isConnected) { r.dispose(); return; }
+      if (!box.isConnected) { if (++gone > 120) { r.dispose(); r.forceContextLoss(); f.dead = true; return; } requestAnimationFrame(loop); return; }
+      gone = 0;
       if (!f.paused) acc += now - last;
       last = now;
       S.update(Fg.poseAt(spec, acc));
