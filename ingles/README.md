@@ -85,6 +85,10 @@ Total: unas 4 h 30 min por semana, ~230 h al año.
 
 ## Cómo pedir la clase del día
 
+**Automático:** de lunes a sábado a las 4:17 am (hora de Lima) una tarea programada crea la ficha del día en `ingles/clases/` y me llega una notificación al celular. Los domingos y la semana libre de cada ciclo no hay clase.
+
+**A mano** (si falla o quiero adelantar):
+
 En una conversación nueva con Claude (con este repo), escribir:
 
 > Dame la clase N de inglés. Lee `ingles/README.md`, `ingles/temario.md` y `ingles/errores.md`, y crea la ficha en `ingles/clases/` siguiendo el formato de la clase 01.
