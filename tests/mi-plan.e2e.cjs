@@ -5,11 +5,12 @@ const { spawn } = require("child_process");
 const assert = require("assert");
 const path = require("path");
 
-const PORT = 8799, URL = `http://localhost:${PORT}/mi-plan/`;
+// MI_PLAN_URL=http://localhost:3000/mi-plan prueba contra el Panel (next dev); si no, levanta un servidor estático en public/
+const PORT = 8799, URL = process.env.MI_PLAN_URL || `http://localhost:${PORT}/mi-plan/`;
 const ok = (c, m) => { assert.ok(c, m); console.log("✓", m); };
 
 (async () => {
-  const srv = spawn("python3", ["-m", "http.server", String(PORT)], { cwd: path.join(__dirname, "..", "public"), stdio: "ignore" });
+  const srv = process.env.MI_PLAN_URL ? { kill() {} } : spawn("python3", ["-m", "http.server", String(PORT)], { cwd: path.join(__dirname, "..", "public"), stdio: "ignore" });
   await new Promise(r => setTimeout(r, 800));
   const b = await chromium.launch({ args: ["--use-gl=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"] });
   try {
