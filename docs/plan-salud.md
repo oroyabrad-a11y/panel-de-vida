@@ -297,13 +297,15 @@ Seguridad: el pollo cocido dura 3–4 días; congela el táper del día 4.
 
 Tómate una foto cada mes con la misma luz y pose, seria y sonriendo, y compara.
 
-## App de comidas
-**https://mi-plan-de-comidas.netlify.app** (código en `app-comidas/`, publicado en Netlify).
+## App Mi Plan · Comida y Gym
+En tu Panel, en la ruta **`/mi-plan`** (código en `public/mi-plan/`, publicado en Vercel junto al Panel). Antes estaba en Netlify (https://mi-plan-de-comidas.netlify.app); para pasar tus datos de allá, usa **Más → Copia de seguridad**: descárgala en la versión vieja y restáurala en la nueva.
+
+- **Gym:** rutina del día con animaciones, sesión guiada con descansos, anotar sesiones del cuaderno y seguimiento (días, duración, racha, récords).
 
 - Perfiles separados: uno para ti y otro para tu hermana.
 - Registro por comida con calorías, proteína, carbos y grasa; base de alimentos peruanos.
 - Escáner de código de barras, recetas, comidas frecuentes y favoritos.
 - Plan automático según tus metas y lista de compras.
 - Progreso: peso, medidas, fotos y racha.
-- **Foto IA:** le tomas foto al plato y la IA (Claude Opus 5.5) separa los ingredientes y estima gramos, calorías y macros. Puedes ajustar los gramos antes de añadir. Pide un código de acceso la primera vez (te lo di en el chat; también está en la variable `APP_CODE` del proyecto en Netlify). Cada foto gasta créditos gratis de Netlify (unas 40 fotos al mes).
+- **Foto IA:** le tomas foto al plato y la IA (Claude Opus 5.5) separa los ingredientes y estima gramos, calorías y macros. Puedes ajustar los gramos antes de añadir. Pide un código de acceso la primera vez (te lo di en el chat; va en la variable `APP_CODE` del proyecto en Vercel). Cada foto se cobra en tu cuenta de Anthropic, la misma API key del Panel.
 - Los datos se guardan en el celular. Usa **Más → Copia de seguridad** para pasarlos a otro equipo.

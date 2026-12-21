@@ -890,6 +890,6 @@ window.APP = { put, del, docs, saveDay, toast, openSheet, closeSheet, head, S1, 
 applyTheme();
 if (!cur()) P.cur = P.list[0] ? P.list[0].id : null;
 if (P.cur) load(); else { render(); openProfile(true); }
-if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js", { scope: "/mi-plan" }).catch(() => {});
 document.addEventListener("visibilitychange", () => { if (!document.hidden && cur() && day !== today() && tab === "diario") { day = today(); stripMoved = false; render(); } });
 })();

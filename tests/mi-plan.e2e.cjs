@@ -1,11 +1,11 @@
 // Prueba de punta a punta de la pestaña Gym.
-// Uso: node tests/gym.e2e.cjs   (levanta un servidor local en public/ y usa Playwright con Chromium)
+// Uso: node tests/mi-plan.e2e.cjs   (levanta un servidor local en public/mi-plan/ y usa Playwright con Chromium)
 const { chromium } = require("playwright");
 const { spawn } = require("child_process");
 const assert = require("assert");
 const path = require("path");
 
-const PORT = 8799, URL = `http://localhost:${PORT}/`;
+const PORT = 8799, URL = `http://localhost:${PORT}/mi-plan/`;
 const ok = (c, m) => { assert.ok(c, m); console.log("✓", m); };
 
 (async () => {

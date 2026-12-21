@@ -1,10 +1,12 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import { z } from "zod";
-import type { Config } from "@netlify/functions";
 
-// Analiza la foto de un plato y estima cantidades, calorías y macros.
-// El modelo se puede cambiar con la variable de entorno MODELO_IA.
+// IA de fotos de la app "Mi Plan" (/mi-plan): estima cantidades, calorías y macros de un plato.
+// Variables: APP_CODE (obligatoria: código que se pone en la app), ANTHROPIC_API_KEY, MODELO_IA (opcional).
+
+export const runtime = "nodejs";
+export const maxDuration = 60;
 
 const Item = z.object({
   name: z.string().describe("Nombre corto del alimento en español, p. ej. 'Arroz blanco'"),
@@ -34,25 +36,44 @@ Si no estás seguro, da tu mejor estimación y marca la confianza como "baja". S
 
 const MAX_B64 = 5_000_000; // ~3.7 MB de imagen
 
-export default async (req: Request) => {
-  const code = Netlify.env.get("APP_CODE");
-  if (code && req.headers.get("x-app-code") !== code) {
-    return Response.json({ error: "codigo" }, { status: 401 });
-  }
+// Límite simple por IP (por instancia): 15 fotos por minuto
+const hits = new Map<string, number[]>();
+function limited(ip: string) {
+  const now = Date.now();
+  const arr = (hits.get(ip) || []).filter((t) => now - t < 60_000);
+  arr.push(now);
+  hits.set(ip, arr);
+  if (hits.size > 1000) hits.clear();
+  return arr.length > 15;
+}
+
+let client: Anthropic | null = null;
+
+export async function POST(req: Request) {
+  const code = process.env.APP_CODE;
+  if (!code) return Response.json({ error: "Falta configurar el código de la IA (APP_CODE)." }, { status: 503 });
+  if (req.headers.get("x-app-code") !== code) return Response.json({ error: "codigo" }, { status: 401 });
+
+  const ip = (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "?";
+  if (limited(ip)) return Response.json({ error: "Muchas fotos seguidas. Espera un minuto." }, { status: 429 });
 
   let body: { image?: string; type?: string; note?: string };
-  try { body = await req.json(); } catch { return Response.json({ error: "Solicitud no válida" }, { status: 400 }); }
+  try {
+    body = await req.json();
+  } catch {
+    return Response.json({ error: "Solicitud no válida" }, { status: 400 });
+  }
   const image = typeof body.image === "string" ? body.image : "";
-  const type = ["image/jpeg", "image/png", "image/webp"].includes(body.type || "") ? body.type as "image/jpeg" | "image/png" | "image/webp" : "image/jpeg";
+  const type = (["image/jpeg", "image/png", "image/webp"] as const).find((t) => t === body.type) ?? "image/jpeg";
   const note = typeof body.note === "string" ? body.note.slice(0, 300) : "";
   if (!image || image.length > MAX_B64 || !/^[A-Za-z0-9+/=]+$/.test(image.slice(0, 200))) {
     return Response.json({ error: "Foto no válida o muy grande" }, { status: 400 });
   }
 
-  const model = Netlify.env.get("MODELO_IA") || "claude-opus-5-5";
+  const model = process.env.MODELO_IA || "claude-opus-5-5";
   // Respaldo del lado del servidor si el modelo rechaza la solicitud (solo en modelos que lo admiten)
   const fb = /^claude-(opus-5-5|sonnet-5-5|opus-5|fable-5)/.test(model);
-  const client = new Anthropic();
+  client ??= new Anthropic();
 
   try {
     const msg = await client.beta.messages.parse({
@@ -61,20 +82,33 @@ export default async (req: Request) => {
       ...(fb ? { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" as const } : {}),
       output_config: { effort: "low", format: betaZodOutputFormat(Result) },
       system: SYSTEM,
-      messages: [{
-        role: "user",
-        content: [
-          { type: "image", source: { type: "base64", media_type: type, data: image } },
-          { type: "text", text: note ? `Nota de la persona: ${note}` : "Estima lo que hay en este plato." },
-        ],
-      }],
+      messages: [
+        {
+          role: "user",
+          content: [
+            { type: "image", source: { type: "base64", media_type: type, data: image } },
+            { type: "text", text: note ? `Nota de la persona: ${note}` : "Estima lo que hay en este plato." },
+          ],
+        },
+      ],
     });
     if (msg.stop_reason === "refusal") return Response.json({ error: "La IA no pudo analizar esta foto. Prueba con otra." }, { status: 422 });
-    if (msg.stop_reason === "max_tokens" || !msg.parsed_output) return Response.json({ error: "No se pudo leer la respuesta. Inténtalo otra vez." }, { status: 502 });
+    if (msg.stop_reason === "max_tokens" || !msg.parsed_output) {
+      return Response.json({ error: "No se pudo leer la respuesta. Inténtalo otra vez." }, { status: 502 });
+    }
     const r = msg.parsed_output;
     const items = r.items
-      .filter(i => i.grams > 0 && i.grams < 3000)
-      .map(i => ({ ...i, kcal: Math.max(0, i.kcal), protein: Math.max(0, i.protein), carbs: Math.max(0, i.carbs), fat: Math.max(0, i.fat), fiber: Math.max(0, i.fiber), sugar: Math.max(0, i.sugar), sodium_mg: Math.max(0, i.sodium_mg) }));
+      .filter((i) => i.grams > 0 && i.grams < 3000)
+      .map((i) => ({
+        ...i,
+        kcal: Math.max(0, i.kcal),
+        protein: Math.max(0, i.protein),
+        carbs: Math.max(0, i.carbs),
+        fat: Math.max(0, i.fat),
+        fiber: Math.max(0, i.fiber),
+        sugar: Math.max(0, i.sugar),
+        sodium_mg: Math.max(0, i.sodium_mg),
+      }));
     return Response.json({ is_food: r.is_food, dish: r.dish, items, notes: r.notes });
   } catch (e) {
     if (e instanceof Anthropic.RateLimitError) return Response.json({ error: "Muchas fotos seguidas. Espera un minuto." }, { status: 429 });
@@ -85,10 +119,4 @@ export default async (req: Request) => {
     console.error(e);
     return Response.json({ error: "Error inesperado" }, { status: 500 });
   }
-};
-
-export const config: Config = {
-  path: "/api/foto",
-  method: "POST",
-  rateLimit: { windowLimit: 15, windowSize: 60, aggregateBy: ["ip", "domain"] },
-};
+}

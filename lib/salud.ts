@@ -2,7 +2,7 @@
 // Datos fijos: se editan aquí. El registro diario de comidas vive en la app de comidas.
 // Plan completo: docs/plan-salud.md
 
-export const APP_COMIDAS_URL = "https://mi-plan-de-comidas.netlify.app";
+export const APP_COMIDAS_URL = "/mi-plan";
 
 export const perfil = {
   edad: 21,
