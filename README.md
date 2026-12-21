@@ -17,6 +17,7 @@ Uso personal: solo entra el correo de `ALLOWED_EMAIL`. Cualquier otra cuenta ve 
 | **Correos** | Hilos de la bandeja de las últimas 48 h cuyo último mensaje no es tuyo, más los de remitentes prioritarios (7 días). Claude recibe solo asunto, remitente y fragmento, y clasifica en `responder_hoy` o `informativo` (solo se muestra el conteo). `esperando_respuesta` se calcula sin IA: tú mandaste el último mensaje hace más de 3 días. Todo se guarda en `email_classifications` y un hilo solo se reclasifica si le llega un mensaje nuevo. |
 | **Tareas** | Vencidas, hoy, próximos 3 días y sin fecha. Crear en una línea ("pagar luz el viernes"), editar, cambiar estado, marcar hecha y borrar. |
 | **Alertas cruzadas** | Correos con una fecha que no está en el calendario · reuniones de hoy sin enlace ni descripción · tareas de hoy sin tiempo libre suficiente (calcula ~45 min por tarea) · días con más de 6 h de reuniones. |
+| **Salud y comidas** | Lo que te toca hoy: sesión de gym (Push, Pull, Legs A, Hombros y brazos, Legs B + core) con metas de carga y cuidado de muñeca, menú base de meal prep con calorías y proteína, rutina diaria y enlace a la app **Mi Plan · Comida y Gym** (`/mi-plan`). Los datos están en `lib/salud.ts` y el plan completo en [`docs/plan-salud.md`](docs/plan-salud.md). También sale en el resumen matutino. |
 | **Conexiones** | Estado de Google, última sincronización y botón Reconectar. |
 
 "Reunión" = evento con 2 o más invitados o con videollamada. Así tus bloques personales (gym, estudio) no cuentan como reuniones.
@@ -30,6 +31,7 @@ Uso personal: solo entra el correo de `ALLOWED_EMAIL`. Cualquier otra cuenta ve 
 - Solo scopes `calendar.readonly` y `gmail.readonly`: la app **no puede** enviar, borrar ni modificar correos ni eventos.
 - El refresh token de Google se guarda cifrado con AES-256-GCM (`TOKEN_ENCRYPTION_KEY`) y nunca llega al navegador.
 - RLS activado en las 4 tablas: cada fila solo es visible para su `user_id`. El cron usa la service role key solo en el servidor y filtra siempre por tu `user_id`.
+- La app `/mi-plan` y su API `/api/foto` son públicas (la usan varios perfiles); la API exige `APP_CODE` y limita 15 fotos por minuto por IP.
 - `CRON_SECRET` se valida en cada llamada al cron (comparación en tiempo constante).
 - Todas las llaves van en variables de entorno; `.env*` está en `.gitignore`.
 
@@ -87,6 +89,8 @@ El costo: **en modo Testing, Google vence el refresh token a los 7 días**. Cuan
 | `TOKEN_ENCRYPTION_KEY` | `openssl rand -base64 32` (si lo cambias, tendrás que reconectar Google) |
 | `ANTHROPIC_API_KEY` | tu API key |
 | `ANTHROPIC_MODEL` | opcional, por defecto `claude-sonnet-5-5` |
+| `APP_CODE` | código que pide la Foto IA de la app `/mi-plan` (sin él, la Foto IA no funciona) |
+| `MODELO_IA` | opcional, modelo de la Foto IA; por defecto `claude-opus-5-5` |
 | `RESEND_API_KEY` | tu API key |
 | `RESEND_FROM` | `Panel de Vida <onboarding@resend.dev>` |
 | `BRIEF_TO` | `oroyabrad@gmail.com` |

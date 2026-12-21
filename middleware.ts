@@ -3,7 +3,13 @@ import { createServerClient } from "@supabase/ssr";
 
 const PUBLIC_PATHS = ["/login", "/acceso-denegado", "/auth/callback", "/api/cron/"];
 
+// La app "Mi Plan" es pública (la usan varios perfiles); su API de fotos pide su propio código.
+const OPEN_PATHS = ["/mi-plan", "/api/foto"];
+
 export async function middleware(request: NextRequest) {
+  if (OPEN_PATHS.some((p) => request.nextUrl.pathname === p || request.nextUrl.pathname.startsWith(p + "/"))) {
+    return NextResponse.next();
+  }
   let response = NextResponse.next({ request });
 
   const supabase = createServerClient(
