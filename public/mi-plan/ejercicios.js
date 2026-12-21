@@ -164,7 +164,7 @@ def("hip_thrust", {
 });
 def("lumbar", {
   n: "Hiperextensiones (lumbar)", musc: "Espalda baja y glúteo", tipo: "reps",
-  anim: { props: [FL, line(121, 130, 137, 110, 14), line(129, 126, 129, G, 6), line(70, 176, 129, 172, 5), line(56, 180, 72, 166, 8)], poses: [{ x: 120, y: 112, t: 75, hd: 10, hNr: [12, 9], hFr: [12, 9], fN: [66, 176], fF: [70, 178] }, { x: 120, y: 112, t: -50, hd: 0, hNr: [12, 9], hFr: [12, 9], fN: [66, 176], fF: [70, 178] }], seq: [[1, 1.2], [1, 0.6], [0, 1.8], [0, 0.3]], foco: ["t"], elbow: { N: "chest", F: "chest" } },
+  anim: { cam3d: { az: 10, el: 0.2 }, props: [FL, line(112, 137, 125, 121, 12), line(119, 131, 119, G, 6), line(70, 176, 129, 172, 5), line(56, 180, 72, 166, 8)], poses: [{ x: 120, y: 112, t: 58, hd: 18, hNr: [12, 9], hFr: [12, 9], fN: [66, 176], fF: [70, 178] }, { x: 120, y: 112, t: -50, hd: 0, hNr: [12, 9], hFr: [12, 9], fN: [66, 176], fF: [70, 178] }], seq: [[1, 1.2], [1, 0.6], [0, 1.8], [0, 0.3]], foco: ["t"], elbow: { N: "chest", F: "chest" } },
   pasos: ["Cadera sobre el borde del soporte", "Baja con la espalda recta", "Sube hasta que el cuerpo quede en línea, sin pasarte"], claves: ["No hiperextiendas arriba", "Movimiento lento"],
 });
 def("abdominales", {
@@ -206,7 +206,7 @@ def("silla", {
 });
 def("almeja", {
   n: "Almeja con liga", musc: "Glúteo medio", tipo: "reps",
-  anim: { len: { th: 0.75 }, props: [FL, band("kN", "kF")], poses: [{ x: 132, y: 168, t: 180, hd: 0, uaN: -170, faN: 100, uaF: -170, faF: 100, thN: 20, snN: 160, thF: 25, snF: 165 }, { x: 132, y: 168, t: 180, hd: 0, uaN: -170, faN: 100, uaF: -170, faF: 100, thN: -25, snN: 168, thF: 25, snF: 165 }], seq: [[1, 0.9], [1, 0.6], [0, 1.6], [0, 0.3]], foco: ["thN"] },
+  anim: { len: { th: 0.75 }, len3: {}, roll: 90, lift: 19, cam3d: { az: 12, el: 0.95, zoom: 0.72 }, props: [FL, band("kN", "kF")], poses: [{ x: 132, y: 168, t: 180, hd: 0, uaN: -170, faN: 100, uaF: -170, faF: 100, thN: 20, snN: 160, thF: 25, snF: 165, j3: { kN: [161, 137, 9], aN: [190, 165, 9], tN: [200, 172, 9], kF: [161, 137, -9], aF: [190, 165, -9], tF: [200, 172, -9], hN: [80, 150, 15], eN: [96, 154, 15] }, z3: { hF: 0 } }, { x: 132, y: 168, t: 180, hd: 0, uaN: -170, faN: 100, uaF: -170, faF: 100, thN: -25, snN: 168, thF: 25, snF: 165, j3: { kN: [161, 137, 9], aN: [190, 165, 9], tN: [200, 172, 9], kF: [158, 141, -38], aF: [190, 165, -10], tF: [200, 172, -10], hN: [80, 150, 15], eN: [96, 154, 15] } }], seq: [[1, 0.9], [1, 0.6], [0, 1.6], [0, 0.3]], foco: ["thN"] },
   pasos: ["Acostado de lado, rodillas dobladas y pies juntos", "Abre la rodilla de arriba sin separar los pies", "Baja lento"], claves: ["La cadera no se va hacia atrás"],
 });
 def("abduccion", {
@@ -290,7 +290,7 @@ def("tobillo_pared", {
 });
 def("figura4", {
   n: "Figura 4 (glúteo)", musc: "Glúteo y rotadores", tipo: "tiempo", seg: 30,
-  anim: { len: { thN: 0.62, snN: 0.72 }, props: [FL], poses: [{ ...FLOOR_BACK, thF: -50, snF: 88, fN: [163, 137], hN: [150, 152], hF: [150, 152] }, { ...FLOOR_BACK, hd: 10, thF: -75, snF: 8, fN: [149, 129], hN: [141, 142], hF: [141, 142] }], seq: [[1, 2], [1, 3], [0, 2]], foco: ["thN"], knee: { N: "up" }, elbow: { N: "up", F: "up" } },
+  anim: { len: { thN: 0.62, snN: 0.72 }, len3: {}, cam3d: { az: 28, el: 0.75, zoom: 0.8 }, props: [FL], poses: [{ ...FLOOR_BACK, thF: -50, snF: 88, fN: [163, 137], hN: [150, 152], hF: [150, 152], j3: { kN: [147, 152, 37], aN: [160, 136, -2], tN: [164, 131, -8], hN: [150, 152, 4], hF: [150, 152, -16] } }, { ...FLOOR_BACK, hd: 10, thF: -75, snF: 8, fN: [149, 129], hN: [141, 142], hF: [141, 142], j3: { kN: [140, 146, 36], aN: [143, 128, -2], tN: [146, 122, -8], hN: [141, 142, 2], hF: [141, 142, -16] } }], seq: [[1, 2], [1, 3], [0, 2]], foco: ["thN"], knee: { N: "up" }, elbow: { N: "up", F: "up" } },
   pasos: ["Boca arriba, tobillo sobre la rodilla contraria", "Jala el muslo de abajo hacia el pecho", "Aguanta respirando"], claves: ["Sin forzar la rodilla"],
 });
 def("isquios_toalla", {

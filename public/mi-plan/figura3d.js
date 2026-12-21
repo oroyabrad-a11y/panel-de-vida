@@ -44,7 +44,8 @@ function orient(obj, A, B, side) {
 // ---------- muñeco ----------
 function buildRig(spec, scene, mats) {
   const front = spec.view === "front";
-  const len = (k, s) => Fg.L[k] * (spec.len?.[k + s] ?? spec.len?.[k] ?? 1);
+  const LN = spec.len3 || spec.len;   // len3: largos solo para 3D (cuando el 2D acorta un miembro para simular profundidad)
+  const len = (k, s) => Fg.L[k] * (LN?.[k + s] ?? LN?.[k] ?? 1);
   const foco = new Set(spec.foco || []);
   const parts = [];
   const mesh = (geo, mat) => { const m = new T.Mesh(geo, mat); m.castShadow = true; m.receiveShadow = true; scene.add(m); return m; };
@@ -105,6 +106,9 @@ function buildRig(spec, scene, mats) {
       }
     }
     if (!front) { J.sN.add(new T.Vector3(0, -4, 0)); J.sF.add(new T.Vector3(0, -4, 0)); }
+    // Ajustes solo para 3D: j3 = posición absoluta [x, y, z] (coordenadas del dibujo), z3 = mover hacia adelante/atrás
+    for (const [k, v] of Object.entries(p.j3 || {})) J[k] = v3(v[0], v[1], v[2]);
+    for (const [k, v] of Object.entries(p.z3 || {})) if (J[k]) J[k].z += v;
     const spine = J.n.clone().sub(J.r).normalize();
     const widthAxis = front ? new T.Vector3(1, 0, 0) : new T.Vector3(0, 0, 1);
     const fwd = front ? new T.Vector3(0, 0, 1) : new T.Vector3().crossVectors(spine, widthAxis).normalize().multiplyScalar(-1);
@@ -264,16 +268,24 @@ function makeScene(spec, w, h) {
   const fill = new T.DirectionalLight(0xdfe9ff, 0.7); fill.position.set(-200, 120, -100); scene.add(fill);
   const floor = new T.Mesh(new T.PlaneGeometry(1200, 1200), new T.ShadowMaterial({ opacity: 0.22 }));
   floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
-  const pose = buildRig(spec, scene, mats);
-  const propsUp = buildProps(spec, scene, mats);
+  // roll: gira todo el cuerpo sobre el eje de la columna (para acostarlo de lado); "lift" = altura de la cadera girada
+  const world = new T.Group(), inner = new T.Group();
+  world.add(inner); scene.add(world);
+  if (spec.roll) {
+    const y0 = Fg.GROUND - (spec.poses[0].y ?? 100);
+    inner.position.y = -y0; world.position.y = spec.lift ?? y0; world.rotation.x = spec.roll * Math.PI / 180;
+  }
+  const pose = buildRig(spec, inner, mats);
+  const propsUp = buildProps(spec, inner, mats);
   const cam = new T.PerspectiveCamera(30, w / h, 10, 2000);
   const front = spec.view === "front";
   // Encuadre: centro del cuerpo en las posiciones del ejercicio
   let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
-  for (const ps of spec.poses) { const J = Fg.solve(spec, ps); for (const k of ["r", "n", "hd", "hN", "hF", "aN", "aF", "kN", "tN"]) { const q = J[k]; if (!q) continue; x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]); } }
+  for (const ps of spec.poses) { const J = Fg.solve(spec, ps); const pts = ["r", "n", "hd", "hN", "hF", "aN", "aF", "kN", "tN"].map(k => J[k]).concat(Object.values(ps.j3 || {})); for (const q of pts) { if (!q) continue; x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]); } }
   const cx = (x0 + x1) / 2 - 120, cy = Fg.GROUND - (y0 + y1) / 2, span = Math.max(x1 - x0, (y1 - y0) * 1.2, 110);
-  const az = (front ? 20 : 38) * Math.PI / 180, dist = 100 + span * 1.45;
-  cam.position.set(cx + Math.sin(az) * dist, cy + dist * 0.32, Math.cos(az) * dist);
+  const cm = spec.cam3d || {};
+  const az = (cm.az ?? (front ? 20 : 38)) * Math.PI / 180, dist = (100 + span * 1.45) * (cm.zoom ?? 1);
+  cam.position.set(cx + Math.sin(az) * dist, cy + dist * (cm.el ?? 0.32), Math.cos(az) * dist);
   cam.lookAt(cx, cy - 4, 0);
   return { scene, cam, update: p => { const J = pose(Fg.solve(spec, p), p); propsUp(J); } };
 }
