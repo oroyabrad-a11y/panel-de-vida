@@ -6,7 +6,7 @@
 - Aprender y adoptar la calma y la sabiduría con la que los grandes estoicos, como Marco Aurelio, enfrentaban las adversidades, las dificultades y las situaciones complicadas.
 
 ## Una línea por capítulo (de memoria)
-- Cap. 1 —
+- Intro / primera parte (21/12) — Mucho de lo que la psicología positiva moderna presenta como "descubrimiento" se parece sospechosamente a lo que ya enseñaban los estoicos.
 
 ## Palabras nuevas
 - palabra — significado
