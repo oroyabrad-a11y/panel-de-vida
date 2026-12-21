@@ -85,7 +85,7 @@ def("remo_unilateral", { n: "Remo unilateral neutro", musc: "Dorsal y espalda me
   pasos: ["Un brazo a la vez, palma mirando hacia ti", "Jala el codo hacia la cadera", "Regresa lento estirando la espalda"], claves: ["Sube de 2 en 2 kg si la muñeca no molesta", "No gires el tronco"] });
 def("pec_deck_inv", {
   n: "Pec deck invertido", musc: "Deltoide posterior y espalda alta", tipo: "reps",
-  anim: { view: "front", props: [FL, ...seat(120, 146)], poses: [{ x: 120, y: 142, t: -90, uaN: 30, faN: 20, thN: 100, snN: 90 }, { x: 120, y: 142, t: -90, uaN: 180, faN: 180, thN: 100, snN: 90 }], seq: [[1, 1], [1, 0.4], [0, 2], [0, 0.3]], foco: ["uaN", "uaF"], extra: [{ t: "handle", at: "hN", z: "front" }, { t: "handle", at: "hF", z: "front" }], alt: "Vista desde atrás" },
+  anim: { view: "front", sit3d: true, props: [FL, ...seat(120, 146)], poses: [{ x: 120, y: 142, t: -90, uaN: 30, faN: 20, thN: 100, snN: 90 }, { x: 120, y: 142, t: -90, uaN: 180, faN: 180, thN: 100, snN: 90 }], seq: [[1, 1], [1, 0.4], [0, 2], [0, 0.3]], foco: ["uaN", "uaF"], extra: [{ t: "handle", at: "hN", z: "front" }, { t: "handle", at: "hF", z: "front" }], alt: "Vista desde atrás" },
   pasos: ["Siéntate mirando la máquina, pecho contra el respaldo", "Abre los brazos hacia atrás en arco", "Junta los omóplatos 1 s", "Regresa lento"], claves: ["Brazos casi rectos", "No subas los hombros"],
 });
 def("trapecio_db", {
@@ -144,7 +144,7 @@ def("curl_femoral", {
 });
 def("aductores", {
   n: "Máquina de aductores", musc: "Aductores (parte interna del muslo)", tipo: "reps",
-  anim: { view: "front", len: { th: 0.5 }, props: [FL, rect(90, 146, 60, 10), line(120, 156, 120, G, 6), line(90, G, 150, G, 5)], poses: [{ x: 120, y: 142, t: -90, uaN: 100, faN: 80, thN: 162, snN: 95 }, { x: 120, y: 142, t: -90, uaN: 100, faN: 80, thN: 112, snN: 92 }], seq: [[1, 1], [1, 0.5], [0, 2], [0, 0.3]], foco: ["thN", "thF"], extra: [pad("kN", 6), pad("kF", 6)], alt: "Sentado: piernas abiertas que se cierran" },
+  anim: { view: "front", sit3d: true, len: { th: 0.5 }, props: [FL, rect(90, 146, 60, 10), line(120, 156, 120, G, 6), line(90, G, 150, G, 5)], poses: [{ x: 120, y: 142, t: -90, uaN: 100, faN: 80, thN: 162, snN: 95 }, { x: 120, y: 142, t: -90, uaN: 100, faN: 80, thN: 112, snN: 92 }], seq: [[1, 1], [1, 0.5], [0, 2], [0, 0.3]], foco: ["thN", "thF"], extra: [pad("kN", 6), pad("kF", 6)], alt: "Sentado: piernas abiertas que se cierran" },
   pasos: ["Siéntate con las almohadillas en la parte interna de las rodillas", "Cierra las piernas apretando", "Abre lento"], claves: ["Rango cómodo, sin forzar la apertura"],
 });
 def("pantorrillas", {

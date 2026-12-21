@@ -94,6 +94,15 @@ function buildRig(spec, scene, mats) {
       const zh = zS(s) * Z_HIP, zs = zS(s) * Z_SH;
       J["p" + s] = P("p" + s, zh); J["k" + s] = P("k" + s, zh); J["a" + s] = P("a" + s, zh); J["t" + s] = P("t" + s, zh);
       J["s" + s] = P("s" + s, zs); J["e" + s] = P("e" + s, zs); J["h" + s] = P("h" + s, zs);
+      if (spec.sit3d && front) {
+        // Sentado visto de frente: el muslo va hacia adelante (hacia la cámara) y la canilla baja al piso
+        const p0 = J["p" + s], th = Fg.L.th, sn = Fg.L.sn;
+        const dx = Math.max(-th * 0.95, Math.min(th * 0.95, J2["k" + s][0] - J2["p" + s][0]));
+        const kz = Math.sqrt(th * th - dx * dx);
+        J["k" + s] = new T.Vector3(p0.x + dx, p0.y, kz);
+        J["a" + s] = new T.Vector3(p0.x + dx * 1.05, Math.max(4, p0.y - sn), kz + 4);
+        J["t" + s] = J["a" + s].clone().add(new T.Vector3(0, -2, 11));
+      }
     }
     if (!front) { J.sN.add(new T.Vector3(0, -4, 0)); J.sF.add(new T.Vector3(0, -4, 0)); }
     const spine = J.n.clone().sub(J.r).normalize();
@@ -157,6 +166,11 @@ function buildProps(spec, scene, mats) {
       case "rect": {
         const m = add(new T.BoxGeometry(x.w, x.h, Math.max(depth, 26)), x.h < 14 || x.w < 14 ? mats.pad : mats.frame);
         m.position.copy(v3(x.x + x.w / 2, x.y + x.h / 2));
+        if (spec.sit3d && front) {
+          if (x.h > x.w * 2) { m.geometry.dispose(); m.geometry = new T.BoxGeometry(44, x.h, 8); m.material = mats.pad; m.position.set(0, m.position.y, -16); }
+          else { m.geometry.dispose(); m.geometry = new T.BoxGeometry(Math.max(x.w, 50), x.h, 44); m.position.z = 12; }
+          break;
+        }
         if (x.h > x.w * 2 && x.w <= 12) { m.geometry.dispose(); m.geometry = new T.BoxGeometry(x.w, x.h, 26); m.material = mats.pad; }
         break;
       }
@@ -206,7 +220,8 @@ function buildProps(spec, scene, mats) {
       }
       case "band": case "towel": {
         const c = cyl(new T.Vector3(), new T.Vector3(0, 1, 0), 1.3, x.t === "band" ? mats.band : mats.towel);
-        ups.push(J => setCyl(c, J[x.from || x.a], J[x.to || x.b]));
+        const jp = (v, J) => Array.isArray(v) ? v3(v[0], v[1], J.kN ? J.kN.z : 0) : J[v];
+        ups.push(J => setCyl(c, jp(x.from || x.a, J), jp(x.to || x.b, J)));
         break;
       }
       case "seg": {
