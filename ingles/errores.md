@@ -18,6 +18,9 @@ Lo reviso al inicio de cada clase (warm-up). Cuando un error deja de salir 2 sem
 | 10 | prefer invest | prefer **to** invest | Igual que el #1 | 20/12 |
 | 11 | it's more sure | it's **safer** | seguro (sin riesgo) = *safe*; seguro (convencido) = *sure* | 20/12 |
 | 12 | When I arrive to Thailand | When I arrive **in** Thailand | *arrive in* (país/ciudad), *arrive at* (lugar) | 20/12 |
+| 13 | she prefer | she **prefers** | Con he/she/it, el verbo en presente lleva **-s** | 20/12 |
+| 14 | my mom business | my **mom's** business | Para decir "de alguien": **'s** | 20/12 |
+| 15 | since I was 5 years | since I was 5 **years old** (o since I was 5) | La edad: *years old* | 20/12 |
 
 ## Palabras que no entendí al escuchar
 

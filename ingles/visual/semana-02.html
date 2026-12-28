@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inglés visual · Semana 02</title>
+<meta name="claude:search" content="Página interactiva de inglés para finanzas sobre bancos centrales: el BCRP y la Fed. Tiene un simulador donde eliges la inflación y ves si el banco sube, mantiene o baja la tasa, una comparación de los dos bancos, puente de cognados y falsos amigos, audios en inglés, ejercicios que se corrigen solos, tarjetas de vocabulario con repaso espaciado, cronómetro y cuadro de writing. Estilo de revista económica, blanco con rojo y azul pizarra.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#e9eef1);--mute:light-dark(#55606a,#9fb0ba);--red:#e3120b;--slate:light-dark(#2e6f8e,#7fb6d1);--panel:light-dark(#e3ecf0,#18262e);--rule:light-dark(#cfd8dd,#2a3a44);--ok:light-dark(#1d7a46,#6fd39b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:20px}
+p{max-width:68ch;margin:.4em 0}
+.tab{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:14px;padding:4px 10px;margin-bottom:14px}
+.sub{color:var(--mute)}
+.panel{background:var(--panel)}
+section+section{border-top:1px solid var(--rule)}
+button{font:600 15px Inter,system-ui,sans-serif;min-height:44px;padding:0 16px;border:1.5px solid var(--slate);background:transparent;color:var(--slate);cursor:pointer;border-radius:6px}
+button.main{background:var(--slate);color:var(--bg)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+/* block strip */
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:4px 6px;margin-top:22px}
+.strip a{display:block;color:inherit;text-decoration:none;font-size:13px;padding-top:8px;border-top:6px solid var(--slate)}
+.strip a b{display:block;font-size:15px}
+/* simulator */
+.sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,4vw,48px);align-items:start;margin-top:10px}
+@media(max-width:760px){.sim{grid-template-columns:minmax(0,1fr)}}
+.rate{font:600 clamp(56px,9vw,96px)/1 "Source Serif 4",Georgia,serif;color:var(--red)}
+input[type=range]{width:100%;accent-color:var(--red);height:44px}
+.say{font-family:"Source Serif 4",Georgia,serif;font-size:20px;line-height:1.4;border-left:4px solid var(--red);padding-left:14px;margin-top:14px}
+.bars div.b{margin:0 0 14px}
+.bars .lab{display:flex;justify-content:space-between;gap:8px;font-size:15px}
+.bars .lab i{font-style:normal;color:var(--mute)}
+.bars .t{height:22px;background:var(--rule);border-radius:3px;overflow:hidden}
+.bars .f{height:100%;background:var(--slate);transition:width .35s}
+.bars .f.hot{background:var(--red)}
+.arrow{font-weight:600}
+.note{font-size:13px;color:var(--mute)}
+/* lists */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.fix{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule)}
+.fix s{color:var(--mute)}.fix strong{font-weight:600}
+.x{color:var(--red);font-weight:600}.v{color:var(--ok);font-weight:600}
+.text{font-family:"Source Serif 4",Georgia,serif;font-size:19px;line-height:1.6;max-width:66ch}
+.text mark{background:transparent;border-bottom:2px solid var(--red);color:inherit;cursor:pointer}
+.text mark:focus-visible{outline:3px solid var(--red)}
+.gloss{min-height:28px;font-weight:600;color:var(--slate)}
+details{border-top:1px solid var(--rule);padding:10px 0}
+summary{cursor:pointer;min-height:32px;font-weight:600}
+.shadow li{margin:10px 0}
+/* grammar */
+.formula{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:18px;margin:14px 0}
+.chip{padding:8px 14px;border-radius:6px;background:var(--panel);font-weight:600}
+.chip.to{background:var(--red);color:#fff}
+.verbs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}
+.verbs span{border:1.5px solid var(--slate);color:var(--slate);border-radius:20px;padding:4px 12px;font-size:15px}
+.ex{display:grid;gap:6px;margin:14px 0}
+.ex input,textarea{font:16px Inter,system-ui,sans-serif;width:100%;padding:10px 12px;border:1.5px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink)}
+.ex input.good{border-color:var(--ok)}.ex input.bad{border-color:var(--red)}
+.fb{font-size:14px;min-height:20px}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.card{min-height:120px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;padding:14px;border:1.5px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:8px}
+.card b{font:600 21px "Source Serif 4",Georgia,serif}
+.card small{font-size:14px;color:var(--mute);font-weight:400}
+.card.on{background:var(--slate);color:var(--bg)}.card.on small{color:var(--bg)}
+/* speaking */
+.clock{font:600 clamp(48px,8vw,72px)/1 "Source Serif 4",Georgia,serif;color:var(--slate)}
+.clock.run{color:var(--red)}
+ol.q li{margin:8px 0}
+.count{display:flex;gap:24px;flex-wrap:wrap;margin:10px 0;font-size:15px}
+.count b{font:600 28px "Source Serif 4",Georgia,serif;display:block}
+@media(prefers-reduced-motion:reduce){.bars .f{transition:none}}
+.therm{position:relative;height:28px;background:var(--rule);border-radius:14px;margin-top:6px}
+.band-ok{position:absolute;top:0;bottom:0;background:var(--ok);opacity:.45;border-radius:14px}
+.mark{position:absolute;top:-6px;width:6px;height:40px;margin-left:-3px;background:var(--red);border-radius:3px}
+.decision{padding:18px;border-radius:8px;background:var(--bg);border:2px solid var(--slate)}
+.decision b{display:block;font:600 clamp(34px,5vw,48px)/1.05 "Source Serif 4",Georgia,serif;color:var(--slate)}
+.decision.up{border-color:var(--red)}.decision.up b{color:var(--red)}
+.decision.hold{border-color:var(--ok)}.decision.hold b{color:var(--ok)}
+.scroll{overflow-x:auto}
+table.cmp{border-collapse:collapse;width:100%;min-width:520px}
+.cmp th,.cmp td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+.cmp thead th{font:600 20px "Source Serif 4",Georgia,serif}
+.cmp tbody th{color:var(--mute);font-weight:600;width:22%}
+
+</style>
+</head>
+<body>
+
+<header class="band">
+ <div class="wrap">
+  <span class="tab">Ciclo 1 · Semana 2 · 28/12 – 2/1</span>
+  <h1>Central banks: the Fed &amp; the BCRP</h1>
+  <p class="sub">Página visual de la semana · Gramática: <b>it / they</b> y el orden <b>adjetivo + sustantivo</b>. Producto del sábado: un párrafo sobre qué hace el BCRP. Los botones <b>Escuchar</b> leen en voz alta en inglés.</p>
+  <nav class="strip scroll" id="strip"></nav>
+ </div>
+</header>
+
+<section class="band panel" id="sim">
+ <div class="wrap">
+  <h2>Tú decides: ¿subes, mantienes o bajas la tasa?</h2>
+  <div class="sim">
+   <div>
+    <div class="row" style="margin-bottom:10px"><button class="main" id="bk1" aria-pressed="true">BCRP · meta 1–3%</button><button id="bk2" aria-pressed="false">Fed · meta 2%</button></div>
+    <label for="inf" class="sub">Inflation (inflación anual)</label>
+    <div class="rate"><span id="iv">4.0</span>%</div>
+    <input type="range" id="inf" min="-1" max="9" step="0.5" value="4">
+    <div class="therm" id="therm"><div class="band-ok" id="okb"></div><div class="mark" id="mk"></div></div>
+    <div class="row note" style="justify-content:space-between"><span>-1%</span><span>9%</span></div>
+   </div>
+   <div>
+    <div class="decision" id="dec"></div>
+    <p class="say" id="say"></p>
+    <div class="row"><button class="main" id="saysim">Escuchar</button></div>
+   </div>
+  </div>
+  <p class="note">Simulador ilustrativo: las metas de inflación son las oficiales (BCRP 2% con rango de 1–3%; Fed 2%), pero la decisión real depende de muchos más datos.</p>
+ </div>
+</section>
+
+<section class="band" id="warm">
+ <div class="wrap">
+  <h2>Warm-up · 3 min</h2>
+  <p>Tus errores activos de esta semana. Escucha la forma correcta y repítela dos veces.</p>
+  <div id="fixes"></div>
+  <h3 style="margin-top:28px">Antes de empezar: adivina</h3>
+  <p class="sub">Responde sin mirar, aunque no sepas.</p>
+  <div id="pre"></div>
+ </div>
+</section>
+
+<section class="band panel" id="spaced">
+ <div class="wrap">
+  <h2>Repaso espaciado: palabras de la semana 1</h2>
+  <p>Hoy toca el repaso de 1 semana. Mira el español, di el inglés en voz alta y después toca.</p>
+  <div class="cards" id="old"></div>
+ </div>
+</section>
+
+<section class="band" id="compare">
+ <div class="wrap">
+  <h2>The Fed vs. the BCRP</h2>
+  <div class="scroll"><table class="cmp"><thead><tr><th></th><th>The Fed</th><th>The BCRP</th></tr></thead><tbody id="cmp"></tbody></table></div>
+ </div>
+</section>
+
+<section class="band panel" id="bridge">
+ <div class="wrap">
+  <h2>Puente español → inglés</h2>
+  <div class="grid2" style="margin-top:10px">
+   <div><h3>Palabras casi iguales</h3><div id="pat"></div></div>
+   <div><h3>Falsos amigos</h3><div id="ff"></div></div>
+  </div>
+  <h3 style="margin-top:26px">El nombre, al revés</h3>
+  <div class="flip" id="flipname"></div>
+ </div>
+</section>
+
+<section class="band" id="listen">
+ <div class="wrap grid2">
+  <div>
+   <h2>Listening · 10 min</h2>
+   <p><b>Paso 1:</b> escucha sin leer. <b>Paso 2:</b> abre el texto y escucha leyendo.</p>
+   <div class="row"><button class="main" id="ls">Escuchar lento</button><button id="ln">Velocidad normal</button><button id="stop">Parar</button></div>
+   <details><summary>Ver el texto</summary><p class="text" id="ltext"></p></details>
+   <h3 style="margin-top:20px">Responde en inglés</h3>
+   <div id="lq"></div>
+  </div>
+  <div>
+   <h3>Shadowing</h3>
+   <p>Escucha cada frase y repítela igualita, tres veces.</p>
+   <ol class="shadow" id="shadow"></ol>
+  </div>
+ </div>
+</section>
+
+<section class="band panel" id="read">
+ <div class="wrap grid2">
+  <div>
+   <h2>Reading · 8 min</h2>
+   <h3>Who decides the price of money in Peru?</h3>
+   <p class="sub">Toca las palabras subrayadas para ver qué significan.</p>
+   <div class="gloss" id="gloss" aria-live="polite"></div>
+   <div class="text" id="rtext"></div>
+   <div class="row"><button id="rs">Escuchar el texto</button></div>
+  </div>
+  <div>
+   <h3>Preguntas</h3>
+   <div id="rq"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="gram">
+ <div class="wrap grid2">
+  <div>
+   <h2>Gramática · it / they y el orden</h2>
+   <h3>1. Instituciones: it (una) o they (varias)</h3>
+   <div class="formula"><span class="chip">The BCRP</span>→<span class="chip to">it</span><span class="chip">Central banks</span>→<span class="chip to">they</span></div>
+   <p>The BCRP sets the reference rate. <b>It</b> meets every month. Central banks fight inflation. <b>They</b> raise rates. <span class="x">Nunca "he" para un banco.</span></p>
+   <p class="sub">En español el verbo ya dice quién ("se reúne cada mes"). En inglés el sujeto siempre va: <b>It</b> meets…</p>
+   <h3 style="margin-top:20px">2. Adjetivo + sustantivo</h3>
+   <div class="formula"><span class="chip">adjetivo</span>+<span class="chip to">sustantivo</span></div>
+   <p>bancos centrales → <b>central banks</b> · política monetaria → <b>monetary policy</b> · tasa de referencia → <b>reference rate</b> · mercados emergentes → <b>emerging markets</b></p>
+   <p class="sub">El adjetivo nunca lleva -s en inglés: central banks, no "centrals banks".</p>
+  </div>
+  <div>
+   <h3>Corrige la frase</h3>
+   <div id="gx"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band panel" id="vocab">
+ <div class="wrap">
+  <h2>Vocabulario de la semana</h2>
+  <p>Intenta la respuesta en voz alta y <b>después</b> toca la tarjeta.</p>
+  <div class="row" style="margin:12px 0 16px"><button class="main" id="d1" aria-pressed="true">Inglés → español</button><button id="d2" aria-pressed="false">Español → inglés</button></div>
+  <div class="cards" id="cards"></div>
+  <h3 style="margin-top:28px">Cuándo repasar estas tarjetas</h3>
+  <div class="strip" id="rev"></div>
+ </div>
+</section>
+
+<section class="band" id="speak">
+ <div class="wrap grid2">
+  <div>
+   <h2>Speaking · 10 min</h2>
+   <p>30–60 segundos por pregunta. Si te trabas: <i>"Let me think…"</i>, <i>"What I mean is…"</i></p>
+   <ol class="q">
+    <li>What is a central bank, and what does it do?</li>
+    <li>What is the main goal of the BCRP?</li>
+    <li>How is the Fed different from the BCRP?</li>
+    <li>If inflation in Peru were 5%, what would you do as president of the BCRP? Why?</li>
+   </ol>
+   <p><b>Grábate</b> respondiendo la 4 en 1 minuto. Usa <b>it</b> para el BCRP.</p>
+  </div>
+  <div>
+   <div class="clock" id="clock">1:00</div>
+   <div class="row" style="margin-top:12px"><button class="main" id="go">Empezar 1 minuto</button><button id="reset">Reiniciar</button></div>
+   <p class="note">Practica también con Claude en modo voz: "Let's practice. You are a journalist and I am the president of the BCRP. Interview me."</p>
+  </div>
+ </div>
+</section>
+
+<section class="band panel" id="write">
+ <div class="wrap grid2">
+  <div>
+   <h2>Writing · producto de la semana</h2>
+   <p>100–120 palabras: <i>What does the BCRP do, and why is it important for Peru? Explain its goal, its main tool and one example of a decision.</i></p>
+   <p>Usa <b>it</b> al menos 3 veces y <b>3 combinaciones adjetivo + sustantivo</b>.</p>
+   <div class="count"><span><b id="wc">0</b>palabras</span><span><b id="tc">0</b>veces "it"</span><span><b id="nc">0</b>palabras nuevas</span></div>
+  </div>
+  <div>
+   <label for="w" class="sub">Tu texto</label>
+   <textarea id="w" rows="9" placeholder="The BCRP is the central bank of Peru. It…"></textarea>
+   <div class="row" style="margin-top:10px"><button class="main" id="copy">Copiar para que Claude lo corrija</button><span class="fb" id="cfb" aria-live="polite"></span></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="recall">
+ <div class="wrap">
+  <h2>Cierre: lo que recuerdas</h2>
+  <p>Sin subir a mirar, di en voz alta: <b>3 palabras nuevas</b>, <b>las dos reglas</b> con un ejemplo tuyo, y <b>la meta del BCRP</b>. Después compara.</p>
+  <div id="rc"></div>
+ </div>
+</section>
+
+<section class="band panel" id="why">
+ <div class="wrap">
+  <h2>Por qué la clase está armada así</h2>
+  <div class="grid2" id="sci"></div>
+ </div>
+</section>
+
+<footer class="band"><div class="wrap"><p class="sub">Al terminar: anota tus errores nuevos en errores.md. La clase 01 sigue guardada en tu repo, en ingles/visual/clase-01.html.</p></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let voice=null;
+const pick=()=>{try{const vs=speechSynthesis.getVoices();voice=vs.find(v=>/en-US/.test(v.lang)&&/Google|Samantha|Aria|Jenny/.test(v.name))||vs.find(v=>/^en/.test(v.lang))||null}catch(e){}};
+try{pick();speechSynthesis.onvoiceschanged=pick}catch(e){}
+const speak=(t,rate=.95)=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice)u.voice=voice;u.rate=rate;speechSynthesis.speak(u)}catch(e){}};
+const qa=(id,list)=>{$(id).innerHTML=list.map(q=>`<details><summary>${esc(q[0])}</summary><p class="v">${esc(q[1])}</p></details>`).join('')};
+const onSay=(id,arr,rate)=>{$(id).onclick=e=>{const b=e.target.closest('button');if(b)speak(arr[b.dataset.i],rate)}};
+
+const blocks=[['warm','Warm-up','3 min'],['listen','Listening','10 min'],['read','Reading','8 min'],['gram','Gramática','2 min'],['speak','Speaking','10 min'],['write','Writing','7 min']];
+$('strip').innerHTML=blocks.map(b=>`<a href="#${b[0]}"><b>${b[1]}</b>${b[2]}</a>`).join('');
+
+/* simulator */
+const banks={bcrp:{name:'The BCRP',lo:1,hi:3,mid:2},fed:{name:'The Fed',lo:2,hi:2,mid:2}};
+let bk='bcrp';
+const pos=x=>(x+1)/10*100;
+const draw=()=>{
+ const b=banks[bk],x=+$('inf').value;$('iv').textContent=x.toFixed(1);
+ const lo=b.lo===b.hi?b.lo-.25:b.lo,hi=b.lo===b.hi?b.hi+.25:b.hi;
+ $('okb').style.left=pos(lo)+'%';$('okb').style.width=(pos(hi)-pos(lo))+'%';$('mk').style.left=pos(x)+'%';
+ const tol=bk==='fed'?.5:0;let d,c,t;
+ if(x>b.hi+tol){d='Raise rates';c='up';t=`Inflation is ${x}%, above the target. ${b.name} raises interest rates. Borrowing becomes more expensive, people spend less, and inflation goes down slowly.`}
+ else if(x<b.lo-tol){d='Cut rates';c='down';t=`Inflation is ${x}%, below the target. ${b.name} cuts interest rates. Borrowing becomes cheaper, so people and companies spend and invest more.`}
+ else{d='Hold rates';c='hold';t=`Inflation is ${x}%, close to the target. ${b.name} holds interest rates. It watches the data and waits.`}
+ $('dec').className='decision '+c;$('dec').innerHTML=`<span class="note">${esc(b.name)} decides</span><b>${d}</b>`;$('say').textContent=t};
+const setBk=k=>{bk=k;$('bk1').className=k==='bcrp'?'main':'';$('bk2').className=k==='fed'?'main':'';$('bk1').setAttribute('aria-pressed',k==='bcrp');$('bk2').setAttribute('aria-pressed',k==='fed');draw()};
+$('bk1').onclick=()=>setBk('bcrp');$('bk2').onclick=()=>setBk('fed');
+$('inf').addEventListener('input',draw);$('saysim').onclick=()=>speak($('say').textContent,.9);draw();
+
+/* warm-up */
+const fixes=[['Central banks raise rates because he wants control inflation.','Central banks raise rates because they want to control inflation.'],['The bank centrals of Peru and the US.','The central banks of Peru and the US.'],['I practice Muay Thai for three years.','I have practiced Muay Thai for three years.'],['She prefer the other one.','She prefers the other one.']];
+$('fixes').innerHTML=fixes.map((f,i)=>`<div class="fix"><span class="x">✗</span><s>${esc(f[0])}</s><span></span><span class="v">✓</span><strong>${esc(f[1])}</strong><button data-i="${i}">Escuchar</button></div>`).join('');
+onSay('fixes',fixes.map(f=>f[1]),.85);
+qa('pre',[['¿Cuál es la meta de inflación del BCRP?','2%, con un rango de tolerancia de 1% a 3%.'],['¿Cómo se dice "política monetaria"?','Monetary policy (adjetivo antes del sustantivo).'],['"El BCRP se reúne cada mes" en inglés:','The BCRP meets every month. / It meets every month.']]);
+
+/* spaced review of week 1 */
+const OLD=[['tasa de interés','interest rate'],['pedir prestado','to borrow'],['prestar','to lend'],['renta fija','fixed income'],['rendimiento','yield'],['a favor de subir tasas','hawkish']];
+$('old').innerHTML=OLD.map((v,i)=>`<button class="card" data-c="${i}"><b>${esc(v[0])}</b><small>Dilo en inglés y toca</small></button>`).join('');
+$('old').onclick=e=>{const c=e.target.closest('.card');if(!c)return;const v=OLD[c.dataset.c],on=c.classList.toggle('on');c.querySelector('small').textContent=on?v[1]:'Dilo en inglés y toca';if(on)speak(v[1],.8)};
+
+/* compare */
+const CMP=[['Full name','Federal Reserve System','Banco Central de Reserva del Perú (Central Reserve Bank of Peru)'],['Founded','1913','1922'],['City','Washington, D.C.','Lima'],['Who decides','The FOMC (Federal Open Market Committee)','The Board of Directors (Directorio)'],['How often','8 scheduled meetings a year','Every month'],['Goal','Maximum employment and stable prices (dual mandate)','Monetary stability (Peru\'s Constitution)'],['Inflation target','2%','2%, with a range of 1% to 3%'],['Main tool','The federal funds rate','The reference rate (tasa de referencia)']];
+$('cmp').innerHTML=CMP.map(r=>`<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('');
+
+/* bridge */
+const pat=[['banco central','central bank'],['política monetaria','monetary policy'],['estabilidad','stability (-dad → -ty)'],['reserva','reserve'],['directorio','board of directors'],['inflación','inflation (-ción → -tion)']];
+$('pat').innerHTML=pat.map(p=>`<div class="fix"><span class="chip">${esc(p[0])}</span><span>→</span><span class="chip to">${esc(p[1])}</span></div>`).join('');
+const ff=[['policy','política (un plan de acción)','Política (partidos, gobierno) = politics.'],['directory','directorio de nombres o carpetas','Directorio de una empresa = board.'],['to assist','ayudar','Asistir a una reunión = to attend.'],['president','presidente','Igual, pero el del BCRP también se llama governor en otros países.']];
+$('ff').innerHTML=ff.map(f=>`<div class="fix"><span class="x">≠</span><span><b>${esc(f[0])}</b> = ${esc(f[1])}<br><span class="sub">${esc(f[2])}</span></span><span></span></div>`).join('');
+$('flipname').innerHTML='<div class="formula"><span class="chip">Banco</span><span class="chip">Central</span><span class="chip">de Reserva</span><span class="chip">del Perú</span></div><div class="formula"><span class="chip to">Central</span><span class="chip to">Reserve</span><span class="chip">Bank</span><span class="chip">of Peru</span></div><p class="sub">Primero lo que describe (central, reserve), al final la cosa (bank). Igual con "Federal Reserve", "European Central Bank".</p>';
+
+/* listening */
+const L=`Every country needs someone to take care of its money. That is the job of the central bank. In Peru, it is the BCRP. In the United States, it is the Fed. A central bank does not lend money to people like you and me. It works with banks and with the whole economy. Its main goal is to keep prices stable. When prices go up too fast, the central bank raises its reference rate. When the economy is weak and inflation is low, it cuts the rate. Every month, the board of the BCRP meets in Lima and decides: raise, hold or cut. Investors, banks and journalists wait for the decision, because it changes the price of money for everyone.`;
+$('ltext').textContent=L;$('ls').onclick=()=>speak(L,.75);$('ln').onclick=()=>speak(L,1);$('stop').onclick=()=>{try{speechSynthesis.cancel()}catch(e){}};
+qa('lq',[['a) Does the central bank lend money to people like you?','No. It works with banks and with the whole economy.'],['b) What is its main goal?','To keep prices stable.'],['c) What are the three possible decisions?','Raise, hold or cut the rate.']]);
+const sh=['That is the job of the central bank.','Its main goal is to keep prices stable.','The board meets in Lima and decides: raise, hold or cut.'];
+$('shadow').innerHTML=sh.map((s,i)=>`<li><p>${esc(s)}</p><button data-i="${i}">Escuchar</button></li>`).join('');onSay('shadow',sh,.8);
+
+/* reading */
+const G={'reference rate':'tasa de referencia',board:'directorio',independent:'independiente',target:'meta',dollarization:'dolarización','reserves':'reservas',expectations:'expectativas',credible:'creíble',announce:'anunciar',savings:'ahorros'};
+const R=['The Central Reserve Bank of Peru, or BCRP, is an [independent] institution. The government cannot tell it what to do. This is important, because politicians sometimes want cheap money before an election.','The BCRP has one clear [target]: inflation of 2%, inside a range of 1% to 3%. To reach it, its main tool is the [reference rate]. Every month, its [board] meets and decides whether to raise, hold or cut it. After the meeting, it publishes a short statement to [announce] the decision.','Peru has a special challenge: [dollarization]. Many loans and [savings] in Peru are in dollars, not soles. For this reason, the BCRP also keeps large international [reserves] and sometimes buys or sells dollars to avoid big jumps in the exchange rate.','When people believe the central bank, their [expectations] of inflation stay low. A [credible] central bank does not need to act as strongly. That is why the BCRP explains its decisions so carefully.'];
+$('rtext').innerHTML=R.map(p=>'<p>'+esc(p).replace(/\[([^\]]+)\]/g,(m,w)=>`<mark tabindex="0" data-w="${w}">${w}</mark>`)+'</p>').join('');
+const gl=e=>{const m=e.target.closest('mark');if(m){$('gloss').textContent=`${m.dataset.w} = ${G[m.dataset.w]}`;speak(m.dataset.w,.8)}};
+$('rtext').onclick=gl;$('rtext').onkeydown=e=>{if(e.key==='Enter')gl(e)};
+$('rs').onclick=()=>speak(R.join(' ').replace(/[\[\]]/g,''),.85);
+qa('rq',[['1. Why is it important that the BCRP is independent?','Because politicians sometimes want cheap money before an election.'],['2. What is its main tool?','The reference rate.'],['3. What is the special challenge in Peru?','Dollarization: many loans and savings are in dollars.'],['4. Why does a credible central bank not need to act as strongly?','Because people believe it, so their expectations of inflation stay low.']]);
+
+/* grammar */
+const gx=[['The BCRP meets every month. He decides the rate.','The BCRP meets every month. It decides the rate.'],['The banks centrals raise rates.','The central banks raise rates.'],['Is very important to control inflation.','It is very important to control inflation.'],['The Fed and the BCRP are independent. It cannot be controlled by politicians.','The Fed and the BCRP are independent. They cannot be controlled by politicians.'],['The policy monetary of Peru is strong.','The monetary policy of Peru is strong.']];
+const norm=s=>s.toLowerCase().replace(/[^a-z ]/g,'').replace(/\s+/g,' ').trim();
+$('gx').innerHTML=gx.map((g,i)=>`<div class="ex"><label for="g${i}"><s class="sub">${esc(g[0])}</s></label><div class="row" style="flex-wrap:nowrap"><input id="g${i}" autocomplete="off"><button data-g="${i}">Revisar</button></div><div class="fb" id="gf${i}" aria-live="polite"></div></div>`).join('');
+$('gx').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=b.dataset.g,inp=$('g'+i),ok=norm(inp.value)===norm(gx[i][1]);inp.className=ok?'good':'bad';$('gf'+i).innerHTML=ok?'<span class="v">¡Correcto!</span>':`<span class="x">Casi.</span> ${esc(gx[i][1])}`;if(ok)speak(gx[i][1],.9)};
+
+/* vocab */
+const V=[['central bank','banco central'],['monetary policy','política monetaria'],['reference rate','tasa de referencia'],['board','directorio'],['target','meta'],['independent','independiente'],['to hold','mantener'],['statement','comunicado'],['reserves','reservas'],['dollarization','dolarización'],['expectations','expectativas'],['credible','creíble'],['exchange rate','tipo de cambio'],['savings','ahorros']];
+let dir=0;
+const deal=()=>{$('cards').innerHTML=V.map((v,i)=>`<button class="card" data-c="${i}"><b>${esc(v[dir])}</b><small>Dilo en voz alta y toca</small></button>`).join('')};
+$('cards').onclick=e=>{const c=e.target.closest('.card');if(!c)return;const v=V[c.dataset.c],on=c.classList.toggle('on');c.querySelector('small').textContent=on?v[1-dir]:'Dilo en voz alta y toca';if(on)speak(v[0],.8)};
+const setDir=d=>{dir=d;$('d1').className=d?'':'main';$('d2').className=d?'main':'';$('d1').setAttribute('aria-pressed',!d);$('d2').setAttribute('aria-pressed',!!d);deal()};
+$('d1').onclick=()=>setDir(0);$('d2').onclick=()=>setDir(1);deal();
+const rev=[['Hoy','lun 28/12'],['Al día siguiente','mar 29/12'],['3 días','jue 31/12'],['1 semana','lun 4/1'],['2 semanas','lun 11/1'],['1 mes','mié 27/1']];
+$('rev').innerHTML=rev.map(x=>`<a><b>${x[1]}</b>${x[0]}</a>`).join('');
+
+/* clock */
+let left=60,tm=null;
+const show=()=>{$('clock').textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`};
+$('go').onclick=()=>{if(tm)return;$('clock').classList.add('run');tm=setInterval(()=>{left--;show();if(left<=0){clearInterval(tm);tm=null;$('clock').classList.remove('run');$('clock').textContent='¡Tiempo!'}},1000)};
+$('reset').onclick=()=>{clearInterval(tm);tm=null;left=60;$('clock').classList.remove('run');show()};
+
+/* writing */
+const NEW=V.map(v=>v[0].replace('to ',''));
+const count=()=>{const t=$('w').value;$('wc').textContent=(t.match(/[A-Za-z']+/g)||[]).length;$('tc').textContent=(t.match(/\bit\b/gi)||[]).length;const lt=t.toLowerCase();$('nc').textContent=NEW.filter(w=>lt.includes(w)).length};
+$('w').addEventListener('input',count);
+$('copy').onclick=async()=>{const txt=`Corrige mi texto en inglés (semana 2, central banks). Explícame cada error en español, revisa si usé bien "it/they" y el orden adjetivo + sustantivo, y dime cuáles anoto en errores.md:\n\n${$('w').value}`;try{await navigator.clipboard.writeText(txt);$('cfb').textContent='Copiado. Pégalo en el chat con Claude.'}catch(e){$('cfb').textContent='No se pudo copiar: selecciona el texto y cópialo a mano.'}};
+
+qa('rc',[['3 palabras nuevas','Por ejemplo: reference rate, board, target, credible, dollarization…'],['Las dos reglas','Una institución = it; varias = they (nunca he). El adjetivo va antes: monetary policy, central bank.'],['La meta del BCRP','Inflation of 2%, inside a range of 1% to 3%. Its main tool is the reference rate.']]);
+const sci=[['Te pregunto antes de enseñarte','Intentar responder antes de estudiar mejora lo que recuerdas después (efecto del pretest; Richland, Kornell y Kao, 2009).'],['Repasas lo de la semana pasada','Hoy vuelven las palabras de la semana 1, justo a los 7 días: repasar con espacios retiene mucho más que estudiar todo junto (Cepeda y colegas, 2006).'],['Recuerdas en vez de releer','Sacar la información de memoria fija más que volver a leerla (Roediger y Karpicke, 2006).'],['Usas tu español','Los cognados se reconocen más rápido (Costa, Caramazza y Sebastián-Gallés, 2000). Los falsos amigos van aparte para no confundirlos.'],['Decides como un banquero central','Usar la información para tomar una decisión, y no solo leerla, la vuelve más fácil de recordar (codificación dual y aprendizaje activo; Paivio, Mayer).'],['Corriges tus propios errores','Los errores de la semana 1 vuelven al warm-up: practicar justo lo que te cuesta es lo que más rinde (dificultades deseables, Bjork, 1994).']];
+$('sci').innerHTML=sci.map(x=>`<div><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p></div>`).join('');
+setTimeout(count,300);
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
