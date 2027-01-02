@@ -100,7 +100,7 @@ Total: unas 4 h 30 min por semana, ~230 h al año.
 
 ## Cómo pedir la clase del día
 
-**Automático:** de lunes a sábado a las 4:17 am (hora de Lima) una tarea programada crea la ficha del día en `ingles/clases/` y me llega una notificación al celular. Los domingos y la semana libre de cada ciclo no hay clase.
+**Automático:** de lunes a sábado a las 4:17 am (hora de Lima) una tarea programada crea la ficha del día en `ingles/clases/` y avisa en el chat de Claude donde se armó este plan. Cada lunes a las 4:47 am se actualiza la página visual de la semana (siempre el mismo link). Los domingos y la semana libre de cada ciclo no hay clase.
 
 **A mano** (si falla o quiero adelantar):
 
@@ -123,3 +123,4 @@ Para practicar speaking en modo voz: "Let's practice. Hazme preguntas sobre el t
 | Semana | Clases hechas (de 6) | Mini examen | Lo que mejoré | Lo que sigue costando |
 |---|---|---|---|---|
 | 1 (21–26/12) | | | | |
+| 2 (28/12–2/1) | | | | |
